@@ -1,0 +1,29 @@
+[project]
+name = "erp-ai-analyst"
+version = "0.1.0"
+description = "AI sales & inventory analyst for ERP data: star schema, price-volume-mix, forecasting, anomalies and LLM-written weekly reports."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "sqlalchemy>=2.0",
+    "pyodbc>=5.1",
+    "python-dotenv>=1.0",
+    "faker>=30.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/analyst"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

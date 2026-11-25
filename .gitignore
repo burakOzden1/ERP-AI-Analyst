@@ -1,28 +1,37 @@
-# Secrets
+# Secrets (only the template is committed)
 .env
 .env.*
 !.env.example
 
-# Python
+# Python / virtual environment
 __pycache__/
 *.py[cod]
 .venv/
+venv/
 .pytest_cache/
 *.egg-info/
 build/
 dist/
 
-# Generated data
+# Database files (data is regenerated on each PC by scripts/bootstrap.ps1)
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.db
+*.sqlite
+*.sqlite3
 data/
 *.parquet
 *.log
 
-# Power BI local-only files
-powerbi/**/.pbi/localSettings.json
-powerbi/**/.pbi/cache.abf
+# Power BI Project local cache and user settings
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
 
 # OS / editor
 .DS_Store
 Thumbs.db
+desktop.ini
 .vscode/
 .idea/

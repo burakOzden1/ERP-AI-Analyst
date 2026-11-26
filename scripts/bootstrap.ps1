@@ -62,12 +62,14 @@ $sqlFiles = Get-ChildItem "sql" -Filter "*.sql" -ErrorAction SilentlyContinue | 
 if (-not $sqlFiles) {
     Write-Host "No SQL files yet - skipped."
 } else {
-    $auth = if ($envValues["DB_TRUSTED_CONNECTION"] -eq "no") {
-        @("-U", $envValues["DB_USER"], "-P", $envValues["DB_PASSWORD"])
-    } else { @("-E") }
+    [string[]]$auth = @("-E")
+    if ($envValues["DB_TRUSTED_CONNECTION"] -eq "no") {
+        $auth = @("-U", $envValues["DB_USER"], "-P", $envValues["DB_PASSWORD"])
+    }
     foreach ($file in $sqlFiles) {
         Write-Step "sqlcmd $($file.Name)"
-        Invoke-Checked { sqlcmd -S $server -d $database @auth -C -b -I -i $file.FullName } $file.Name
+        [string[]]$sqlArgs = @("-S", $server, "-d", $database) + $auth + @("-C", "-b", "-I", "-i", $file.FullName)
+        Invoke-Checked { & sqlcmd $sqlArgs } $file.Name
     }
 }
 

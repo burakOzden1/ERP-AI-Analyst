@@ -26,6 +26,8 @@ import pandas as pd
 from faker import Faker
 
 SOURCE_SCHEMA = "erp"
+# Pinned so that every PC, the README and the demo show the same numbers.
+DEFAULT_END_DATE = date(2026, 11, 22)
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_EVENTS_FILE = ROOT / "eval" / "planted_events.csv"
 TABLE_ORDER = (
@@ -95,8 +97,10 @@ CANCEL_RATE = 0.01
 RAMP_UP_DAYS, RAMP_DOWN_DAYS = 84, 56
 
 # Inventory policy
-SAFETY_DAYS = 7
+SERVICE_Z = 2.33  # safety factor for ~99 % service level
+SAFETY_DAYS = 7  # extra cover for trend and seasonality
 ORDER_COVER_DAYS = 28
+RECENT_DAYS = 28  # demand window the replenishment run looks at
 ADJUST_SHARE = 0.08  # share of products with a cycle-count adjustment each month
 
 # Planted events
@@ -112,6 +116,7 @@ CAMPAIGN_FACTOR = 2.5
 CAMPAIGN_EXTRA_DISCOUNT = 10.0
 N_STOCKOUT_PRODUCTS = 3
 STOCKOUT_LEAD_TIME = 7
+LEAN_COVER_DAYS = 14  # stock-out items are run lean: no safety stock, short orders
 N_STOCK_RISK_PRODUCTS = 4
 STOCK_RISK_COVER_DAYS = 7
 DQ_NEGATIVE, DQ_MISSING_PRICE, DQ_ORPHAN, DQ_DUPLICATES = 3, 3, 2, 2
@@ -127,7 +132,7 @@ def last_full_week_end(today: date) -> date:
 @dataclass(frozen=True)
 class GeneratorConfig:
     seed: int = 42
-    end_date: date = field(default_factory=lambda: last_full_week_end(date.today()))
+    end_date: date = DEFAULT_END_DATE
     weeks: int = 104
     n_customers: int = 300
     n_products: int = 400
@@ -501,13 +506,21 @@ def _simulate_stock(
 
     first = np.maximum(prod.launch_day, 0)
     last = np.minimum(prod.disc_day, n_days)
+    active = (np.arange(n_days)[None, :] >= first[:, None]) & (np.arange(n_days)[None, :] < last[:, None])
     avg = demand.sum(axis=1) / np.maximum(last - first, 1)
-    reorder_point = np.maximum(np.ceil(avg * (prod.lead + SAFETY_DAYS)), 2).astype(np.int64)
+    std = np.sqrt(np.where(active, (demand - avg[:, None]) ** 2, 0).sum(axis=1) / np.maximum(last - first, 1))
+    # Classic reorder point: demand over the lead time + safety stock for its day-to-day swings.
+    safety_stock = SERVICE_Z * std * np.sqrt(prod.lead) + avg * SAFETY_DAYS
+    reorder_point = np.maximum(np.ceil(avg * prod.lead + safety_stock), 2).astype(np.int64)
     order_up_to = reorder_point + np.maximum(np.ceil(avg * ORDER_COVER_DAYS), 5).astype(np.int64)
     stop_ordering = prod.disc_day - 28
+    cum_demand = np.concatenate([np.zeros((n_prod, 1), np.int64), demand.cumsum(axis=1)], axis=1)
+    all_products = np.arange(n_prod)
 
     is_stockout = np.zeros(n_prod, bool)
     is_stockout[prod.stockout_idx] = True
+    swing = np.where(is_stockout, 0.0, SERVICE_Z * std * np.sqrt(prod.lead))
+    cover_days = np.where(is_stockout, LEAN_COVER_DAYS, ORDER_COVER_DAYS)
     is_risk = np.zeros(n_prod, bool)
     is_risk[prod.stock_risk_idx] = True
     block_start, block_end = cal.day(plan.stockout_block_start), cal.day(plan.stockout_block_end)
@@ -557,9 +570,17 @@ def _simulate_stock(
 
         eod[:, d] = on_hand
 
-        need = np.flatnonzero((d >= first) & (d < stop_ordering) & (on_hand + on_order <= reorder_point))
+        # Like an ERP's replenishment run: re-plan from the demand of the last few weeks.
+        history = np.minimum(d + 1 - first, RECENT_DAYS)
+        window_start = np.clip(d + 1 - history, 0, d + 1)
+        recent = (cum_demand[:, d + 1] - cum_demand[all_products, window_start]) / np.maximum(history, 1)
+        rate = np.where(history >= 7, recent, avg)
+        rp_today = np.maximum(np.ceil(rate * (prod.lead + SAFETY_DAYS) + swing), 2)
+        up_to_today = rp_today + np.maximum(np.ceil(rate * cover_days), 5)
+
+        need = np.flatnonzero((d >= first) & (d < stop_ordering) & (on_hand + on_order <= rp_today))
         if len(need):
-            qty = order_up_to[need] - on_hand[need] - on_order[need]
+            qty = (up_to_today[need] - on_hand[need] - on_order[need]).astype(np.int64)
             arrive = d + prod.lead[need]
             delayed = is_stockout[need] & (arrive >= block_start) & (arrive <= block_end)
             arrive[delayed] = block_end + 1  # planted supplier delay
@@ -821,11 +842,16 @@ def write_to_db(tables: dict[str, pd.DataFrame]) -> None:
             tables[name].to_sql(name, conn, schema=SOURCE_SCHEMA, if_exists="append", index=False, chunksize=20_000)
 
 
+def _parse_end_date(value: str) -> date:
+    return last_full_week_end(date.today()) if value == "latest" else date.fromisoformat(value)
+
+
 def main(argv: list[str] | None = None) -> int:
     defaults = GeneratorConfig()
     parser = argparse.ArgumentParser(description="Generate synthetic ERP data with planted events.")
     parser.add_argument("--seed", type=int, default=defaults.seed)
-    parser.add_argument("--end-date", type=date.fromisoformat, default=defaults.end_date, help="a Sunday, YYYY-MM-DD")
+    parser.add_argument("--end-date", type=_parse_end_date, default=defaults.end_date,
+                        help="a Sunday as YYYY-MM-DD, or 'latest' for the last complete week")
     parser.add_argument("--weeks", type=int, default=defaults.weeks)
     parser.add_argument("--customers", type=int, default=defaults.n_customers)
     parser.add_argument("--products", type=int, default=defaults.n_products)

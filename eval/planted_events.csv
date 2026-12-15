@@ -1,22 +1,22 @@
 event_id,event_type,entity_type,entity_key,entity_name,start_date,end_date,detect_by,expected_effect
-1,customer_churn,customer,C00267,ABC Ltd.,2026-10-12,2026-11-22,"anomalies,pvm","no purchases from start_date; avg weekly revenue before was 16,623 USD"
-2,price_increase,product_group,Soft Drinks,Soft Drinks,2026-06-08,2026-11-22,pvm,"list price +15%; weekly volume 980 -> 871 units (-11%, 12 weeks before vs after)"
-3,stock_out,product,BEV-00256,Padilla Instant Coffee Max,2026-07-01,2026-07-26,"forecast,anomalies","supplier delay; stock at zero on 26 days; lost demand 19,148 units"
-4,stock_out,product,HHD-00268,Bowen Liquid Detergent Family Pack,2026-06-30,2026-07-26,"forecast,anomalies","supplier delay; stock at zero on 27 days; lost demand 3,631 units"
-5,stock_out,product,HHD-00212,James Kitchen Spray Classic,2026-07-06,2026-07-26,"forecast,anomalies","supplier delay; stock at zero on 21 days; lost demand 4,699 units"
-6,campaign_spike,category,Snacks,Snacks,2026-03-16,2026-03-22,"anomalies,pvm","one-week promotion (+10 pp discount); weekly volume 9,914 -> 17,892 units (x1.8 vs prior 4 weeks)"
-7,region_drop,region,WST,West,2026-11-02,2026-11-22,"anomalies,pvm","order rate -30%; weekly revenue 37,806 -> 19,838 USD (-48% vs prior 8 weeks)"
+1,customer_churn,customer,C00267,ABC Ltd.,2026-10-12,2026-11-22,"anomalies,pvm","no purchases from start_date; avg weekly revenue before was 16,815 USD"
+2,price_increase,product_group,Soft Drinks,Soft Drinks,2026-06-08,2026-11-22,pvm,"list price +15%; weekly volume 1,029 -> 904 units (-12%, 12 weeks before vs after)"
+3,stock_out,product,BEV-00256,Padilla Instant Coffee Max,2026-07-01,2026-07-26,"forecast,anomalies","supplier delay; stock at zero on 26 days; lost demand 18,775 units"
+4,stock_out,product,HHD-00268,Bowen Liquid Detergent Family Pack,2026-07-07,2026-07-26,"forecast,anomalies","supplier delay; stock at zero on 20 days; lost demand 2,643 units"
+5,stock_out,product,HHD-00212,James Kitchen Spray Classic,2026-07-03,2026-07-26,"forecast,anomalies","supplier delay; stock at zero on 24 days; lost demand 4,831 units"
+6,campaign_spike,category,Snacks,Snacks,2026-03-16,2026-03-22,"anomalies,pvm","one-week promotion (+10 pp discount); weekly volume 10,146 -> 19,574 units (x1.9 vs prior 4 weeks)"
+7,region_drop,region,WST,West,2026-11-02,2026-11-22,"anomalies,pvm","order rate -30%; weekly revenue 39,113 -> 20,114 USD (-49% vs prior 8 weeks)"
 8,stock_risk,product,HHD-00119,Brown Bin Liners Lite,2026-10-26,2026-11-22,forecast,replenishment stopped; stock 540 units at end_date = 8.2 days of cover at last-28-day sales rate
 9,stock_risk,product,PCR-00125,Parker Shampoo Family Pack,2026-10-26,2026-11-22,forecast,"replenishment stopped; stock 1,521 units at end_date = 8.6 days of cover at last-28-day sales rate"
 10,stock_risk,product,HHD-00149,Miller Paper Towels Value,2026-10-26,2026-11-22,forecast,replenishment stopped; stock 313 units at end_date = 9.7 days of cover at last-28-day sales rate
 11,stock_risk,product,OFS-00181,Powers Ink Cartridge Classic,2026-10-26,2026-11-22,forecast,replenishment stopped; stock 290 units at end_date = 6.1 days of cover at last-28-day sales rate
-12,dq_negative_quantity,invoice_line,138225,,,,data_quality,quantity 3 entered as -3
-13,dq_negative_quantity,invoice_line,47871,,,,data_quality,quantity 17 entered as -17
-14,dq_negative_quantity,invoice_line,10178,,,,data_quality,quantity 11 entered as -11
-15,dq_missing_price,invoice_line,98926,,,,data_quality,unit_price and net_amount are NULL
-16,dq_missing_price,invoice_line,39418,,,,data_quality,unit_price and net_amount are NULL
-17,dq_missing_price,invoice_line,12117,,,,data_quality,unit_price and net_amount are NULL
-18,dq_orphan_record,invoice_line,136478,,,,data_quality,product_id 90001 does not exist in PRODUCTS
-19,dq_orphan_record,invoice_line,103642,,,,data_quality,product_id 90002 does not exist in PRODUCTS
-20,dq_duplicate_invoice,invoice,SI-2025-012029,,,,data_quality,invoice entered twice (second copy invoice_id 32497)
-21,dq_duplicate_invoice,invoice,SI-2026-006062,,,,data_quality,invoice entered twice (second copy invoice_id 32498)
+12,dq_negative_quantity,invoice_line,127485,,,,data_quality,quantity 3 entered as -3
+13,dq_negative_quantity,invoice_line,66698,,,,data_quality,quantity 22 entered as -22
+14,dq_negative_quantity,invoice_line,143069,,,,data_quality,quantity 2 entered as -2
+15,dq_missing_price,invoice_line,69839,,,,data_quality,unit_price and net_amount are NULL
+16,dq_missing_price,invoice_line,103113,,,,data_quality,unit_price and net_amount are NULL
+17,dq_missing_price,invoice_line,132891,,,,data_quality,unit_price and net_amount are NULL
+18,dq_orphan_record,invoice_line,74731,,,,data_quality,product_id 90001 does not exist in PRODUCTS
+19,dq_orphan_record,invoice_line,144559,,,,data_quality,product_id 90002 does not exist in PRODUCTS
+20,dq_duplicate_invoice,invoice,SI-2026-001429,,,,data_quality,invoice entered twice (second copy invoice_id 32522)
+21,dq_duplicate_invoice,invoice,SI-2026-012623,,,,data_quality,invoice entered twice (second copy invoice_id 32523)

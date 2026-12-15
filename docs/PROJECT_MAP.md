@@ -1,7 +1,7 @@
 # ERP AI Analyst · proje haritası
 
 > Başka projeden döndüğünde ilk bakacağın yer. Her aşama sonunda PROGRESS.md ile birlikte güncellenir.
-> **Son güncelleme:** 2026-12-15 · **Durum:** A0–A2 bitti, sırada A3 (Power BI)
+> **Son güncelleme:** 2026-12-15 · **Durum:** A0–A2 bitti, A3 (Power BI) sürüyor: model + 1. sayfa Desktop kontrolünde
 
 ![Proje haritası](project_map.svg)
 
@@ -33,8 +33,8 @@ AI Analist
 │   ├── 4 kalite kontrolü → 10 hatanın 10'u yakalandı, yanlış alarm 0
 │   └── mutabakat: hiçbir satır / kuruş kaybolmuyor, tutmazsa yükleme durur
 │
-├── ③ PANO             Power BI, 4 sayfa                                    ⏳ A3 (sırada)
-│   ├── Yönetici özeti (KPI + AI yorum kutusu)
+├── ③ PANO             Power BI, 4 sayfa                                    ⏳ A3 (sürüyor)
+│   ├── Yönetici özeti (KPI + AI yorum kutusu)          ✅ dosyalar hazır, kontrolde
 │   ├── Satış kırılımı (ürün/müşteri/bölge, fiyat-hacim-karışım şelalesi)
 │   ├── Stok riski
 │   └── Veri kalitesi
@@ -90,25 +90,32 @@ ERP-AI-Analyst/
 │
 ├── sql/
 │   ├── 01_source_schema.sql   erp.* : 8 ham ERP tablosu
-│   ├── 02_star_schema.sql     dw.*  : DIM_*, FACT_SALES, FACT_STOCK_DAILY, DQ_ISSUES, ETL_RUN
-│   └── 03_views_powerbi.sql   pbi.* : Power BI'ın okuduğu 8 görünüm
+│   ├── 02_star_schema.sql     dw.*  : DIM_*, FACT_SALES, FACT_STOCK_DAILY, DQ_ISSUES, ETL_RUN, AI_INSIGHTS
+│   └── 03_views_powerbi.sql   pbi.* : Power BI'ın okuduğu 9 görünüm
 │
 ├── src/analyst/
 │   ├── config.py           .env'den bağlantı ayarları
 │   ├── check_db.py         SQL Server bağlantı testi
 │   ├── generate_data.py    ★ sahte veri + gizli olaylar (seed 42, bitiş 22.11.2026)
-│   └── etl.py              ★ erp → dw, kalite kontrolleri, mutabakat
+│   ├── etl.py              ★ erp → dw, kalite kontrolleri, mutabakat
+│   └── check_measures.py   Power BI ölçülerinin SQL'den beklenen değerleri
 │
 ├── eval/
 │   └── planted_events.csv  cevap anahtarı: gizlenen 21 olay
 │
-├── tests/                  23 test (hepsi geçiyor)
+├── tests/                  29 test (hepsi geçiyor)
 │
 ├── docs/
 │   ├── PROJECT_MAP.md      bu dosya
 │   └── project_map.svg     tek bakışta görsel
 │
-└── powerbi/  n8n/          şimdilik boş, A3 / A6'da dolacak
+├── powerbi/
+│   ├── ERPAnalyst.pbip     ★ Desktop'ta bunu aç
+│   ├── ERPAnalyst.SemanticModel/  model (TMDL): tablolar, ilişkiler, DAX ölçüleri
+│   ├── ERPAnalyst.Report/         rapor (PBIR): tema + sayfalar
+│   └── CHECKLIST.md        Desktop'ta açınca kontrol listesi + beklenen değerler
+│
+└── n8n/                    şimdilik boş, A6'da dolacak
 ```
 
 ## 4. Asla esnemeyen kurallar

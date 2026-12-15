@@ -52,15 +52,15 @@
     <text x="266.5" y="222" text-anchor="middle" class="stage-line">Mutabakat</text>
   </g>
 
-  <!-- A3 next -->
+  <!-- A3 in progress -->
   <g>
     <rect x="356" y="110" width="155" height="140" rx="10" fill="#fff4e0" stroke="#d98a00" stroke-width="2.5"/>
     <path d="M356,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#d98a00"/>
-    <text x="433.5" y="131" text-anchor="middle" class="stage-head">A3 · PANO ▶ SIRADA</text>
+    <text x="433.5" y="131" text-anchor="middle" class="stage-head">A3 · PANO ▶ SÜRÜYOR</text>
     <text x="433.5" y="162" text-anchor="middle" class="stage-line">Power BI · 4 sayfa</text>
     <text x="433.5" y="182" text-anchor="middle" class="stage-line">Özet · Satış kırılımı</text>
     <text x="433.5" y="202" text-anchor="middle" class="stage-line">Stok riski · Veri kalitesi</text>
-    <text x="433.5" y="222" text-anchor="middle" class="stage-line">TMDL / PBIR dosyaları</text>
+    <text x="433.5" y="222" text-anchor="middle" class="stage-line">Model + 1. sayfa hazır</text>
   </g>
 
   <!-- A4 todo -->

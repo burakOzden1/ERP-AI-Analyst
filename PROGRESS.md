@@ -35,11 +35,14 @@
 - Toplam yüklenen net ciro 13.702.201 USD; 147.840 satış satırı.
 
 ## Sıradaki adım
-**Bekleniyor:** kullanıcı Power BI Desktop kurulumunu kontrol ediyor.
+**Power BI Desktop hazır:** 2.160.1233.0 (Kasım 2026). PBIP ve PBIR bu sürümde genel kullanımda (önizleme ayarı gerekmiyor).
+Test kaydından okunan biçim (A3 bunlara uyacak): `definition.pbir` 4.0 · report şeması 3.4.0 · page şeması 2.1.0 ·
+`definition.pbism` 4.2 · TMDL compatibilityLevel 1606 · tema Fluent2-CY26SU11 · `.platform` şeması 2.0.0.
+Kararlar: model kültürü `en-US` (Desktop varsayılanı tr-TR), otomatik tarih tabloları kapalı (`DIM_DATE` var).
 A3 · Power BI (PBIP/TMDL/PBIR): önce Microsoft'un güncel PBIP/TMDL/PBIR dokümantasyonu kontrol edilecek, sonra A3-a model (TMDL) ve 1. sayfa.
 
 ## Açık sorunlar / notlar
-- Power BI Desktop bu PC'de bulunamadı (A3'ten önce kurulmalı; Store sürümü önerilir).
+- Power BI Desktop kurulu (2.160.1233.0).
 - n8n kurulu değil (A6'dan önce).
 - Bu PC'de 3 SQL Server örneği var; proje `localhost` (2022 Developer, 16.x) kullanıyor.
 - `ai_insights` tablosu A4'te gelecek; A3'teki AI yorum kutusu ona bağlanacak.

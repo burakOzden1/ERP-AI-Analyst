@@ -3,9 +3,9 @@
   "name": "kpiMargin",
   "position": {
     "x": 647,
-    "y": 108,
+    "y": 118,
     "z": 3300,
-    "height": 112,
+    "height": 106,
     "width": 193,
     "tabOrder": 3300
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Sales.Margin % Last Week",
-              "nativeQueryRef": "Margin % Last Week"
+              "nativeQueryRef": "Margin % Last Week",
+              "displayName": "Margin, last week"
             }
           ]
         }
@@ -48,6 +49,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

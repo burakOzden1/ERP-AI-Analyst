@@ -3,9 +3,9 @@
   "name": "weekLabel",
   "position": {
     "x": 20,
-    "y": 56,
+    "y": 52,
     "z": 1000,
-    "height": 40,
+    "height": 56,
     "width": 520,
     "tabOrder": 1000
   },
@@ -66,6 +66,13 @@
       "labels": [
         {
           "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {

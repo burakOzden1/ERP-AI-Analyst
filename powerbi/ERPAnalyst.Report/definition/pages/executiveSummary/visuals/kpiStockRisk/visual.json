@@ -3,9 +3,9 @@
   "name": "kpiStockRisk",
   "position": {
     "x": 856,
-    "y": 108,
+    "y": 118,
     "z": 3400,
-    "height": 112,
+    "height": 106,
     "width": 193,
     "tabOrder": 3400
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Stock.Products at Stock Risk",
-              "nativeQueryRef": "Products at Stock Risk"
+              "nativeQueryRef": "Products at Stock Risk",
+              "displayName": "Products at stock risk"
             }
           ]
         }
@@ -48,6 +49,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

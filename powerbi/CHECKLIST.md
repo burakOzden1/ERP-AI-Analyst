@@ -40,6 +40,12 @@ Power BI Desktop is only used to open, refresh and visually check it.
 
 _None yet._ Any visual that does not open in Desktop is simplified or listed here.
 
+## Locale
+
+Number and month formats follow the Desktop language (a Turkish UI shows `-11,0%` and `Kas 2026`).
+For English portfolio screenshots set **Options → Global → Regional settings** to English (United States).
+Cards and the chart axis use no display units, so values never get a locale-specific suffix like `B`.
+
 ## Saving
 
 Desktop may rewrite some files on save (formatting, extra default properties).

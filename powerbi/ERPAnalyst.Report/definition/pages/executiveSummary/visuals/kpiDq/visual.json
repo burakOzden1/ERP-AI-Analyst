@@ -3,9 +3,9 @@
   "name": "kpiDq",
   "position": {
     "x": 1065,
-    "y": 108,
+    "y": 118,
     "z": 3500,
-    "height": 112,
+    "height": 106,
     "width": 193,
     "tabOrder": 3500
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Data Quality.Data Quality Issues",
-              "nativeQueryRef": "Data Quality Issues"
+              "nativeQueryRef": "Data Quality Issues",
+              "displayName": "Data quality issues"
             }
           ]
         }
@@ -48,6 +49,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

@@ -3,9 +3,9 @@
   "name": "kpiRevenue",
   "position": {
     "x": 20,
-    "y": 108,
+    "y": 118,
     "z": 3000,
-    "height": 112,
+    "height": 106,
     "width": 193,
     "tabOrder": 3000
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Sales.Revenue Last Week",
-              "nativeQueryRef": "Revenue Last Week"
+              "nativeQueryRef": "Revenue Last Week",
+              "displayName": "Revenue, last week"
             }
           ]
         }
@@ -48,6 +49,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

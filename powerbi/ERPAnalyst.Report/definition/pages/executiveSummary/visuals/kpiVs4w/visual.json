@@ -3,9 +3,9 @@
   "name": "kpiVs4w",
   "position": {
     "x": 229,
-    "y": 108,
+    "y": 118,
     "z": 3100,
-    "height": 112,
+    "height": 106,
     "width": 193,
     "tabOrder": 3100
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Sales.Revenue vs 4-Week Avg %",
-              "nativeQueryRef": "Revenue vs 4-Week Avg %"
+              "nativeQueryRef": "Revenue vs 4-Week Avg %",
+              "displayName": "vs 4-week average"
             }
           ]
         }
@@ -48,6 +49,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

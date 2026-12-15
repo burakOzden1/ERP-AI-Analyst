@@ -1,0 +1,109 @@
+table 'Data Quality'
+	lineageTag: 8161838e-9999-5be7-89f6-2bee08807457
+
+	measure 'Data Quality Issues' = COUNTROWS ( 'Data Quality' ) + 0
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 6dabcf25-a2e8-5bd9-800d-61965bedf4b7
+
+	measure 'Amount at Risk' = SUM ( 'Data Quality'[Amount at Risk Value] )
+		formatString: \$#,0.00
+		displayFolder: Data Quality
+		lineageTag: 5513f912-7470-58cf-8967-6c51f34c90f9
+
+	column 'Issue ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5db77b21-0385-516a-b970-4ce8d72962a3
+		summarizeBy: none
+		sourceColumn: issue_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Issue Type'
+		dataType: string
+		lineageTag: c122c459-f8ee-5a65-9516-443e1e4d1889
+		summarizeBy: none
+		sourceColumn: issue_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Severity
+		dataType: string
+		lineageTag: 736e99a3-3ff1-5ff0-97b8-52e6696c7366
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Source Table'
+		dataType: string
+		lineageTag: 58bf9d06-f650-54e7-9a32-9032e3c7bc2a
+		summarizeBy: none
+		sourceColumn: source_table
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Record Key'
+		dataType: string
+		lineageTag: 2860bd42-4d4d-5a37-8e34-621f8af6e535
+		summarizeBy: none
+		sourceColumn: record_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice No'
+		dataType: string
+		lineageTag: 117f5605-c5f6-5e4c-8f8f-2125e2a8591e
+		summarizeBy: none
+		sourceColumn: invoice_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Issue Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 09981756-8a51-5bc9-ba76-92f5378872a0
+		summarizeBy: none
+		sourceColumn: issue_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Description
+		dataType: string
+		lineageTag: fe6b284a-8189-59e6-899a-2cdb54f76dda
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Action Taken'
+		dataType: string
+		lineageTag: ac7a69fe-7c28-566a-918d-ab5dd1244c8f
+		summarizeBy: none
+		sourceColumn: action_taken
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Amount at Risk Value'
+		dataType: decimal
+		formatString: \$#,0.00
+		isHidden
+		lineageTag: 62b2fff5-9fe4-58dd-b692-05cdbcad7732
+		summarizeBy: none
+		sourceColumn: amount_at_risk
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Data Quality' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="pbi", Item="V_DQ_ISSUES"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

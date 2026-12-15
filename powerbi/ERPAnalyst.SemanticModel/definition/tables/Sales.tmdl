@@ -1,0 +1,245 @@
+table Sales
+	lineageTag: 20f32006-2b66-5206-ac81-85de95d0996b
+
+	measure Revenue = SUM ( Sales[Net Amount] )
+		formatString: \$#,0
+		displayFolder: Sales
+		lineageTag: f7a5394c-e406-5a7e-9948-0990fbf1ff3b
+
+	measure 'Cost of Goods Sold' = SUM ( Sales[Cost Amount] )
+		formatString: \$#,0
+		displayFolder: Sales
+		lineageTag: 45914840-67fe-59d1-a291-83396d9872c6
+
+	measure 'Gross Profit' = [Revenue] - [Cost of Goods Sold]
+		formatString: \$#,0
+		displayFolder: Sales
+		lineageTag: abe58cb2-6ebf-5843-8a05-26e92f2e1032
+
+	measure 'Margin %' = DIVIDE ( [Gross Profit], [Revenue] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Sales
+		lineageTag: fa069b33-b667-5c3b-a186-02d1b4d890cc
+
+	measure 'Units Sold' = SUM ( Sales[Quantity] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: d9a666e1-66c3-5537-82ba-ba4830ab6aa1
+
+	measure 'Discount %' = DIVIDE ( SUM ( Sales[Discount Amount] ), SUM ( Sales[Gross Amount] ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Sales
+		lineageTag: 8d939a33-8328-5a64-b06f-5cc6dfa731d5
+
+	measure 'Report Week Index' =
+			VAR LastSaleDate = CALCULATE ( MAX ( Sales[Sales Date] ), REMOVEFILTERS () )
+			RETURN
+			    LOOKUPVALUE ( 'Date'[Week Index], 'Date'[Date], LastSaleDate )
+		formatString: 0
+		isHidden
+		displayFolder: Weekly KPIs
+		lineageTag: 84f70d17-4269-5496-92a1-ba0c1ad0cdc1
+
+	measure 'Report Week Label' =
+			VAR WeekStart = LOOKUPVALUE ( 'Date'[Week Start], 'Date'[Week Index], [Report Week Index] )
+			RETURN
+			    "Week of " & FORMAT ( WeekStart, "d mmm" ) & " to " & FORMAT ( WeekStart + 6, "d mmm yyyy" )
+		displayFolder: Weekly KPIs
+		lineageTag: b101e447-3724-5349-afa3-c7b56f4d373f
+
+	measure 'Revenue Last Week' =
+			VAR Wk = [Report Week Index]
+			RETURN
+			    CALCULATE ( [Revenue], REMOVEFILTERS ( 'Date' ), 'Date'[Week Index] = Wk )
+		formatString: \$#,0
+		displayFolder: Weekly KPIs
+		lineageTag: 3fc59500-d568-528e-9ece-707d5e976ee6
+
+	measure 'Revenue Prior Week' =
+			VAR Wk = [Report Week Index]
+			RETURN
+			    CALCULATE ( [Revenue], REMOVEFILTERS ( 'Date' ), 'Date'[Week Index] = Wk - 1 )
+		formatString: \$#,0
+		displayFolder: Weekly KPIs
+		lineageTag: a01fa775-daad-5b7a-9b14-f2841e81bfc4
+
+	measure 'Revenue 4-Week Avg' =
+			VAR Wk = [Report Week Index]
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Revenue], REMOVEFILTERS ( 'Date' ), 'Date'[Week Index] >= Wk - 4, 'Date'[Week Index] <= Wk - 1 ),
+			        4
+			    )
+		formatString: \$#,0
+		displayFolder: Weekly KPIs
+		lineageTag: eebe3538-8a64-54fe-ad42-6619f74deb9e
+
+	measure 'Revenue Same Week LY' =
+			VAR Wk = [Report Week Index]
+			RETURN
+			    CALCULATE ( [Revenue], REMOVEFILTERS ( 'Date' ), 'Date'[Week Index] = Wk - 52 )
+		formatString: \$#,0
+		displayFolder: Weekly KPIs
+		lineageTag: 01281448-e240-5431-b6ce-cdff31813fde
+
+	measure 'Revenue vs Prior Week %' = DIVIDE ( [Revenue Last Week] - [Revenue Prior Week], [Revenue Prior Week] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Weekly KPIs
+		lineageTag: eba9d94f-f2b6-5704-9b23-0f690f295ca1
+
+	measure 'Revenue vs 4-Week Avg %' = DIVIDE ( [Revenue Last Week] - [Revenue 4-Week Avg], [Revenue 4-Week Avg] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Weekly KPIs
+		lineageTag: f2b0273f-4fee-5088-9529-686149c7411a
+
+	measure 'Revenue vs Last Year %' = DIVIDE ( [Revenue Last Week] - [Revenue Same Week LY], [Revenue Same Week LY] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Weekly KPIs
+		lineageTag: 8219880a-7139-530b-a066-5bb0ca535b9e
+
+	measure 'Gross Profit Last Week' =
+			VAR Wk = [Report Week Index]
+			RETURN
+			    CALCULATE ( [Gross Profit], REMOVEFILTERS ( 'Date' ), 'Date'[Week Index] = Wk )
+		formatString: \$#,0
+		displayFolder: Weekly KPIs
+		lineageTag: 984cd23b-ac25-554d-aaf2-71036b90fc73
+
+	measure 'Margin % Last Week' = DIVIDE ( [Gross Profit Last Week], [Revenue Last Week] )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Weekly KPIs
+		lineageTag: b4d49ee0-26c2-5192-afe4-30fdecfac1d2
+
+	measure 'Margin % 4-Week Avg' =
+			VAR Wk = [Report Week Index]
+			VAR Weeks = FILTER ( ALL ( 'Date'[Week Index] ), 'Date'[Week Index] >= Wk - 4 && 'Date'[Week Index] <= Wk - 1 )
+			RETURN
+			    DIVIDE ( CALCULATE ( [Gross Profit], REMOVEFILTERS ( 'Date' ), Weeks ), CALCULATE ( [Revenue], REMOVEFILTERS ( 'Date' ), Weeks ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Weekly KPIs
+		lineageTag: b5f38fc4-01ba-5a4c-bd16-797adc196dc3
+
+	measure 'Margin Change vs 4-Week Avg (pts)' = ( [Margin % Last Week] - [Margin % 4-Week Avg] ) * 100
+		formatString: +0.0" pts";-0.0" pts";0.0" pts"
+		displayFolder: Weekly KPIs
+		lineageTag: 2d935c01-6f6a-5d5c-84c9-c9463d24f764
+
+	measure 'Revenue Trend (26 Weeks)' =
+			VAR Wk = [Report Week Index]
+			VAR ThisWeek = MAX ( 'Date'[Week Index] )
+			RETURN
+			    IF ( ThisWeek > Wk - 26 && ThisWeek <= Wk, [Revenue] )
+		formatString: \$#,0
+		displayFolder: Weekly KPIs
+		lineageTag: c9a6843e-8af5-57c6-b108-4469e12279ea
+
+	column 'Sales Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 49cd1b5e-4018-5e86-a8fc-3639dc834b17
+		summarizeBy: none
+		sourceColumn: sales_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Customer Key'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: fa6fca40-5554-5ff9-b22e-84b0a5abcaf1
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Key'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 69af2bc6-9e26-5dea-951c-efdbb5157f62
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Region Key'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: aeb467bf-fc71-532f-9765-5e28fa53314d
+		summarizeBy: none
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice No'
+		dataType: string
+		lineageTag: 09ba67ef-423a-5e6d-b4c9-b22b6d09b573
+		summarizeBy: none
+		sourceColumn: invoice_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: #,0
+		isHidden
+		lineageTag: 4857e9b9-890f-5e4b-a719-f1e8304ecdb7
+		summarizeBy: none
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gross Amount'
+		dataType: decimal
+		formatString: \$#,0.00
+		isHidden
+		lineageTag: 5c40ba4a-cadf-5d68-94a7-b6cc70cc9857
+		summarizeBy: none
+		sourceColumn: gross_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Amount'
+		dataType: decimal
+		formatString: \$#,0.00
+		isHidden
+		lineageTag: 6e0914ef-ff90-5e2f-a20f-ea03a78075a9
+		summarizeBy: none
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Net Amount'
+		dataType: decimal
+		formatString: \$#,0.00
+		isHidden
+		lineageTag: abe04f26-3411-5f46-88e4-4712e20dba0e
+		summarizeBy: none
+		sourceColumn: net_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Amount'
+		dataType: decimal
+		formatString: \$#,0.00
+		isHidden
+		lineageTag: ab0419a9-7f3f-511b-9e04-bb761dc973a8
+		summarizeBy: none
+		sourceColumn: cost_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="pbi", Item="V_SALES"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

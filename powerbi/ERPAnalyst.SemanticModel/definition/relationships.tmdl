@@ -1,0 +1,23 @@
+relationship f8258c1b-b20b-5ef5-9996-13e7b763813f
+	fromColumn: Sales.'Sales Date'
+	toColumn: Date.Date
+
+relationship c37176e5-f701-5f0e-b545-0561e014fc95
+	fromColumn: Sales.'Customer Key'
+	toColumn: Customer.'Customer Key'
+
+relationship 7d7f4e0b-7983-57e6-925b-a34cfbcda687
+	fromColumn: Sales.'Product Key'
+	toColumn: Product.'Product Key'
+
+relationship 8bbe84f3-a471-5c5d-98a9-4ed601c6832a
+	fromColumn: Sales.'Region Key'
+	toColumn: Region.'Region Key'
+
+relationship e97553bc-6f9e-5831-a7a3-5d21d509a7cd
+	fromColumn: Stock.'Stock Date'
+	toColumn: Date.Date
+
+relationship f527e063-622d-5223-9664-065601beda02
+	fromColumn: Stock.'Product Key'
+	toColumn: Product.'Product Key'

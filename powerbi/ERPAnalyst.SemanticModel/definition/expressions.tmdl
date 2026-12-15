@@ -1,0 +1,9 @@
+expression SqlServer = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 1c1c498f-b07c-574f-bb1f-48dcf9f1a71b
+
+	annotation PBI_ResultType = Text
+
+expression SqlDatabase = "ERPAnalyst" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: fd3e43b2-c7b4-54ae-8bcb-70dfbccfa612
+
+	annotation PBI_ResultType = Text

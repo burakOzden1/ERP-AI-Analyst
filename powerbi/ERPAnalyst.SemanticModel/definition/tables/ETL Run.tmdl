@@ -1,0 +1,91 @@
+table 'ETL Run'
+	lineageTag: d4be15cf-0ceb-5ff2-8c2a-612ae55719c9
+
+	measure 'Data Through Label' = "Data through " & FORMAT ( MAX ( 'ETL Run'[Data Through] ), "d mmm yyyy" )
+		displayFolder: Data Quality
+		lineageTag: 7336ff54-636c-5411-bf69-3bc50d5d1276
+
+	column 'Loaded At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: fe2d9393-aed5-5adf-86cf-66569ee4a3c3
+		summarizeBy: none
+		sourceColumn: loaded_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Through'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 064a25cb-4b93-59ec-a2cd-a037d42f283d
+		summarizeBy: none
+		sourceColumn: data_through
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Source Lines'
+		dataType: int64
+		formatString: #,0
+		lineageTag: d6991acf-3dad-5e9d-81f3-e28a30c0ee85
+		summarizeBy: none
+		sourceColumn: source_lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cancelled Lines'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 24af6736-f986-5c4f-9336-3d02c54d2d47
+		summarizeBy: none
+		sourceColumn: cancelled_lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Excluded Lines'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 542291f7-948e-5be9-b319-7e4ffe714fd6
+		summarizeBy: none
+		sourceColumn: excluded_lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loaded Lines'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8a16f341-1f68-5447-b380-5d264dc4cc8a
+		summarizeBy: none
+		sourceColumn: loaded_lines
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Issue Count'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 12525143-34e6-5b2a-9f93-dc45ba23dd97
+		summarizeBy: none
+		sourceColumn: issue_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Loaded Net Amount'
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: 2da230b6-51a2-59fb-b4af-005843a631ca
+		summarizeBy: none
+		sourceColumn: loaded_net_amount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'ETL Run' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="pbi", Item="V_ETL_RUN"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

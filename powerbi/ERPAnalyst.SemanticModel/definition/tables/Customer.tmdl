@@ -1,0 +1,83 @@
+table Customer
+	lineageTag: ea6cf82c-91e4-5767-9298-1eff94a2f7ce
+
+	column 'Customer Key'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: d0fbfd07-dd76-528c-90c0-b15676fea3bc
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Code'
+		dataType: string
+		lineageTag: 6c3ec3a8-e46b-5388-8d7a-97a047a778ea
+		summarizeBy: none
+		sourceColumn: customer_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		lineageTag: dce5d007-4083-5a59-a4aa-7b89378590f8
+		summarizeBy: none
+		sourceColumn: customer_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: ee190876-ea78-5af8-b7e4-103a97bac51c
+		summarizeBy: none
+		sourceColumn: segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: eff1beee-bd54-5f82-a226-382b9bb9d3cf
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Rep'
+		dataType: string
+		lineageTag: 75d8475c-e489-55c1-9fe6-db5010f81bfc
+		summarizeBy: none
+		sourceColumn: sales_rep_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Terms Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 81d82ff0-8087-5074-936a-cd9d7fe38e02
+		summarizeBy: none
+		sourceColumn: payment_terms_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Since'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d5b4d4e3-3c6c-58fd-9c60-a1c3a7152708
+		summarizeBy: none
+		sourceColumn: created_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="pbi", Item="V_CUSTOMER"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

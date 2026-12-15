@@ -1,0 +1,137 @@
+table Date
+	dataCategory: Time
+	lineageTag: 96f72cf7-8737-5602-8f30-2450721a0ecc
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 8a58d97f-6c36-5191-97e5-d5bf7bff87a6
+		summarizeBy: none
+		sourceColumn: full_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 35fa5cfd-c4cc-52b3-aa36-9f63937f78b5
+		summarizeBy: none
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: 66e3e326-a025-5b44-9af1-7047905a2a71
+		summarizeBy: none
+		sourceColumn: quarter_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month No'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 4b65f905-ccef-5e76-bc0d-f120327dcd09
+		summarizeBy: none
+		sourceColumn: month_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 67f4f7e2-6ee5-5270-a912-4339a44f52f1
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month'
+		dataType: string
+		lineageTag: 7b3a6d1c-89f5-5646-9a7c-a7bfa183c15c
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ISO Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 82550597-11f6-5b07-a57e-8853482a8ddf
+		summarizeBy: none
+		sourceColumn: iso_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ISO Week'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e408ef2-ecab-52d6-a93b-d3cfe6b332c5
+		summarizeBy: none
+		sourceColumn: iso_week
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2bdf20f4-fe17-5f7d-ab96-cf2af383f486
+		summarizeBy: none
+		sourceColumn: week_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Week Index'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 7181d2b0-9568-5a75-abd3-1c2f90dc63df
+		summarizeBy: none
+		sourceColumn: week_index
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Day of Week No'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: bb093df0-b9f5-5c68-b7f9-64a28859aba0
+		summarizeBy: none
+		sourceColumn: day_of_week_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: string
+		lineageTag: 9ce549cf-7434-5478-9960-fd71463ce778
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: 'Day of Week No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Weekend'
+		dataType: boolean
+		lineageTag: 9d489054-f103-546f-89bc-34f928c993c6
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="pbi", Item="V_DATE"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

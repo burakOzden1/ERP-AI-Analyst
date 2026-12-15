@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ERPAnalyst"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e0dc1f35-d6b3-5fe0-a525-4380ccc3401d"
+  }
+}

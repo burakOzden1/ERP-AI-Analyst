@@ -1,0 +1,111 @@
+table Product
+	lineageTag: 12d615cc-ba0e-50b9-a695-edf9f4c3998c
+
+	column 'Product Key'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 6aec24a4-1d2e-50a9-96b3-2cd8320139a4
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: a6255f52-bbd0-54c6-b2be-cfdfbd86afa6
+		summarizeBy: none
+		sourceColumn: sku
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: fe41c55d-f99a-56df-b3d8-3ab16d07fd68
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 6eb46b0f-1aac-51b3-8592-ad4b742ad988
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product Group'
+		dataType: string
+		lineageTag: c82445ea-17da-51ad-946a-e02afe0c4d6c
+		summarizeBy: none
+		sourceColumn: product_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		dataType: string
+		lineageTag: 2346505f-c8e6-54a0-87da-185c752ee73f
+		summarizeBy: none
+		sourceColumn: unit_of_measure
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Launch Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d6edb168-7ba5-55e6-90d0-296a7c615330
+		summarizeBy: none
+		sourceColumn: launch_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Discontinued Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2f184d26-1893-5e43-bf5f-c30145a572e2
+		summarizeBy: none
+		sourceColumn: discontinued_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Reorder Point'
+		dataType: int64
+		formatString: #,0
+		lineageTag: 83cc5103-905a-516b-99c1-d389299bded3
+		summarizeBy: none
+		sourceColumn: reorder_point
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lead Time Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: c7909d13-998c-5d04-826a-11278aedbb92
+		summarizeBy: none
+		sourceColumn: lead_time_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Active'
+		dataType: boolean
+		lineageTag: ae38d51e-8781-52b9-8e65-5547db536d2b
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="pbi", Item="V_PRODUCT"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

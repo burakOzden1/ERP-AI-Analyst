@@ -1,0 +1,89 @@
+table 'AI Insights'
+	lineageTag: b0c2ba67-61f8-52b9-9e2c-ae4ff37a6e7d
+
+	measure 'AI Commentary' =
+			VAR Latest = TOPN ( 1, 'AI Insights', 'AI Insights'[Created At], DESC )
+			VAR Txt = MAXX ( Latest, 'AI Insights'[Commentary] )
+			RETURN
+			    IF ( ISBLANK ( Txt ), "AI commentary will appear here after the first weekly run.", Txt )
+		displayFolder: AI
+		lineageTag: 65cea587-1c11-504c-ba64-771ed133c46b
+
+	measure 'AI Actions' =
+			VAR Latest = TOPN ( 1, 'AI Insights', 'AI Insights'[Created At], DESC )
+			RETURN
+			    MAXX ( Latest, 'AI Insights'[Actions] )
+		displayFolder: AI
+		lineageTag: 220f1dc2-ee3a-5926-bf17-f0071552a3b8
+
+	column 'Insight ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 53db8667-e2cb-5c51-b5c9-fdad1a0094d8
+		summarizeBy: none
+		sourceColumn: insight_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Week Start'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 904100a7-bca0-521f-a699-4492fe3e4d50
+		summarizeBy: none
+		sourceColumn: week_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Created At'
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		lineageTag: 56e452a7-538d-5c6f-b1ac-017afe85a52c
+		summarizeBy: none
+		sourceColumn: created_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column Commentary
+		dataType: string
+		lineageTag: 7d9d489a-8609-55d8-92c5-93b6151efc35
+		summarizeBy: none
+		sourceColumn: commentary
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actions
+		dataType: string
+		lineageTag: 54a01710-2394-51ac-a036-60cc7d15f8ae
+		summarizeBy: none
+		sourceColumn: actions
+
+		annotation SummarizationSetBy = Automatic
+
+	column Model
+		dataType: string
+		lineageTag: 63f37c7f-d542-5651-b650-0d61962b03ab
+		summarizeBy: none
+		sourceColumn: model_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Gate Passed'
+		dataType: boolean
+		lineageTag: 23a58372-083e-5696-b376-daddfccec006
+		summarizeBy: none
+		sourceColumn: gate_passed
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'AI Insights' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="pbi", Item="V_AI_INSIGHTS"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

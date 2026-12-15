@@ -1,0 +1,39 @@
+table Region
+	lineageTag: 7f13be48-d608-55f1-bfac-d278091b4fc7
+
+	column 'Region Key'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a7311202-796a-534c-8c9f-4b9499037a82
+		summarizeBy: none
+		sourceColumn: region_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Region Code'
+		dataType: string
+		lineageTag: 54737120-50e0-5983-bd5e-48a84889bb31
+		summarizeBy: none
+		sourceColumn: region_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: d864a0d3-5932-516e-b2a8-1cf99c1c24df
+		summarizeBy: none
+		sourceColumn: region_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Region = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="pbi", Item="V_REGION"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

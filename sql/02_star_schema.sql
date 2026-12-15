@@ -14,6 +14,7 @@ DROP TABLE IF EXISTS dw.FACT_SALES;
 DROP TABLE IF EXISTS dw.FACT_STOCK_DAILY;
 DROP TABLE IF EXISTS dw.DQ_ISSUES;
 DROP TABLE IF EXISTS dw.ETL_RUN;
+DROP TABLE IF EXISTS dw.AI_INSIGHTS;
 DROP TABLE IF EXISTS dw.DIM_DATE;
 DROP TABLE IF EXISTS dw.DIM_CUSTOMER;
 DROP TABLE IF EXISTS dw.DIM_PRODUCT;
@@ -127,5 +128,18 @@ CREATE TABLE dw.ETL_RUN (
     loaded_lines       INT            NOT NULL,
     issue_count        INT            NOT NULL,
     loaded_net_amount  DECIMAL(18, 2) NOT NULL
+);
+
+/* ---------- AI commentary (written by narrator.py in stage A4, read by Power BI) ---------- */
+
+-- One row per weekly run. Every number in the text has passed the number gate.
+CREATE TABLE dw.AI_INSIGHTS (
+    insight_id       INT            NOT NULL CONSTRAINT PK_AI_INSIGHTS PRIMARY KEY,
+    week_start_date  DATE           NOT NULL,
+    created_at       DATETIME2(0)   NOT NULL,
+    commentary       NVARCHAR(2000) NOT NULL,
+    actions          NVARCHAR(2000) NOT NULL,
+    model_name       VARCHAR(50)    NOT NULL,
+    gate_passed      BIT            NOT NULL
 );
 GO

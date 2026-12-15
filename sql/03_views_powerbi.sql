@@ -53,3 +53,9 @@ CREATE OR ALTER VIEW pbi.V_ETL_RUN AS
 SELECT loaded_at, data_through, source_lines, cancelled_lines, excluded_lines, loaded_lines, issue_count, loaded_net_amount
 FROM dw.ETL_RUN;
 GO
+
+CREATE OR ALTER VIEW pbi.V_AI_INSIGHTS AS
+SELECT insight_id, week_start_date, created_at, commentary, actions, model_name, gate_passed
+FROM dw.AI_INSIGHTS
+WHERE gate_passed = 1;
+GO

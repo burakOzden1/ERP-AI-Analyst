@@ -2,6 +2,7 @@
 
 > Oturum başında: `git pull` → bu dosyayı oku → kaldığın yerden devam et.
 > Her aşama ve oturum sonunda güncelle, commit et, push et.
+> Hızlı genel bakış: [docs/PROJECT_MAP.md](docs/PROJECT_MAP.md) (görsel + ağaç); her aşama sonunda o da güncellenir.
 
 **Son güncelleme:** 2026-12-15
 
@@ -34,6 +35,7 @@
 - Toplam yüklenen net ciro 13.702.201 USD; 147.840 satış satırı.
 
 ## Sıradaki adım
+**Bekleniyor:** kullanıcı Power BI Desktop kurulumunu kontrol ediyor.
 A3 · Power BI (PBIP/TMDL/PBIR): önce Microsoft'un güncel PBIP/TMDL/PBIR dokümantasyonu kontrol edilecek, sonra A3-a model (TMDL) ve 1. sayfa.
 
 ## Açık sorunlar / notlar

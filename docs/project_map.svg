@@ -1,0 +1,214 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/>
+    </marker>
+    <marker id="arrow-grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/>
+    </marker>
+    <style>
+      .title { font-size: 26px; font-weight: 700; fill: #111827; }
+      .subtitle { font-size: 14px; fill: #4b5563; }
+      .section { font-size: 12px; font-weight: 700; fill: #6b7280; letter-spacing: 1.5px; }
+      .stage-head { font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+      .stage-line { font-size: 12.5px; fill: #1f2937; }
+      .node-title { font-size: 15px; font-weight: 700; fill: #111827; }
+      .node-line { font-size: 12.5px; fill: #374151; }
+      .edge-label { font-size: 12px; font-weight: 600; fill: #374151; }
+      .rule-title { font-size: 13.5px; font-weight: 700; fill: #7f1d1d; }
+      .rule-line { font-size: 12.5px; fill: #374151; }
+      .legend { font-size: 12.5px; fill: #374151; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="750" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="22" y="42" class="title">ERP AI Analyst · proje haritası</text>
+  <text x="22" y="66" class="subtitle">Sahte bir toptancının satış ve stok verisinden her pazartesi kendiliğinden "ne oldu, neden oldu, ne yapmalı" raporu çıkaran AI analist</text>
+
+  <!-- ============ STAGES ============ -->
+  <text x="22" y="100" class="section">AŞAMALAR  (A0 kurulum ✓)</text>
+
+  <!-- A1 done -->
+  <g>
+    <rect x="22" y="110" width="155" height="140" rx="10" fill="#e8f5ee" stroke="#1f8a4c" stroke-width="1.5"/>
+    <path d="M22,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#1f8a4c"/>
+    <text x="99.5" y="131" text-anchor="middle" class="stage-head">A1 · VERİ ✓</text>
+    <text x="99.5" y="162" text-anchor="middle" class="stage-line">Sahte ERP</text>
+    <text x="99.5" y="182" text-anchor="middle" class="stage-line">300 müşteri · 400 ürün</text>
+    <text x="99.5" y="202" text-anchor="middle" class="stage-line">2 yıl · 150 bin satır</text>
+    <text x="99.5" y="222" text-anchor="middle" class="stage-line">21 gizli olay</text>
+  </g>
+
+  <!-- A2 done -->
+  <g>
+    <rect x="189" y="110" width="155" height="140" rx="10" fill="#e8f5ee" stroke="#1f8a4c" stroke-width="1.5"/>
+    <path d="M189,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#1f8a4c"/>
+    <text x="266.5" y="131" text-anchor="middle" class="stage-head">A2 · TEMİZLİK ✓</text>
+    <text x="266.5" y="162" text-anchor="middle" class="stage-line">Yıldız şema</text>
+    <text x="266.5" y="182" text-anchor="middle" class="stage-line">4 kalite kontrolü</text>
+    <text x="266.5" y="202" text-anchor="middle" class="stage-line">10/10 hata yakalandı</text>
+    <text x="266.5" y="222" text-anchor="middle" class="stage-line">Mutabakat</text>
+  </g>
+
+  <!-- A3 next -->
+  <g>
+    <rect x="356" y="110" width="155" height="140" rx="10" fill="#fff4e0" stroke="#d98a00" stroke-width="2.5"/>
+    <path d="M356,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#d98a00"/>
+    <text x="433.5" y="131" text-anchor="middle" class="stage-head">A3 · PANO ▶ SIRADA</text>
+    <text x="433.5" y="162" text-anchor="middle" class="stage-line">Power BI · 4 sayfa</text>
+    <text x="433.5" y="182" text-anchor="middle" class="stage-line">Özet · Satış kırılımı</text>
+    <text x="433.5" y="202" text-anchor="middle" class="stage-line">Stok riski · Veri kalitesi</text>
+    <text x="433.5" y="222" text-anchor="middle" class="stage-line">TMDL / PBIR dosyaları</text>
+  </g>
+
+  <!-- A4 todo -->
+  <g>
+    <rect x="523" y="110" width="155" height="140" rx="10" fill="#f3f4f6" stroke="#8a94a3" stroke-width="1.5"/>
+    <path d="M523,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#8a94a3"/>
+    <text x="600.5" y="131" text-anchor="middle" class="stage-head">A4 · NEDEN</text>
+    <text x="600.5" y="162" text-anchor="middle" class="stage-line">Fiyat-hacim-karışım</text>
+    <text x="600.5" y="182" text-anchor="middle" class="stage-line">Claude yorumu</text>
+    <text x="600.5" y="202" text-anchor="middle" class="stage-line">Sayı kapısı</text>
+    <text x="600.5" y="222" text-anchor="middle" class="stage-line">→ ai_insights</text>
+  </g>
+
+  <!-- A5 todo -->
+  <g>
+    <rect x="690" y="110" width="155" height="140" rx="10" fill="#f3f4f6" stroke="#8a94a3" stroke-width="1.5"/>
+    <path d="M690,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#8a94a3"/>
+    <text x="767.5" y="131" text-anchor="middle" class="stage-head">A5 · ML</text>
+    <text x="767.5" y="162" text-anchor="middle" class="stage-line">8 haftalık tahmin</text>
+    <text x="767.5" y="182" text-anchor="middle" class="stage-line">Stok bitiş günü</text>
+    <text x="767.5" y="202" text-anchor="middle" class="stage-line">Anomali tespiti</text>
+    <text x="767.5" y="222" text-anchor="middle" class="stage-line">Yakalama oranı</text>
+  </g>
+
+  <!-- A6 todo -->
+  <g>
+    <rect x="857" y="110" width="155" height="140" rx="10" fill="#f3f4f6" stroke="#8a94a3" stroke-width="1.5"/>
+    <path d="M857,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#8a94a3"/>
+    <text x="934.5" y="131" text-anchor="middle" class="stage-head">A6 · OTOMASYON</text>
+    <text x="934.5" y="162" text-anchor="middle" class="stage-line">FastAPI uç noktaları</text>
+    <text x="934.5" y="182" text-anchor="middle" class="stage-line">n8n · Pazartesi 08:00</text>
+    <text x="934.5" y="202" text-anchor="middle" class="stage-line">Gmail (test adresi)</text>
+    <text x="934.5" y="222" text-anchor="middle" class="stage-line">Günlük uyarılar</text>
+  </g>
+
+  <!-- A7 todo -->
+  <g>
+    <rect x="1024" y="110" width="155" height="140" rx="10" fill="#f3f4f6" stroke="#8a94a3" stroke-width="1.5"/>
+    <path d="M1024,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#8a94a3"/>
+    <text x="1101.5" y="131" text-anchor="middle" class="stage-head">A7 · PAKETLEME</text>
+    <text x="1101.5" y="162" text-anchor="middle" class="stage-line">README · mimari</text>
+    <text x="1101.5" y="182" text-anchor="middle" class="stage-line">Ölçülmüş sonuçlar</text>
+    <text x="1101.5" y="202" text-anchor="middle" class="stage-line">90 sn demo videosu</text>
+    <text x="1101.5" y="222" text-anchor="middle" class="stage-line">Upwork portföy metni</text>
+  </g>
+
+  <!-- stage chevrons -->
+  <g fill="#4b5563">
+    <path d="M178,174 l9,6 l-9,6 z"/>
+    <path d="M345,174 l9,6 l-9,6 z"/>
+    <path d="M512,174 l9,6 l-9,6 z"/>
+    <path d="M679,174 l9,6 l-9,6 z"/>
+    <path d="M846,174 l9,6 l-9,6 z"/>
+    <path d="M1013,174 l9,6 l-9,6 z"/>
+  </g>
+
+  <!-- ============ DATA FLOW ============ -->
+  <text x="22" y="292" class="section">VERİ AKIŞI</text>
+
+  <!-- SQL Server container -->
+  <rect x="200" y="304" width="620" height="122" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>
+  <text x="214" y="322" class="edge-label" fill="#64748b">SQL Server · veritabanı ERPAnalyst</text>
+
+  <!-- generate_data -->
+  <rect x="22" y="336" width="150" height="66" rx="8" fill="#e8f5ee" stroke="#1f8a4c" stroke-width="1.5"/>
+  <text x="97" y="363" text-anchor="middle" class="node-title">generate_data</text>
+  <text x="97" y="384" text-anchor="middle" class="node-line">sahte veri üretir</text>
+  <line x1="172" y1="369" x2="216" y2="369" stroke="#4b5563" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- erp -->
+  <rect x="218" y="332" width="170" height="78" rx="8" fill="#e8f5ee" stroke="#1f8a4c" stroke-width="1.5"/>
+  <text x="303" y="358" text-anchor="middle" class="node-title">erp</text>
+  <text x="303" y="378" text-anchor="middle" class="node-line">ham ERP · 8 tablo</text>
+  <text x="303" y="396" text-anchor="middle" class="node-line">sadece okunur</text>
+
+  <line x1="388" y1="371" x2="440" y2="371" stroke="#4b5563" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="414" y="362" text-anchor="middle" class="edge-label">etl</text>
+
+  <!-- dw -->
+  <rect x="442" y="332" width="180" height="78" rx="8" fill="#e8f5ee" stroke="#1f8a4c" stroke-width="1.5"/>
+  <text x="532" y="358" text-anchor="middle" class="node-title">dw</text>
+  <text x="532" y="378" text-anchor="middle" class="node-line">yıldız şema</text>
+  <text x="532" y="396" text-anchor="middle" class="node-line">+ DQ_ISSUES</text>
+
+  <line x1="622" y1="371" x2="662" y2="371" stroke="#4b5563" stroke-width="1.8" marker-end="url(#arrow)"/>
+
+  <!-- pbi -->
+  <rect x="664" y="332" width="140" height="78" rx="8" fill="#e8f5ee" stroke="#1f8a4c" stroke-width="1.5"/>
+  <text x="734" y="358" text-anchor="middle" class="node-title">pbi</text>
+  <text x="734" y="378" text-anchor="middle" class="node-line">görünümler</text>
+  <text x="734" y="396" text-anchor="middle" class="node-line">(panonun vitrini)</text>
+
+  <line x1="804" y1="371" x2="876" y2="371" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-grey)"/>
+
+  <!-- Power BI -->
+  <rect x="878" y="332" width="300" height="78" rx="8" fill="#fff4e0" stroke="#d98a00" stroke-width="2.5"/>
+  <text x="1028" y="358" text-anchor="middle" class="node-title">Power BI pano</text>
+  <text x="1028" y="378" text-anchor="middle" class="node-line">özet · kırılım · stok · veri kalitesi</text>
+  <text x="1028" y="396" text-anchor="middle" class="node-line">+ AI yorum kutusu</text>
+
+  <!-- analysis lane -->
+  <path d="M532,410 V470" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-grey)"/>
+
+  <rect x="402" y="472" width="260" height="66" rx="8" fill="#f3f4f6" stroke="#8a94a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="532" y="499" text-anchor="middle" class="node-title">pvm · forecast · anomalies</text>
+  <text x="532" y="520" text-anchor="middle" class="node-line">neden düştü? · ne zaman biter? · ne tuhaf?</text>
+
+  <line x1="662" y1="505" x2="714" y2="505" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-grey)"/>
+
+  <rect x="716" y="472" width="210" height="66" rx="8" fill="#f3f4f6" stroke="#8a94a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="821" y="499" text-anchor="middle" class="node-title">narrator · Claude</text>
+  <text x="821" y="520" text-anchor="middle" class="node-line">yorum + sayı kapısı</text>
+
+  <!-- to Power BI (ai_insights) -->
+  <path d="M926,486 H960 V412" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-grey)"/>
+  <text x="968" y="452" class="edge-label">ai_insights</text>
+
+  <!-- to email -->
+  <line x1="926" y1="522" x2="990" y2="522" stroke="#9ca3af" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-grey)"/>
+  <rect x="992" y="494" width="186" height="56" rx="8" fill="#f3f4f6" stroke="#8a94a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="1085" y="517" text-anchor="middle" class="node-title">n8n → e-posta</text>
+  <text x="1085" y="537" text-anchor="middle" class="node-line">her pazartesi 08:00</text>
+
+  <!-- ============ RULES ============ -->
+  <text x="22" y="584" class="section">ASLA ESNEMEYEN KURALLAR</text>
+
+  <rect x="22" y="596" width="280" height="62" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="38" y="620" class="rule-title">1 · Sadece sahte veri</text>
+  <text x="38" y="642" class="rule-line">işyerinden / Netsis'ten tek satır yok</text>
+
+  <rect x="315" y="596" width="280" height="62" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="331" y="620" class="rule-title">2 · ERP'ye yazma yok</text>
+  <text x="331" y="642" class="rule-line">sadece okur · sipariş, onay, mail yok</text>
+
+  <rect x="608" y="596" width="280" height="62" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="624" y="620" class="rule-title">3 · AI sayı uydurmaz</text>
+  <text x="624" y="642" class="rule-line">rakam Python'dan, cümle Claude'dan</text>
+
+  <rect x="901" y="596" width="278" height="62" rx="8" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="917" y="620" class="rule-title">4 · Gizli bilgi yok</text>
+  <text x="917" y="642" class="rule-line">anahtarlar sadece .env'de</text>
+
+  <!-- ============ LEGEND ============ -->
+  <rect x="22" y="696" width="16" height="16" rx="3" fill="#1f8a4c"/>
+  <text x="46" y="709" class="legend">Bitti</text>
+  <rect x="100" y="696" width="16" height="16" rx="3" fill="#d98a00"/>
+  <text x="124" y="709" class="legend">Sırada</text>
+  <rect x="190" y="696" width="16" height="16" rx="3" fill="#8a94a3"/>
+  <text x="214" y="709" class="legend">Planlandı (kesik çizgi = henüz yok)</text>
+  <text x="1178" y="709" text-anchor="end" class="legend">Yeni PC'de tek komut: <tspan font-family="Consolas, monospace" font-weight="700">.\scripts\bootstrap.ps1</tspan></text>
+</svg>

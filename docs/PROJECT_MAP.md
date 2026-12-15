@@ -1,0 +1,140 @@
+# ERP AI Analyst · proje haritası
+
+> Başka projeden döndüğünde ilk bakacağın yer. Her aşama sonunda PROGRESS.md ile birlikte güncellenir.
+> **Son güncelleme:** 2026-12-15 · **Durum:** A0–A2 bitti, sırada A3 (Power BI)
+
+![Proje haritası](project_map.svg)
+
+**Tek cümlede:** Sahte bir toptancının satış ve stok verisinden her pazartesi kendiliğinden
+"ne oldu, neden oldu, ne yapmalı" raporu çıkaran bir AI analist. Amaç: Upwork portföyü.
+
+**Demo hikâyesi:** Pazartesi sabahı yönetici e-postayı açar: "Ciro %11 düştü, en büyük sebep
+ABC Ltd. 6 haftadır alım yapmıyor; 4 üründe stok 10 gün içinde bitiyor." Kimse rapor hazırlamadı.
+
+---
+
+## 1. Ne yapıyoruz? (amaç ağacı)
+
+```
+AI Analist
+├── ① VERİ            sahte ama gerçekçi bir ERP                         ✅ A1
+│   ├── 300 müşteri, 400 ürün, 4 bölge, 2 yıl, ~150 bin fatura satırı
+│   └── bilerek gizlenen 21 olay → "sistem bunları bulabilecek mi?" sınavı
+│       ├── ABC Ltd. alımı kesti (churn)
+│       ├── Soft Drinks'e %15 zam → satış düştü
+│       ├── 3 üründe tedarik gecikmesi → stok bitti (20–26 gün)
+│       ├── Snacks'te 1 haftalık kampanya
+│       ├── West bölgesinde ani düşüş
+│       ├── 4 üründe stok 10 gün içinde bitecek
+│       └── 10 veri hatası (negatif miktar, mükerrer fatura, boş fiyat, yetim kayıt)
+│
+├── ② TEMİZLİK         ham veriyi analiz edilebilir hale getir               ✅ A2
+│   ├── yıldız şema (satış + günlük stok; etrafında tarih/müşteri/ürün/bölge)
+│   ├── 4 kalite kontrolü → 10 hatanın 10'u yakalandı, yanlış alarm 0
+│   └── mutabakat: hiçbir satır / kuruş kaybolmuyor, tutmazsa yükleme durur
+│
+├── ③ PANO             Power BI, 4 sayfa                                    ⏳ A3 (sırada)
+│   ├── Yönetici özeti (KPI + AI yorum kutusu)
+│   ├── Satış kırılımı (ürün/müşteri/bölge, fiyat-hacim-karışım şelalesi)
+│   ├── Stok riski
+│   └── Veri kalitesi
+│
+├── ④ "NEDEN" MOTORU   rakamı açıkla                                        ○ A4
+│   ├── PVM: ciro farkı = fiyat etkisi + hacim etkisi + karışım etkisi
+│   ├── Claude: hesaplanmış rakamlardan 3 cümle yorum + 3 aksiyon
+│   └── SAYI KAPISI: yorumdaki her sayı Python'un hesabıyla eşleşmeli
+│
+├── ⑤ ML               geleceği tahmin et, tuhaflığı yakala                 ○ A5
+│   ├── 8 haftalık talep tahmini → stok kaç günde biter
+│   ├── anomali tespiti (müşteri / ürün bazında)
+│   └── ÖLÇÜM: gizlenen olayların kaçını bulduk?
+│
+├── ⑥ OTOMASYON        kimse dokunmadan çalışsın                            ○ A6
+│   ├── FastAPI: /run-weekly, /run-daily-alerts
+│   └── n8n: her pazartesi 08:00 → rapor → Gmail (sadece test adresine)
+│
+└── ⑦ PAKETLEME        portföye koy (atlanamaz)                             ○ A7
+    ├── README, mimari şema, ölçülmüş sonuçlar
+    ├── 90 sn demo videosu senaryosu
+    └── Upwork portföy metni + Project Catalog paketi
+```
+
+## 2. Veri nereden nereye akıyor?
+
+| Adım | Ne yapar | Nerede |
+|---|---|---|
+| `generate_data.py` | Sahte ERP verisini ve gizli olayları üretir | → `erp` şeması |
+| `erp` | Ham ERP: 8 tablo (BÜYÜK HARF adlar). **Sadece okunur.** | SQL Server |
+| `etl.py` | Temizler, kalite kontrolü yapar, yıldız şemaya yükler | `erp` → `dw` |
+| `dw` | Yıldız şema + `DQ_ISSUES` (hatalar) + `ETL_RUN` (yükleme kaydı) | SQL Server |
+| `pbi` | Power BI'ın okuduğu görünümler (vitrin) | SQL Server |
+| Power BI | 4 sayfalık pano | `powerbi/` (A3) |
+| `pvm` · `forecast` · `anomalies` | Neden düştü? Ne zaman biter? Ne tuhaf? | A4–A5 |
+| `narrator` | Claude yorum yazar, sayı kapısı kontrol eder → `ai_insights` | A4 |
+| n8n | Her pazartesi raporu e-postayla gönderir | A6 |
+
+Hepsi tek veritabanında (`ERPAnalyst`), üç ayrı şemada: **erp** = ham, **dw** = analiz, **pbi** = vitrin.
+
+## 3. Dosya ağacı
+
+```
+ERP-AI-Analyst/
+├── CLAUDE.md               proje brifi (kurallar + aşamalar)
+├── PROGRESS.md             devir defteri: nerede kaldık, sırada ne var
+├── README.md               şimdilik yer tutucu (A7'de dolacak)
+├── pyproject.toml, uv.lock Python 3.12 bağımlılıkları
+├── .env.example            ayar şablonu (gerçek .env git'e girmez)
+│
+├── scripts/
+│   └── bootstrap.ps1       ★ YENİ PC'DE TEK KOMUT: kur → şema → veri → ETL (~2,5 dk)
+│
+├── sql/
+│   ├── 01_source_schema.sql   erp.* : 8 ham ERP tablosu
+│   ├── 02_star_schema.sql     dw.*  : DIM_*, FACT_SALES, FACT_STOCK_DAILY, DQ_ISSUES, ETL_RUN
+│   └── 03_views_powerbi.sql   pbi.* : Power BI'ın okuduğu 8 görünüm
+│
+├── src/analyst/
+│   ├── config.py           .env'den bağlantı ayarları
+│   ├── check_db.py         SQL Server bağlantı testi
+│   ├── generate_data.py    ★ sahte veri + gizli olaylar (seed 42, bitiş 22.11.2026)
+│   └── etl.py              ★ erp → dw, kalite kontrolleri, mutabakat
+│
+├── eval/
+│   └── planted_events.csv  cevap anahtarı: gizlenen 21 olay
+│
+├── tests/                  23 test (hepsi geçiyor)
+│
+├── docs/
+│   ├── PROJECT_MAP.md      bu dosya
+│   └── project_map.svg     tek bakışta görsel
+│
+└── powerbi/  n8n/          şimdilik boş, A3 / A6'da dolacak
+```
+
+## 4. Asla esnemeyen kurallar
+
+1. **Sadece sahte veri.** İşyerinden / Netsis'ten tek satır yok.
+2. **ERP'ye yazma yok.** Sipariş, onay, müşteriye mail yok (o iş #21 Order-to-Cash projesinin).
+3. **AI sayı uydurmaz.** Rakam Python'dan, cümle Claude'dan.
+4. **Gizli bilgi yok.** Anahtarlar sadece `.env`'de; repoda kişisel iletişim bilgisi yok.
+
+## 5. Önemli rakamlar (seed 42, son hafta 16–22 Kasım 2026)
+
+| | |
+|---|---|
+| Son hafta net ciro | 125.274 USD |
+| Önceki 4 hafta ortalamasına göre | **−%11,0** |
+| Önceki haftaya göre | −%1,7 |
+| Geçen yılın aynı haftasına göre | −%23,1 |
+| Toplam yüklenen ciro (2 yıl) | 13,7 M USD · 147.840 satış satırı |
+| Veri kalitesi | 10 gizli hatanın 10'u yakalandı |
+
+## 6. Hızlı komutlar
+
+```powershell
+.\scripts\bootstrap.ps1                     # her şeyi sıfırdan kur (yeni PC)
+uv run pytest -q                            # testler
+uv run python -m analyst.check_db           # SQL Server bağlantısı
+uv run python -m analyst.generate_data      # sadece veriyi yeniden üret
+uv run python -m analyst.etl                # sadece ETL
+```

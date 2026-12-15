@@ -6,7 +6,7 @@ Power BI Desktop is only used to open, refresh and visually check it.
 ## Before opening
 
 - [ ] SQL Server is running and the star schema is loaded (`scripts/bootstrap.ps1` or `uv run python -m analyst.etl`).
-- [ ] Expected values printed: `uv run python -m analyst.check_measures`
+- [ ] Expected values printed: `uv run python -m analyst.check_measures` (all pages)
 
 ## Open and refresh
 
@@ -35,6 +35,50 @@ Power BI Desktop is only used to open, refresh and visually check it.
 - [ ] All 6 KPI cards match the table above (or `check_measures` output if data was regenerated).
 - [ ] The AI commentary box wraps long text instead of cutting it off.
 - [ ] Model view: 6 relationships, `Date` marked as date table, measures grouped in display folders.
+
+## Page 2 — Sales Breakdown
+
+| Visual | Expected |
+|---|---|
+| Waterfall | 4-week average $140,690 → price −$64 → volume −$14,980 → mix −$372 → total $125,274 |
+| Revenue change by region | West −$9,108 · East −$5,925 · South −$3,700 · North +$3,317 |
+| Customer / product tables | Sorted by change, biggest drops on top |
+
+- [ ] Waterfall shows the steps in this order and the total bar equals last week's revenue.
+
+## Page 3 — Stock Risk
+
+| Visual | Expected |
+|---|---|
+| Under 10 days of cover | 5 |
+| Out of stock | 0 |
+| Stock value | $585,384 |
+| Days of cover | 43.9 |
+| Stock turnover | 9.2x |
+| Risk table | 5 rows: BEV-00070, HHD-00119, HHD-00149, OFS-00181, PCR-00125 |
+
+- [ ] Picking a product in the slicer filters the cards and the units-vs-stock line.
+- [ ] The demand forecast line is added in stage A5 (ML).
+
+## Page 4 — Data Quality
+
+| Visual | Expected |
+|---|---|
+| Issues found | 10 (duplicate invoice 2, missing price 3, negative quantity 3, orphan record 2) |
+| Amount at risk | $2,662.65 |
+| Lines loaded / excluded | 147,840 / 24 |
+| Issue log | 10 rows |
+
+## Automatic check (A3-b)
+
+With the report open and refreshed in Desktop:
+
+```powershell
+uv run python -m analyst.verify_powerbi
+```
+
+Runs every measure as a DAX query in Desktop's engine, compares it with the SQL calculation
+and writes `eval/powerbi_measure_check.md`. Exit code 1 if anything differs.
 
 ## Added by hand
 

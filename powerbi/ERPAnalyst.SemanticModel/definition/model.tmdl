@@ -22,5 +22,6 @@ ref table Stock
 ref table 'Data Quality'
 ref table 'ETL Run'
 ref table 'AI Insights'
+ref table 'PVM Step'
 
 ref cultureInfo en-US

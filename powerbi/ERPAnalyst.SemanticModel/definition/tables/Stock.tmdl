@@ -67,6 +67,24 @@ table Stock
 		displayFolder: Stock
 		lineageTag: 7cfaa4c4-6c49-55cc-92f9-9a68ac853b42
 
+	measure 'Stock Risk Flag' =
+			VAR Cover = [Days of Cover]
+			RETURN
+			    IF ( NOT ISBLANK ( Cover ) && Cover < 10, 1, 0 )
+		formatString: 0
+		isHidden
+		displayFolder: Stock
+		lineageTag: 1c275a65-d69c-5916-bb31-c5e7f6a00a47
+
+	measure 'Stock Units Trend (26 Weeks)' =
+			VAR Wk = [Report Week Index]
+			VAR ThisWeek = MAX ( 'Date'[Week Index] )
+			RETURN
+			    IF ( ThisWeek > Wk - 26 && ThisWeek <= Wk, [Stock Units] )
+		formatString: #,0
+		displayFolder: Stock
+		lineageTag: baf56c56-ce5d-55f1-9a68-eb5012d604ce
+
 	column 'Stock Date'
 		dataType: dateTime
 		formatString: yyyy-mm-dd

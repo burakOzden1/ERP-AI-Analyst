@@ -133,6 +133,77 @@ table Sales
 		displayFolder: Weekly KPIs
 		lineageTag: c9a6843e-8af5-57c6-b108-4469e12279ea
 
+	measure 'Revenue Change vs 4-Week Avg' = [Revenue Last Week] - [Revenue 4-Week Avg]
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Weekly KPIs
+		lineageTag: 031a5937-c5b6-518d-9165-151de7638e79
+
+	measure 'Units Last Week' =
+			VAR Wk = [Report Week Index]
+			RETURN
+			    CALCULATE ( [Units Sold], REMOVEFILTERS ( 'Date' ), 'Date'[Week Index] = Wk )
+		formatString: #,0
+		displayFolder: Weekly KPIs
+		lineageTag: 36cc524b-37ce-5ed6-bb2a-a2c829dc5a03
+
+	measure 'Units 4-Week Avg' =
+			VAR Wk = [Report Week Index]
+			RETURN
+			    DIVIDE (
+			        CALCULATE ( [Units Sold], REMOVEFILTERS ( 'Date' ), 'Date'[Week Index] >= Wk - 4, 'Date'[Week Index] <= Wk - 1 ),
+			        4
+			    )
+		formatString: #,0.0
+		displayFolder: Weekly KPIs
+		lineageTag: 67122ad4-1551-59e4-88aa-c548ca2acccc
+
+	measure 'PVM Price Effect' =
+			SUMX (
+			    VALUES ( Product[Product Key] ),
+			    VAR Q1 = [Units Last Week]
+			    VAR Q0 = [Units 4-Week Avg]
+			    RETURN
+			        IF ( Q1 > 0 && Q0 > 0, ( DIVIDE ( [Revenue Last Week], Q1 ) - DIVIDE ( [Revenue 4-Week Avg], Q0 ) ) * Q1 )
+			)
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Price Volume Mix
+		lineageTag: ad15cd91-8345-5d50-b8b2-7f6ed66be6ee
+
+	measure 'PVM Volume Effect' = ( [Units Last Week] - [Units 4-Week Avg] ) * DIVIDE ( [Revenue 4-Week Avg], [Units 4-Week Avg] )
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Price Volume Mix
+		lineageTag: e2d343e4-e280-5f6c-8b47-f6f8551a8cc8
+
+	measure 'PVM Mix Effect' = [Revenue Change vs 4-Week Avg] - [PVM Price Effect] - [PVM Volume Effect]
+		formatString: +\$#,0;-\$#,0;\$0
+		displayFolder: Price Volume Mix
+		lineageTag: f2ee8a2c-3426-59c5-b3a9-866bb4b2c6be
+
+	measure 'PVM Bridge' =
+			IF (
+			    HASONEVALUE ( 'PVM Step'[Step Order] ),
+			    SWITCH (
+			        VALUES ( 'PVM Step'[Step Order] ),
+			        1, [Revenue 4-Week Avg],
+			        2, [PVM Price Effect],
+			        3, [PVM Volume Effect],
+			        4, [PVM Mix Effect]
+			    ),
+			    [Revenue Last Week]
+			)
+		formatString: \$#,0
+		displayFolder: Price Volume Mix
+		lineageTag: 03fffad1-80c6-5d2b-875f-2eed457f606f
+
+	measure 'Units Sold Trend (26 Weeks)' =
+			VAR Wk = [Report Week Index]
+			VAR ThisWeek = MAX ( 'Date'[Week Index] )
+			RETURN
+			    IF ( ThisWeek > Wk - 26 && ThisWeek <= Wk, [Units Sold] )
+		formatString: #,0
+		displayFolder: Weekly KPIs
+		lineageTag: 7221cc05-ea89-5f6c-9132-b4c77b9b8aa3
+
 	column 'Sales Date'
 		dataType: dateTime
 		formatString: yyyy-mm-dd

@@ -5,6 +5,25 @@ table 'ETL Run'
 		displayFolder: Data Quality
 		lineageTag: 7336ff54-636c-5411-bf69-3bc50d5d1276
 
+	measure 'Loaded Lines' = SUM ( 'ETL Run'[Loaded Lines] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 8448ca7d-9321-5295-90d4-8c4bd1cf82c7
+
+	measure 'Excluded Lines' = SUM ( 'ETL Run'[Excluded Lines] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: 780954d8-76b3-5994-b906-cefc61a68e51
+
+	measure 'Cancelled Lines' = SUM ( 'ETL Run'[Cancelled Lines] )
+		formatString: #,0
+		displayFolder: Data Quality
+		lineageTag: d220fcb3-af20-5d21-9903-b988f78c1ddc
+
+	measure 'Last Load Label' = "Last load " & FORMAT ( MAX ( 'ETL Run'[Loaded At] ), "d mmm yyyy hh:nn" )
+		displayFolder: Data Quality
+		lineageTag: f40b86ec-6938-5ac7-af37-ec910798f60a
+
 	column 'Loaded At'
 		dataType: dateTime
 		formatString: yyyy-mm-dd hh:nn

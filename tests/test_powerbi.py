@@ -30,17 +30,23 @@ def _model_objects() -> dict[str, dict[str, set[str]]]:
     return objects
 
 
-def _fields(node):
-    """Yield (kind, table, property) for every Measure/Column reference in a visual."""
+def _fields(node, aliases: dict[str, str] | None = None):
+    """Yield (kind, table, property) for every Measure/Column reference in a visual.
+
+    Filters refer to tables through aliases declared in a "From" list.
+    """
+    aliases = dict(aliases or {})
     if isinstance(node, dict):
+        aliases.update({f["Name"]: f["Entity"] for f in node.get("From", [])})
         for kind in ("Measure", "Column"):
             if kind in node and "Property" in node[kind]:
-                yield kind.lower(), node[kind]["Expression"]["SourceRef"]["Entity"], node[kind]["Property"]
+                ref = node[kind]["Expression"]["SourceRef"]
+                yield kind.lower(), ref.get("Entity") or aliases[ref["Source"]], node[kind]["Property"]
         for value in node.values():
-            yield from _fields(value)
+            yield from _fields(value, aliases)
     elif isinstance(node, list):
         for value in node:
-            yield from _fields(value)
+            yield from _fields(value, aliases)
 
 
 @pytest.fixture(scope="module")
@@ -77,7 +83,7 @@ def test_dax_references_resolve(model) -> None:
         # Drop M (Power Query) lines: their record syntax {[...]} is not DAX.
         text = "\n".join(
             line for line in path.read_text(encoding="utf-8").splitlines()
-            if "Schema=" not in line and "Sql.Database" not in line
+            if "Schema=" not in line and "Sql.Database" not in line and "sourceColumn:" not in line
         )
         for table, column in re.findall(r"('(?:[^']|'')+'|\b[A-Za-z]\w*)\[([^\]]+)\]", text):
             table = _unquote(table)
@@ -88,9 +94,13 @@ def test_dax_references_resolve(model) -> None:
 
 
 def test_every_partition_reads_an_existing_view() -> None:
+    """Import tables read a pbi view; calculated tables (DAX) are the only exception."""
     views = set(re.findall(r"VIEW pbi\.(\w+)", SQL.read_text(encoding="utf-8")))
     for path in (MODEL / "tables").glob("*.tmdl"):
-        used = re.findall(r'Item="(\w+)"', path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
+        if re.search(r"^\tpartition .+ = calculated$", text, re.M):
+            continue
+        used = re.findall(r'Item="(\w+)"', text)
         assert used and set(used) <= views, path.name
 
 

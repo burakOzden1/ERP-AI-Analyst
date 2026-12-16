@@ -7,7 +7,7 @@
 **Son güncelleme:** 2026-12-16
 
 ## Aktif aşama
-**A5 · ML katmanı** — tamamlandı. **A6 onayı bekleniyor.**
+**A6 · Otomasyon** — kod hazır, test n8n'inde uçtan uca çalıştı. **Kullanıcıda:** n8n'i kurup Gmail'i bağlamak ve ilk gerçek e-postayı görmek ([n8n/README.md](n8n/README.md)).
 
 ## Aşama durumu
 | Aşama | Durum |
@@ -17,11 +17,16 @@
 | A2 · ETL + veri kalitesi | ✅ Tamam |
 | A3 · Power BI (PBIP/TMDL/PBIR) | ✅ Tamam (son yerleşim düzeltmelerinin ekran görüntüsü görülmedi) |
 | A4 · "Neden" motoru + AI yorumu | ✅ Tamam |
-| A5 · ML katmanı | ✅ Tamam (onay bekliyor) |
-| A6 · Otomasyon (FastAPI + n8n) | — |
+| A5 · ML katmanı | ✅ Tamam |
+| A6 · Otomasyon (FastAPI + n8n) | ⏳ Kod hazır, Gmail bağlantısı kullanıcıda |
 | A7 · Paketleme | — |
 
 ## Son yapılan
+- **A6 `analyst.pipeline` + `analyst.api`:** `POST /run-weekly` ve `POST /run-daily-alerts`; hazır e-posta (konu + HTML) döner, göndermeyi n8n yapar. Aynı anda tek çalışma (409). Giriş yok, bu yüzden yalnızca 127.0.0.1.
+- **A6 `analyst.report_email`:** haftalık rapor ve günlük uyarı e-postası. Günlük uyarı yalnızca "şimdi sipariş ver" ürünleri ve süren düşüşler için; yoksa e-posta yok. Aynı uyarı, sürdükçe her gün tekrarlanır (bilinçli sadelik).
+- **A6 n8n:** `weekly_report.json` (Pzt 08:00), `daily_alerts.json` (Sal–Cmt 08:00). Çalışma başarısız olursa "failed" e-postası gider. n8n 2.50 ile denendi (Gmail düğümü hariç). **n8n'den dışa aktarılan dosyayı commit etme: adresin içinde kalır.**
+- **Yarım hafta düzeltmesi:** veri hafta ortasında biterse rapor, tahmin ve anomali son *tam* haftayı kullanır (önceden ETL haftayı Pazar'a tamamlıyordu). Power BI `Report Week Index` de aynı kuralda; **Desktop'ta henüz görülmedi.**
+- **Bellek:** `analyst/__init__.py` matematik kütüphanelerini 2 iş parçacığıyla sınırlar; 1,6 GB → 0,36 GB.
 - **A5 `analyst.forecast`:** tüm ürünler için tek LightGBM modeli, 8 hafta; stoksuz haftalar düşük talep sayılmaz. → `dw.FORECAST_WEEKLY`, `dw.STOCK_OUTLOOK` (bitiş tarihi, 10 gün altı risk, "şimdi sipariş ver").
 - **A5 `analyst.anomalies`:** müşteri/ürün/kategori/bölge; z-skor + IsolationForest → `dw.ANOMALIES` (Power BI'da henüz gösterilmiyor; A6 uyarıları kullanacak).
 - **A5 `analyst.evaluate`:** ayarlar seed 1–4'te seçildi ve donduruldu, seed 42 sınav. **Eşikleri seed 42'ye bakarak değiştirme.** Sonuç: `eval/results.md`.
@@ -37,7 +42,7 @@
 - **A3-b doğrulama:** `analyst.verify_powerbi`, açık Desktop'ın motoruna DAX sorgusu gönderip SQL hesabıyla karşılaştırır (`scripts/query_pbi.ps1`; Modeling MCP gerekmedi). Sonuç 31/31: `eval/powerbi_measure_check.md`.
 - **PVM tanımı (A4 `pvm.py` aynısını kullanmalı):** geçen hafta ↔ önceki 4 haftanın ortalaması; fiyat = Σ(P1−P0)·Q1, hacim = (Q1−Q0)·ort. P0, karışım = kalan. Python karşılığı `pvm.price_volume_mix`.
 - **`dw.AI_INSIGHTS` + `pbi.V_AI_INSIGHTS`** narrator tarafından doldurulur.
-- 77 pytest testi geçiyor.
+- 90 pytest testi geçiyor.
 
 ## Ölçülen rakamlar (seed 42, son hafta 16–22 Kasım 2026)
 - Son hafta net ciro 125.274 USD: önceki 4 hafta ortalamasına göre **−%11,0**, önceki haftaya göre −%1,7, geçen yılın aynı haftasına göre −%23,1.
@@ -47,8 +52,10 @@
 - Tahmin (son 24 hafta): haftalık WAPE **%36,6**; geçen yılın aynı haftası %46,8; 4 hafta ortalaması %39,2. Haftalık MAPE %102 (az satan ürünler şişiriyor); 8 haftalık toplam MAPE'de model referanstan iyi değil (%83,7 / %83,2).
 - Anomali: 6/6 olay, 14 alarm, 8 yanlış (isabet %43). Seed 2 ve 4'te birer stok bitişi kaçtı. Stok riski 4/4.
 
+- Çalışma süresi (bu PC): günlük akış 47–65 sn (4 ölçüm), bunun 35–47 sn'si ETL. Haftalık akış ~7 sn daha uzun olmalı; ölçülen iki haftalık çalışma bellek sıkışıkken 137 ve 222 sn sürdü. "<1 dk" iddiasını A7'de ölçmeden yazma.
+
 ## Sıradaki adım
-1. Onaydan sonra A6: `report_email.py`, `api.py` (`/run-weekly`, `/run-daily-alerts`), n8n akışı. Önce n8n kurulmalı.
+1. Kullanıcı n8n + Gmail'i bağlar, test e-postasını görür. Sonra onayla A7 (paketleme).
 2. Ölçüler son düzeltmelerden sonra yeniden karşılaştırılmadı (kullanıcı istemedi); gerekirse `analyst.verify_powerbi`.
 
 Biçim notu: `definition.pbir` 4.0 · report şeması 3.3.0 (yayımlanan en son; Desktop 3.4.0 yazıyor) · page 2.1.0 · visualContainer 2.13.0 ·
@@ -57,7 +64,7 @@ Biçim notu: `definition.pbir` 4.0 · report şeması 3.3.0 (yayımlanan en son;
 ## Açık sorunlar / notlar
 - Sınır: fiyat artışını hiçbir anomali dedektörü aramıyor (PVM fiyat etkisini hesaplıyor).
 - Power BI Desktop kurulu (2.161.732.0).
-- n8n kurulu değil (A6'dan önce).
+- n8n kurulu değil: `npx n8n` (Node 24 var) yeterli.
 - Bu PC'de 3 SQL Server örneği var; proje `localhost` (2022 Developer, 16.x) kullanıyor.
 - `02_star_schema.sql` yeniden çalışırsa `dw.AI_INSIGHTS` ve ML tabloları sıfırlanır; narrator, forecast ve anomalies tekrar çalıştırılmalı. Panodaki kutu yalnızca `gate_passed = 1` satırları gösterir.
 - Bu PC'de boş bellek düşük (~0,5 GB görüldü): SQL sorguları bellek bekleyebilir, Desktop yavaş açılabilir.

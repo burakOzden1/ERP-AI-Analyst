@@ -1,7 +1,7 @@
 # ERP AI Analyst · proje haritası
 
 > Başka projeden döndüğünde ilk bakacağın yer. Her aşama sonunda PROGRESS.md ile birlikte güncellenir.
-> **Son güncelleme:** 2026-12-16 · **Durum:** A0–A5 bitti, sırada A6 (otomasyon)
+> **Son güncelleme:** 2026-12-16 · **Durum:** A0–A5 bitti, A6 kodu hazır (Gmail bağlantısı bekliyor)
 
 ![Proje haritası](project_map.svg)
 
@@ -49,9 +49,9 @@ AI Analist
 │   ├── anomali tespiti (müşteri / ürün / kategori / bölge)
 │   └── ÖLÇÜM: gizli 6 olayın 6'sı bulundu; 14 alarmın 8'i yanlış
 │
-├── ⑥ OTOMASYON        kimse dokunmadan çalışsın                            ○ A6
+├── ⑥ OTOMASYON        kimse dokunmadan çalışsın                            ⏳ A6
 │   ├── FastAPI: /run-weekly, /run-daily-alerts
-│   └── n8n: her pazartesi 08:00 → rapor → Gmail (sadece test adresine)
+│   └── n8n: her pazartesi 08:00 → rapor → Gmail (sadece test adresine); Sal–Cmt kritik uyarılar
 │
 └── ⑦ PAKETLEME        portföye koy (atlanamaz)                             ○ A7
     ├── README, mimari şema, ölçülmüş sonuçlar
@@ -104,6 +104,9 @@ ERP-AI-Analyst/
 │   ├── pvm.py              ★ neden motoru: fiyat/hacim/karışım, kim düştü, kim alımı kesti
 │   ├── number_gate.py      ★ sayı kapısı: hesaplanmamış sayı rapora giremez
 │   ├── narrator.py         ★ Claude yorumu + 3 aksiyon → dw.AI_INSIGHTS
+│   ├── report_email.py    ★ haftalık rapor + günlük uyarı e-postası (HTML)
+│   ├── pipeline.py        ★ tüm adımlar sırayla: ETL → tahmin → anomali → neden → yorum → e-posta
+│   ├── api.py             ★ n8n'in çağırdığı servis (/run-weekly, /run-daily-alerts)
 │   ├── history.py         ML için haftalık satış + stok geçmişi
 │   ├── forecast.py        ★ 8 haftalık tahmin + stok bitiş tarihi
 │   ├── anomalies.py       ★ olağandışı haftalar (z-skor + IsolationForest)
@@ -115,7 +118,7 @@ ERP-AI-Analyst/
 │   ├── results.md         ★ ölçülen sonuçlar (tahmin hatası, yakalama oranı)
 │   └── powerbi_measure_check.md  DAX ↔ SQL sonucu (31/31)
 │
-├── tests/                  77 test (hepsi geçiyor)
+├── tests/                  90 test (hepsi geçiyor)
 │
 ├── docs/
 │   ├── PROJECT_MAP.md      bu dosya
@@ -127,7 +130,10 @@ ERP-AI-Analyst/
 │   ├── ERPAnalyst.Report/         rapor (PBIR): tema + sayfalar
 │   └── CHECKLIST.md        Desktop'ta açınca kontrol listesi + beklenen değerler
 │
-└── n8n/                    şimdilik boş, A6'da dolacak
+└── n8n/
+    ├── README.md           ★ kurulum adımları (Gmail'i burada bağlarsın)
+    ├── weekly_report.json  Pazartesi 08:00
+    └── daily_alerts.json   Salı–Cumartesi 08:00, sadece kritikse
 ```
 
 ## 4. Asla esnemeyen kurallar
@@ -161,5 +167,7 @@ uv run python -m analyst.generate_data      # sadece veriyi yeniden üret
 uv run python -m analyst.etl                # sadece ETL
 uv run python -m analyst.forecast           # tahmin + stok bitiş tarihi
 uv run python -m analyst.anomalies          # anomaliler
+uv run python -m analyst.api                # n8n'in çağırdığı servis (açık kalsın)
+uv run python -m analyst.pipeline daily --out alerts.html   # e-postayı dosyaya yaz
 uv run python -m analyst.evaluate           # sınavı yeniden ölç (~3 dk)
 ```

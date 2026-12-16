@@ -56,7 +56,7 @@ HOME = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>ERP 
 <body style="font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:48px auto;line-height:1.6;color:#111827">
 <h1 style="font-size:22px">The analyst service is running</h1>
 <p>There is nothing to click here: n8n calls this service in the background. Keep its window open.</p>
-<ul><li><a href="http://localhost:5678">Open n8n</a> (start it first with <code>npx n8n</code>)</li>
+<ul><li><a href="http://localhost:5678">Open n8n</a> (start it first with <code>n8n</code>)</li>
 <li><a href="/docs">Try the endpoints by hand</a></li></ul></body></html>"""
 
 

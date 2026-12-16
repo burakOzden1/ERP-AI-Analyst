@@ -64,7 +64,7 @@ Biçim notu: `definition.pbir` 4.0 · report şeması 3.3.0 (yayımlanan en son;
 ## Açık sorunlar / notlar
 - Sınır: fiyat artışını hiçbir anomali dedektörü aramıyor (PVM fiyat etkisini hesaplıyor).
 - Power BI Desktop kurulu (2.161.732.0).
-- n8n kurulu değil: `npx n8n` (Node 24 var) yeterli.
+- n8n kurulu değil: `npm install -g n8n`, sonra `n8n`. `npx n8n` bu PC'de kilit hatası verdi (ECOMPROMISED).
 - Bu PC'de 3 SQL Server örneği var; proje `localhost` (2022 Developer, 16.x) kullanıyor.
 - `02_star_schema.sql` yeniden çalışırsa `dw.AI_INSIGHTS` ve ML tabloları sıfırlanır; narrator, forecast ve anomalies tekrar çalıştırılmalı. Panodaki kutu yalnızca `gate_passed = 1` satırları gösterir.
 - Bu PC'de boş bellek düşük (~0,5 GB görüldü): SQL sorguları bellek bekleyebilir, Desktop yavaş açılabilir.

@@ -7,7 +7,7 @@
 **Son güncelleme:** 2026-12-16
 
 ## Aktif aşama
-**A4 · "Neden" motoru + AI yorumu** — tamamlandı, gerçek Claude yorumu (claude-sonnet-5-5) sayı kapısından geçti ve `dw.AI_INSIGHTS`'ta. **A5 onayı bekleniyor.**
+**A5 · ML katmanı** — tamamlandı. **A6 onayı bekleniyor.**
 
 ## Aşama durumu
 | Aşama | Durum |
@@ -16,41 +16,50 @@
 | A1 · Sentetik veri üretici | ✅ Tamam |
 | A2 · ETL + veri kalitesi | ✅ Tamam |
 | A3 · Power BI (PBIP/TMDL/PBIR) | ✅ Tamam (son yerleşim düzeltmelerinin ekran görüntüsü görülmedi) |
-| A4 · "Neden" motoru + AI yorumu | ✅ Tamam (onay bekliyor) |
-| A5 · ML katmanı | — |
+| A4 · "Neden" motoru + AI yorumu | ✅ Tamam |
+| A5 · ML katmanı | ✅ Tamam (onay bekliyor) |
 | A6 · Otomasyon (FastAPI + n8n) | — |
 | A7 · Paketleme | — |
 
 ## Son yapılan
+- **A5 `analyst.forecast`:** tüm ürünler için tek LightGBM modeli, 8 hafta; stoksuz haftalar düşük talep sayılmaz. → `dw.FORECAST_WEEKLY`, `dw.STOCK_OUTLOOK` (bitiş tarihi, 10 gün altı risk, "şimdi sipariş ver").
+- **A5 `analyst.anomalies`:** müşteri/ürün/kategori/bölge; z-skor + IsolationForest → `dw.ANOMALIES` (Power BI'da henüz gösterilmiyor; A6 uyarıları kullanacak).
+- **A5 `analyst.evaluate`:** ayarlar seed 1–4'te seçildi ve donduruldu, seed 42 sınav. **Eşikleri seed 42'ye bakarak değiştirme.** Sonuç: `eval/results.md`.
+- Power BI sayfa 3: tahmin çizgisi ve "Runs out on" sütunu (model 11 pbi tablosu, 9 ilişki). **Desktop'ta henüz açılıp görülmedi.**
+- `dw.DIM_DATE` tahmin haftalarını da kapsıyor (2027 sonuna kadar).
 - **A4 `analyst.pvm`:** geçen hafta ↔ önceki 4 hafta ortalaması; PVM, en çok düşen müşteri/ürün/bölge, alımı kesen düzenli müşteriler, stok riski → tek JSON. ABC Ltd. (6 hafta, önceden 16.815 USD/hafta) ve West bulunuyor.
 - **A4 `analyst.number_gate`:** metindeki her sayı, birimiyle birlikte hesaplanan değerlerle karşılaştırılır. Sınırı: doğru sayının yanlış isme/yöne bağlanmasını yakalamaz (açık +/− işareti hariç).
 - **Müşteri-bölge kontrolü (`narrator.check_regions`):** ilk gerçek AI metni South müşterisini West'e bağladı, sayılar doğru olduğu için kapı yakalamadı. Artık bölge veride var ve yanlış eşleşme reddediliyor.
 - **A4 `analyst.narrator`:** Claude en fazla 3 cümle + 3 aksiyon yazar; kapıdan geçmezse 1 tekrar, yine olmazsa (veya API yoksa) sabit kurallı "figures-only" metin yazılır ve log'a düşer. Hafta başına tek satır `dw.AI_INSIGHTS`.
 - Sayfa 1'e "Recommended actions" kutusu eklendi.
-- **A3-a model (TMDL)** `powerbi/ERPAnalyst.SemanticModel/`: 9 tablo (pbi görünümleri) + hesaplanmış `PVM Step` tablosu, 6 ilişki, en-US. Sunucu/veritabanı `SqlServer` / `SqlDatabase` parametrelerinde.
+- **A3-a model (TMDL)** `powerbi/ERPAnalyst.SemanticModel/`: A3'te 9 tablo (pbi görünümleri) + hesaplanmış `PVM Step` tablosu, 6 ilişki, en-US. Sunucu/veritabanı `SqlServer` / `SqlDatabase` parametrelerinde.
 - **A3-c rapor (PBIR)** `powerbi/ERPAnalyst.Report/`: 1 Executive Summary · 2 Sales Breakdown (PVM şelalesi) · 3 Stock Risk · 4 Data Quality. JSON dosyaları Microsoft şemalarına uyuyor.
 - **A3-b doğrulama:** `analyst.verify_powerbi`, açık Desktop'ın motoruna DAX sorgusu gönderip SQL hesabıyla karşılaştırır (`scripts/query_pbi.ps1`; Modeling MCP gerekmedi). Sonuç 31/31: `eval/powerbi_measure_check.md`.
 - **PVM tanımı (A4 `pvm.py` aynısını kullanmalı):** geçen hafta ↔ önceki 4 haftanın ortalaması; fiyat = Σ(P1−P0)·Q1, hacim = (Q1−Q0)·ort. P0, karışım = kalan. Python karşılığı `pvm.price_volume_mix`.
 - **`dw.AI_INSIGHTS` + `pbi.V_AI_INSIGHTS`** narrator tarafından doldurulur.
-- 69 pytest testi geçiyor.
+- 77 pytest testi geçiyor.
 
 ## Ölçülen rakamlar (seed 42, son hafta 16–22 Kasım 2026)
 - Son hafta net ciro 125.274 USD: önceki 4 hafta ortalamasına göre **−%11,0**, önceki haftaya göre −%1,7, geçen yılın aynı haftasına göre −%23,1.
 - Toplam yüklenen net ciro 13.702.201 USD; 147.840 satış satırı.
 - Son hafta marj %30,0; stok riski olan ürün 5; stok devir hızı 9,2x; stokta kalma günü (tüm ürünler) 43,9; DQ sorunu 10 (risk altındaki tutar 2.662,65 USD).
 
+- Tahmin (son 24 hafta): haftalık WAPE **%36,6**; geçen yılın aynı haftası %46,8; 4 hafta ortalaması %39,2. Haftalık MAPE %102 (az satan ürünler şişiriyor); 8 haftalık toplam MAPE'de model referanstan iyi değil (%83,7 / %83,2).
+- Anomali: 6/6 olay, 14 alarm, 8 yanlış (isabet %43). Seed 2 ve 4'te birer stok bitişi kaçtı. Stok riski 4/4.
+
 ## Sıradaki adım
-1. Onaydan sonra A5: `forecast.py` (8 haftalık tahmin, geçen yılın aynı haftasıyla karşılaştırma, MAPE), `anomalies.py` (z-skor + IsolationForest), `eval/results.md` (precision / recall).
+1. Onaydan sonra A6: `report_email.py`, `api.py` (`/run-weekly`, `/run-daily-alerts`), n8n akışı. Önce n8n kurulmalı.
 2. Ölçüler son düzeltmelerden sonra yeniden karşılaştırılmadı (kullanıcı istemedi); gerekirse `analyst.verify_powerbi`.
 
 Biçim notu: `definition.pbir` 4.0 · report şeması 3.3.0 (yayımlanan en son; Desktop 3.4.0 yazıyor) · page 2.1.0 · visualContainer 2.13.0 ·
 `definition.pbism` 4.2 · TMDL compatibilityLevel 1606 · tema Fluent2-CY26SU11.
 
 ## Açık sorunlar / notlar
-- Power BI Desktop kurulu (2.160.1233.0).
+- Sınır: fiyat artışını hiçbir anomali dedektörü aramıyor (PVM fiyat etkisini hesaplıyor).
+- Power BI Desktop kurulu (2.161.732.0).
 - n8n kurulu değil (A6'dan önce).
 - Bu PC'de 3 SQL Server örneği var; proje `localhost` (2022 Developer, 16.x) kullanıyor.
-- `02_star_schema.sql` yeniden çalışırsa `dw.AI_INSIGHTS` sıfırlanır; narrator tekrar çalıştırılmalı. Panodaki kutu yalnızca `gate_passed = 1` satırları gösterir.
+- `02_star_schema.sql` yeniden çalışırsa `dw.AI_INSIGHTS` ve ML tabloları sıfırlanır; narrator, forecast ve anomalies tekrar çalıştırılmalı. Panodaki kutu yalnızca `gate_passed = 1` satırları gösterir.
 - Bu PC'de boş bellek düşük (~0,5 GB görüldü): SQL sorguları bellek bekleyebilir, Desktop yavaş açılabilir.
 - ETL'in büyük kısmı FACT_STOCK_DAILY'nin (276 bin satır) yüklenmesi; şimdilik sorun değil.
 

@@ -1,7 +1,7 @@
 # ERP AI Analyst · proje haritası
 
 > Başka projeden döndüğünde ilk bakacağın yer. Her aşama sonunda PROGRESS.md ile birlikte güncellenir.
-> **Son güncelleme:** 2026-12-16 · **Durum:** A0–A4 bitti, sırada A5 (ML)
+> **Son güncelleme:** 2026-12-16 · **Durum:** A0–A5 bitti, sırada A6 (otomasyon)
 
 ![Proje haritası](project_map.svg)
 
@@ -44,10 +44,10 @@ AI Analist
 │   ├── Claude: hesaplanmış rakamlardan 3 cümle yorum + 3 aksiyon
 │   └── SAYI KAPISI: yorumdaki her sayı Python'un hesabıyla eşleşmeli
 │
-├── ⑤ ML               geleceği tahmin et, tuhaflığı yakala                 ○ A5
-│   ├── 8 haftalık talep tahmini → stok kaç günde biter
-│   ├── anomali tespiti (müşteri / ürün bazında)
-│   └── ÖLÇÜM: gizlenen olayların kaçını bulduk?
+├── ⑤ ML               geleceği tahmin et, tuhaflığı yakala                 ✅ A5
+│   ├── 8 haftalık talep tahmini → stok kaç günde biter (hata: geçen yıl yöntemine göre %22 az)
+│   ├── anomali tespiti (müşteri / ürün / kategori / bölge)
+│   └── ÖLÇÜM: gizli 6 olayın 6'sı bulundu; 14 alarmın 8'i yanlış
 │
 ├── ⑥ OTOMASYON        kimse dokunmadan çalışsın                            ○ A6
 │   ├── FastAPI: /run-weekly, /run-daily-alerts
@@ -69,7 +69,7 @@ AI Analist
 | `dw` | Yıldız şema + `DQ_ISSUES` (hatalar) + `ETL_RUN` (yükleme kaydı) | SQL Server |
 | `pbi` | Power BI'ın okuduğu görünümler (vitrin) | SQL Server |
 | Power BI | 4 sayfalık pano | `powerbi/` (A3) |
-| `pvm` · `forecast` · `anomalies` | Neden düştü? Ne zaman biter? Ne tuhaf? | A4–A5 |
+| `pvm` · `forecast` · `anomalies` | Neden düştü? Ne zaman biter? Ne tuhaf? | `dw` (A4–A5) |
 | `narrator` | Claude yorum yazar, sayı kapısı kontrol eder → `ai_insights` | A4 |
 | n8n | Her pazartesi raporu e-postayla gönderir | A6 |
 
@@ -87,12 +87,13 @@ ERP-AI-Analyst/
 │
 ├── scripts/
 │   ├── query_pbi.ps1       açık Power BI modeline DAX sorgusu (salt okunur)
-│   └── bootstrap.ps1       ★ YENİ PC'DE TEK KOMUT: kur → şema → veri → ETL (~2,5 dk)
+│   └── bootstrap.ps1       ★ YENİ PC'DE TEK KOMUT: kur → şema → veri → ETL → tahmin → anomali
 │
 ├── sql/
 │   ├── 01_source_schema.sql   erp.* : 8 ham ERP tablosu
-│   ├── 02_star_schema.sql     dw.*  : DIM_*, FACT_SALES, FACT_STOCK_DAILY, DQ_ISSUES, ETL_RUN, AI_INSIGHTS
-│   └── 03_views_powerbi.sql   pbi.* : Power BI'ın okuduğu 9 görünüm
+│   ├── 02_star_schema.sql     dw.*  : DIM_*, FACT_SALES, FACT_STOCK_DAILY, DQ_ISSUES, ETL_RUN, AI_INSIGHTS,
+│   │                          FORECAST_WEEKLY, STOCK_OUTLOOK, ANOMALIES
+│   └── 03_views_powerbi.sql   pbi.* : Power BI'ın okuduğu 11 görünüm
 │
 ├── src/analyst/
 │   ├── config.py           .env'den bağlantı ayarları
@@ -103,13 +104,18 @@ ERP-AI-Analyst/
 │   ├── pvm.py              ★ neden motoru: fiyat/hacim/karışım, kim düştü, kim alımı kesti
 │   ├── number_gate.py      ★ sayı kapısı: hesaplanmamış sayı rapora giremez
 │   ├── narrator.py         ★ Claude yorumu + 3 aksiyon → dw.AI_INSIGHTS
+│   ├── history.py         ML için haftalık satış + stok geçmişi
+│   ├── forecast.py        ★ 8 haftalık tahmin + stok bitiş tarihi
+│   ├── anomalies.py       ★ olağandışı haftalar (z-skor + IsolationForest)
+│   ├── evaluate.py        ★ sınav: gizli olayların kaçı bulundu → eval/results.md
 │   └── verify_powerbi.py   açık Desktop'taki DAX ölçüleri ↔ SQL karşılaştırması
 │
 ├── eval/
 │   ├── planted_events.csv  cevap anahtarı: gizlenen 21 olay
+│   ├── results.md         ★ ölçülen sonuçlar (tahmin hatası, yakalama oranı)
 │   └── powerbi_measure_check.md  DAX ↔ SQL sonucu (31/31)
 │
-├── tests/                  69 test (hepsi geçiyor)
+├── tests/                  77 test (hepsi geçiyor)
 │
 ├── docs/
 │   ├── PROJECT_MAP.md      bu dosya
@@ -141,6 +147,9 @@ ERP-AI-Analyst/
 | Geçen yılın aynı haftasına göre | −%23,1 |
 | Toplam yüklenen ciro (2 yıl) | 13,7 M USD · 147.840 satış satırı |
 | Veri kalitesi | 10 gizli hatanın 10'u yakalandı |
+| Tahmin hatası (haftalık WAPE) | %36,6 · geçen yılın aynı haftası yöntemi %46,8 |
+| Anomali | 6 olayın 6'sı bulundu · 14 alarm, isabet %43 |
+| Stok bitme riski | gizlenen 4 ürünün 4'ü |
 
 ## 6. Hızlı komutlar
 
@@ -150,4 +159,7 @@ uv run pytest -q                            # testler
 uv run python -m analyst.check_db           # SQL Server bağlantısı
 uv run python -m analyst.generate_data      # sadece veriyi yeniden üret
 uv run python -m analyst.etl                # sadece ETL
+uv run python -m analyst.forecast           # tahmin + stok bitiş tarihi
+uv run python -m analyst.anomalies          # anomaliler
+uv run python -m analyst.evaluate           # sınavı yeniden ölç (~3 dk)
 ```

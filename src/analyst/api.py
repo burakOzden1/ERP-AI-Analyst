@@ -17,6 +17,7 @@ from collections.abc import Callable
 
 import uvicorn
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from analyst import config  # noqa: F401  (loads .env)
@@ -49,6 +50,20 @@ def _run(job: Callable[[], RunResult]) -> RunResponse:
         send=email is not None, subject=email.subject if email else "", html=email.html if email else "",
         alert_count=result.alert_count, commentary_by=result.commentary_by, seconds=result.seconds,
     )
+
+
+HOME = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>ERP AI Analyst</title></head>
+<body style="font-family:Segoe UI,Arial,sans-serif;max-width:560px;margin:48px auto;line-height:1.6;color:#111827">
+<h1 style="font-size:22px">The analyst service is running</h1>
+<p>There is nothing to click here: n8n calls this service in the background. Keep its window open.</p>
+<ul><li><a href="http://localhost:5678">Open n8n</a> (start it first with <code>npx n8n</code>)</li>
+<li><a href="/docs">Try the endpoints by hand</a></li></ul></body></html>"""
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def home() -> str:
+    """For people who open the address in a browser."""
+    return HOME
 
 
 @app.get("/health")

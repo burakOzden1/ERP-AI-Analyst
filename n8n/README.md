@@ -10,6 +10,7 @@ If the run fails, a short "failed" mail goes out instead, so silence never hides
 ## Setup
 
 1. Start the analyst service and leave the window open: `uv run python -m analyst.api`
+   (http://127.0.0.1:8000 only shows that it is running; you work in n8n)
 2. Start n8n in a second window: `npx n8n` (Node 24 or later), then open http://localhost:5678
 3. Create a workflow, then **⋯ → Import from File** and choose `weekly_report.json`. Repeat for `daily_alerts.json`.
 4. In each mail node: choose your Gmail credential and replace `REPLACE_WITH_YOUR_TEST_ADDRESS` with your own test address.

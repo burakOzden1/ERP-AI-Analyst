@@ -121,6 +121,11 @@ def client() -> TestClient:
     return TestClient(api.app)
 
 
+def test_browser_visitors_get_an_explanation(client) -> None:
+    answer = client.get("/")
+    assert answer.status_code == 200 and "localhost:5678" in answer.text
+
+
 def test_weekly_endpoint_returns_the_mail(client, monkeypatch) -> None:
     calls = []
     monkeypatch.setattr(api, "run_weekly", lambda use_ai: calls.append(use_ai) or RunResult(Email("S", "<p>x</p>"), {"etl": 1.0}, "m"))

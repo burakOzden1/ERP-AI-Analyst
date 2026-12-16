@@ -1,9 +1,9 @@
 <#
 .SYNOPSIS
-    Rebuild the whole project on a fresh PC: dependencies, database, schemas, synthetic data, ETL.
+    Rebuild the whole project on a fresh PC: dependencies, database, schemas, synthetic data, ETL, forecast, anomalies.
 
 .DESCRIPTION
-    Steps: uv sync -> create database -> run sql/*.sql in order -> generate synthetic data -> ETL.
+    Steps: uv sync -> create database -> run sql/*.sql in order -> generate synthetic data -> ETL -> forecast -> anomalies.
     Steps whose files do not exist yet are skipped, so the script works at every project stage.
     Data is never copied between PCs; it is regenerated deterministically (fixed seed).
 
@@ -73,13 +73,15 @@ if (-not $sqlFiles) {
     }
 }
 
-# 4. Synthetic data + ETL
+# 4. Synthetic data + ETL + ML
 if ($SkipData) {
-    Write-Host "`n-SkipData given: data generation and ETL skipped."
+    Write-Host "`n-SkipData given: data generation, ETL and ML skipped."
 } else {
     $pipeline = @(
         @{ Module = "analyst.generate_data"; File = "src/analyst/generate_data.py"; Args = @("--seed", $Seed) },
-        @{ Module = "analyst.etl";           File = "src/analyst/etl.py";           Args = @() }
+        @{ Module = "analyst.etl";           File = "src/analyst/etl.py";           Args = @() },
+        @{ Module = "analyst.forecast";      File = "src/analyst/forecast.py";      Args = @() },
+        @{ Module = "analyst.anomalies";     File = "src/analyst/anomalies.py";     Args = @() }
     )
     foreach ($step in $pipeline) {
         if (Test-Path $step.File) {

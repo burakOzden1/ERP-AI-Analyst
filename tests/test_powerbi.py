@@ -76,6 +76,13 @@ def test_measure_names_are_unique(model) -> None:
     assert len(names) == len(set(names))
 
 
+def test_measures_do_not_share_a_name_with_a_column_of_their_table(model) -> None:
+    """Desktop refuses to open the model otherwise (names are case-insensitive)."""
+    for table, objects in model.items():
+        clash = {m.lower() for m in objects["measure"]} & {c.lower() for c in objects["column"]}
+        assert not clash, f"{table}: {clash}"
+
+
 def test_dax_references_resolve(model) -> None:
     """Every [Measure] and 'Table'[Column] used in DAX exists."""
     measures = {m for t in model.values() for m in t["measure"]}

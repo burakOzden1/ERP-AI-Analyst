@@ -5,17 +5,17 @@ table 'ETL Run'
 		displayFolder: Data Quality
 		lineageTag: 7336ff54-636c-5411-bf69-3bc50d5d1276
 
-	measure 'Loaded Lines' = SUM ( 'ETL Run'[Loaded Lines] )
+	measure 'Loaded Lines' = SUM ( 'ETL Run'[Loaded Line Count] )
 		formatString: #,0
 		displayFolder: Data Quality
 		lineageTag: 8448ca7d-9321-5295-90d4-8c4bd1cf82c7
 
-	measure 'Excluded Lines' = SUM ( 'ETL Run'[Excluded Lines] )
+	measure 'Excluded Lines' = SUM ( 'ETL Run'[Excluded Line Count] )
 		formatString: #,0
 		displayFolder: Data Quality
 		lineageTag: 780954d8-76b3-5994-b906-cefc61a68e51
 
-	measure 'Cancelled Lines' = SUM ( 'ETL Run'[Cancelled Lines] )
+	measure 'Cancelled Lines' = SUM ( 'ETL Run'[Cancelled Line Count] )
 		formatString: #,0
 		displayFolder: Data Quality
 		lineageTag: d220fcb3-af20-5d21-9903-b988f78c1ddc
@@ -53,28 +53,31 @@ table 'ETL Run'
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Cancelled Lines'
+	column 'Cancelled Line Count'
 		dataType: int64
 		formatString: #,0
-		lineageTag: 24af6736-f986-5c4f-9336-3d02c54d2d47
+		isHidden
+		lineageTag: 5fea2244-30c2-5fa5-a5a6-ab5dba9d8f3b
 		summarizeBy: none
 		sourceColumn: cancelled_lines
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Excluded Lines'
+	column 'Excluded Line Count'
 		dataType: int64
 		formatString: #,0
-		lineageTag: 542291f7-948e-5be9-b319-7e4ffe714fd6
+		isHidden
+		lineageTag: 9fdd57c2-fdc5-5c54-ba9f-ac9197cd124e
 		summarizeBy: none
 		sourceColumn: excluded_lines
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Loaded Lines'
+	column 'Loaded Line Count'
 		dataType: int64
 		formatString: #,0
-		lineageTag: 8a16f341-1f68-5447-b380-5d264dc4cc8a
+		isHidden
+		lineageTag: 0cb9626d-bed3-520e-b79e-498d6e6e2354
 		summarizeBy: none
 		sourceColumn: loaded_lines
 

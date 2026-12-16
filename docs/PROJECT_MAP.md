@@ -1,7 +1,7 @@
 # ERP AI Analyst · proje haritası
 
 > Başka projeden döndüğünde ilk bakacağın yer. Her aşama sonunda PROGRESS.md ile birlikte güncellenir.
-> **Son güncelleme:** 2026-12-15 · **Durum:** A0–A2 bitti, A3 (Power BI) sürüyor: model doğrulandı (31/31), sayfa 2–4 görünüm kontrolünde
+> **Son güncelleme:** 2026-12-16 · **Durum:** A0–A2 bitti; A3 son görünüm kontrolünde; A4 kodu hazır, gerçek Claude denemesi bekliyor
 
 ![Proje haritası](project_map.svg)
 
@@ -39,7 +39,7 @@ AI Analist
 │   ├── Stok riski
 │   └── Veri kalitesi
 │
-├── ④ "NEDEN" MOTORU   rakamı açıkla                                        ○ A4
+├── ④ "NEDEN" MOTORU   rakamı açıkla                                        ⏳ A4 (sürüyor)
 │   ├── PVM: ciro farkı = fiyat etkisi + hacim etkisi + karışım etkisi
 │   ├── Claude: hesaplanmış rakamlardan 3 cümle yorum + 3 aksiyon
 │   └── SAYI KAPISI: yorumdaki her sayı Python'un hesabıyla eşleşmeli
@@ -100,13 +100,16 @@ ERP-AI-Analyst/
 │   ├── generate_data.py    ★ sahte veri + gizli olaylar (seed 42, bitiş 22.11.2026)
 │   ├── etl.py              ★ erp → dw, kalite kontrolleri, mutabakat
 │   ├── check_measures.py   Power BI ölçülerinin SQL'den beklenen değerleri
+│   ├── pvm.py              ★ neden motoru: fiyat/hacim/karışım, kim düştü, kim alımı kesti
+│   ├── number_gate.py      ★ sayı kapısı: hesaplanmamış sayı rapora giremez
+│   ├── narrator.py         ★ Claude yorumu + 3 aksiyon → dw.AI_INSIGHTS
 │   └── verify_powerbi.py   açık Desktop'taki DAX ölçüleri ↔ SQL karşılaştırması
 │
 ├── eval/
 │   ├── planted_events.csv  cevap anahtarı: gizlenen 21 olay
 │   └── powerbi_measure_check.md  DAX ↔ SQL sonucu (31/31)
 │
-├── tests/                  33 test (hepsi geçiyor)
+├── tests/                  68 test (hepsi geçiyor)
 │
 ├── docs/
 │   ├── PROJECT_MAP.md      bu dosya

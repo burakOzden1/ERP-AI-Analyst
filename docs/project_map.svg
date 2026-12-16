@@ -63,15 +63,15 @@
     <text x="433.5" y="222" text-anchor="middle" class="stage-line">Ölçüler doğrulandı 31/31</text>
   </g>
 
-  <!-- A4 todo -->
+  <!-- A4 in progress -->
   <g>
-    <rect x="523" y="110" width="155" height="140" rx="10" fill="#f3f4f6" stroke="#8a94a3" stroke-width="1.5"/>
-    <path d="M523,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#8a94a3"/>
-    <text x="600.5" y="131" text-anchor="middle" class="stage-head">A4 · NEDEN</text>
+    <rect x="523" y="110" width="155" height="140" rx="10" fill="#fff4e0" stroke="#d98a00" stroke-width="1.5"/>
+    <path d="M523,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#d98a00"/>
+    <text x="600.5" y="131" text-anchor="middle" class="stage-head">A4 · NEDEN ▶ SÜRÜYOR</text>
     <text x="600.5" y="162" text-anchor="middle" class="stage-line">Fiyat-hacim-karışım</text>
     <text x="600.5" y="182" text-anchor="middle" class="stage-line">Claude yorumu</text>
     <text x="600.5" y="202" text-anchor="middle" class="stage-line">Sayı kapısı</text>
-    <text x="600.5" y="222" text-anchor="middle" class="stage-line">→ ai_insights</text>
+    <text x="600.5" y="222" text-anchor="middle" class="stage-line">Kod hazır, API denenecek</text>
   </g>
 
   <!-- A5 todo -->

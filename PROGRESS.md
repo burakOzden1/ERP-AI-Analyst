@@ -7,7 +7,8 @@
 **Son güncelleme:** 2026-12-16
 
 ## Aktif aşama
-**A3 · Power BI** — model + 4 sayfa yazıldı, ölçüler SQL ile doğrulandı (31/31). **Sayfa 2–4'ün görünüm kontrolü ve A4 onayı bekleniyor.**
+**A4 · "Neden" motoru + AI yorumu** — kod hazır ve testli. **Gerçek Claude yorumu henüz denenmedi** (kullanıcı `.env`'ye `ANTHROPIC_API_KEY` girecek).
+A3'ten kalan: sayfa 1–4'ün son düzeltmelerinin Desktop'ta görülmesi.
 
 ## Aşama durumu
 | Aşama | Durum |
@@ -15,19 +16,23 @@
 | A0 · Kurulum | ✅ Tamam |
 | A1 · Sentetik veri üretici | ✅ Tamam |
 | A2 · ETL + veri kalitesi | ✅ Tamam |
-| A3 · Power BI (PBIP/TMDL/PBIR) | 🟡 Model doğrulandı; sayfa 2–4 görünüm kontrolü bekliyor |
-| A4 · "Neden" motoru + AI yorumu | — |
+| A3 · Power BI (PBIP/TMDL/PBIR) | 🟡 4 sayfa açıldı, ölçüler doğrulandı; son düzeltmeler Desktop'ta görülecek |
+| A4 · "Neden" motoru + AI yorumu | 🟡 Kod hazır; gerçek API denemesi bekliyor |
 | A5 · ML katmanı | — |
 | A6 · Otomasyon (FastAPI + n8n) | — |
 | A7 · Paketleme | — |
 
 ## Son yapılan
+- **A4 `analyst.pvm`:** geçen hafta ↔ önceki 4 hafta ortalaması; PVM, en çok düşen müşteri/ürün/bölge, alımı kesen düzenli müşteriler, stok riski → tek JSON. ABC Ltd. (6 hafta, önceden 16.815 USD/hafta) ve West bulunuyor.
+- **A4 `analyst.number_gate`:** metindeki her sayı, birimiyle birlikte hesaplanan değerlerle karşılaştırılır. Sınırı: doğru sayının yanlış isme/yöne bağlanmasını yakalamaz (açık +/− işareti hariç).
+- **A4 `analyst.narrator`:** Claude en fazla 3 cümle + 3 aksiyon yazar; kapıdan geçmezse 1 tekrar, yine olmazsa (veya API yoksa) sabit kurallı "figures-only" metin yazılır ve log'a düşer. Hafta başına tek satır `dw.AI_INSIGHTS`.
+- Sayfa 1'e "Recommended actions" kutusu eklendi. Şu an tabloda figures-only metin var.
 - **A3-a model (TMDL)** `powerbi/ERPAnalyst.SemanticModel/`: 9 tablo (pbi görünümleri) + hesaplanmış `PVM Step` tablosu, 6 ilişki, en-US. Sunucu/veritabanı `SqlServer` / `SqlDatabase` parametrelerinde.
 - **A3-c rapor (PBIR)** `powerbi/ERPAnalyst.Report/`: 1 Executive Summary · 2 Sales Breakdown (PVM şelalesi) · 3 Stock Risk · 4 Data Quality. JSON dosyaları Microsoft şemalarına uyuyor.
 - **A3-b doğrulama:** `analyst.verify_powerbi`, açık Desktop'ın motoruna DAX sorgusu gönderip SQL hesabıyla karşılaştırır (`scripts/query_pbi.ps1`; Modeling MCP gerekmedi). Sonuç 31/31: `eval/powerbi_measure_check.md`.
-- **PVM tanımı (A4 `pvm.py` aynısını kullanmalı):** geçen hafta ↔ önceki 4 haftanın ortalaması; fiyat = Σ(P1−P0)·Q1, hacim = (Q1−Q0)·ort. P0, karışım = kalan. Python karşılığı şimdilik `check_measures.price_volume_mix`.
-- **`dw.AI_INSIGHTS` + `pbi.V_AI_INSIGHTS`** hazır; A4 dolduracak.
-- 33 pytest testi geçiyor.
+- **PVM tanımı (A4 `pvm.py` aynısını kullanmalı):** geçen hafta ↔ önceki 4 haftanın ortalaması; fiyat = Σ(P1−P0)·Q1, hacim = (Q1−Q0)·ort. P0, karışım = kalan. Python karşılığı `pvm.price_volume_mix`.
+- **`dw.AI_INSIGHTS` + `pbi.V_AI_INSIGHTS`** narrator tarafından doldurulur.
+- 68 pytest testi geçiyor.
 
 ## Ölçülen rakamlar (seed 42, son hafta 16–22 Kasım 2026)
 - Son hafta net ciro 125.274 USD: önceki 4 hafta ortalamasına göre **−%11,0**, önceki haftaya göre −%1,7, geçen yılın aynı haftasına göre −%23,1.
@@ -35,8 +40,9 @@
 - Son hafta marj %30,0; stok riski olan ürün 5; stok devir hızı 9,2x; stokta kalma günü (tüm ürünler) 43,9; DQ sorunu 10 (risk altındaki tutar 2.662,65 USD).
 
 ## Sıradaki adım
-1. Kullanıcı sayfa 2–4'ün görünümünü onaylar (`powerbi/CHECKLIST.md`); bozuk görsel varsa düzeltilir.
-2. Onaydan sonra A4: `pvm.py`, `narrator.py`, sayı kapısı, `AI_INSIGHTS`'a yazma.
+1. Kullanıcı `.env`'ye API anahtarını girer → `uv run python -m analyst.narrator`.
+2. Desktop'ta pbip yeniden açılır, Yenile; sayfalar kontrol edilir; `analyst.verify_powerbi` çalıştırılır.
+3. Onaydan sonra A5: `forecast.py`, `anomalies.py`, `eval/results.md`.
 
 Biçim notu: `definition.pbir` 4.0 · report şeması 3.3.0 (yayımlanan en son; Desktop 3.4.0 yazıyor) · page 2.1.0 · visualContainer 2.13.0 ·
 `definition.pbism` 4.2 · TMDL compatibilityLevel 1606 · tema Fluent2-CY26SU11.
@@ -45,7 +51,7 @@ Biçim notu: `definition.pbir` 4.0 · report şeması 3.3.0 (yayımlanan en son;
 - Power BI Desktop kurulu (2.160.1233.0).
 - n8n kurulu değil (A6'dan önce).
 - Bu PC'de 3 SQL Server örneği var; proje `localhost` (2022 Developer, 16.x) kullanıyor.
-- `dw.AI_INSIGHTS` boş; A4 dolduracak. Panodaki kutu yalnızca `gate_passed = 1` satırları gösterir.
+- `02_star_schema.sql` yeniden çalışırsa `dw.AI_INSIGHTS` sıfırlanır; narrator tekrar çalıştırılmalı. Panodaki kutu yalnızca `gate_passed = 1` satırları gösterir.
 - Bu PC'de boş bellek düşük (~0,5 GB görüldü): SQL sorguları bellek bekleyebilir, Desktop yavaş açılabilir.
 - ETL'in büyük kısmı FACT_STOCK_DAILY'nin (276 bin satır) yüklenmesi; şimdilik sorun değil.
 

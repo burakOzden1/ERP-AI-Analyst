@@ -1,7 +1,7 @@
 # ERP AI Analyst · proje haritası
 
 > Başka projeden döndüğünde ilk bakacağın yer. Her aşama sonunda PROGRESS.md ile birlikte güncellenir.
-> **Son güncelleme:** 2026-12-15 · **Durum:** A0–A2 bitti, A3 (Power BI) sürüyor: model + 1. sayfa Desktop kontrolünde
+> **Son güncelleme:** 2026-12-15 · **Durum:** A0–A2 bitti, A3 (Power BI) sürüyor: model doğrulandı (31/31), sayfa 2–4 görünüm kontrolünde
 
 ![Proje haritası](project_map.svg)
 
@@ -34,7 +34,7 @@ AI Analist
 │   └── mutabakat: hiçbir satır / kuruş kaybolmuyor, tutmazsa yükleme durur
 │
 ├── ③ PANO             Power BI, 4 sayfa                                    ⏳ A3 (sürüyor)
-│   ├── Yönetici özeti (KPI + AI yorum kutusu)          ✅ dosyalar hazır, kontrolde
+│   ├── Yönetici özeti (KPI + AI yorum kutusu)          ✅
 │   ├── Satış kırılımı (ürün/müşteri/bölge, fiyat-hacim-karışım şelalesi)
 │   ├── Stok riski
 │   └── Veri kalitesi
@@ -86,6 +86,7 @@ ERP-AI-Analyst/
 ├── .env.example            ayar şablonu (gerçek .env git'e girmez)
 │
 ├── scripts/
+│   ├── query_pbi.ps1       açık Power BI modeline DAX sorgusu (salt okunur)
 │   └── bootstrap.ps1       ★ YENİ PC'DE TEK KOMUT: kur → şema → veri → ETL (~2,5 dk)
 │
 ├── sql/
@@ -98,12 +99,14 @@ ERP-AI-Analyst/
 │   ├── check_db.py         SQL Server bağlantı testi
 │   ├── generate_data.py    ★ sahte veri + gizli olaylar (seed 42, bitiş 22.11.2026)
 │   ├── etl.py              ★ erp → dw, kalite kontrolleri, mutabakat
-│   └── check_measures.py   Power BI ölçülerinin SQL'den beklenen değerleri
+│   ├── check_measures.py   Power BI ölçülerinin SQL'den beklenen değerleri
+│   └── verify_powerbi.py   açık Desktop'taki DAX ölçüleri ↔ SQL karşılaştırması
 │
 ├── eval/
-│   └── planted_events.csv  cevap anahtarı: gizlenen 21 olay
+│   ├── planted_events.csv  cevap anahtarı: gizlenen 21 olay
+│   └── powerbi_measure_check.md  DAX ↔ SQL sonucu (31/31)
 │
-├── tests/                  29 test (hepsi geçiyor)
+├── tests/                  33 test (hepsi geçiyor)
 │
 ├── docs/
 │   ├── PROJECT_MAP.md      bu dosya

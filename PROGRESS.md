@@ -4,10 +4,10 @@
 > Her aşama ve oturum sonunda güncelle, commit et, push et.
 > Hızlı genel bakış: [docs/PROJECT_MAP.md](docs/PROJECT_MAP.md) (görsel + ağaç); her aşama sonunda o da güncellenir.
 
-**Son güncelleme:** 2026-12-15
+**Son güncelleme:** 2026-12-16
 
 ## Aktif aşama
-**A3 · Power BI** — model (TMDL) + 1. sayfa (Yönetici özeti) yazıldı, **kullanıcının Desktop'ta açıp kontrol etmesi bekleniyor**.
+**A3 · Power BI** — model + 4 sayfa yazıldı, ölçüler SQL ile doğrulandı (31/31). **Sayfa 2–4'ün görünüm kontrolü ve A4 onayı bekleniyor.**
 
 ## Aşama durumu
 | Aşama | Durum |
@@ -15,19 +15,19 @@
 | A0 · Kurulum | ✅ Tamam |
 | A1 · Sentetik veri üretici | ✅ Tamam |
 | A2 · ETL + veri kalitesi | ✅ Tamam |
-| A3 · Power BI (PBIP/TMDL/PBIR) | 🟡 Model + 1. sayfa hazır, Desktop kontrolü bekliyor |
+| A3 · Power BI (PBIP/TMDL/PBIR) | 🟡 Model doğrulandı; sayfa 2–4 görünüm kontrolü bekliyor |
 | A4 · "Neden" motoru + AI yorumu | — |
 | A5 · ML katmanı | — |
 | A6 · Otomasyon (FastAPI + n8n) | — |
 | A7 · Paketleme | — |
 
 ## Son yapılan
-- **A3-a model (TMDL)** `powerbi/ERPAnalyst.SemanticModel/`: 9 tablo (pbi görünümlerine Import), 6 ilişki, `Date` tarih tablosu, en-US, otomatik tarih tabloları kapalı. Sunucu/veritabanı `SqlServer` / `SqlDatabase` parametrelerinde.
-- **DAX ölçüleri** klasörlerde: Sales (ciro, brüt kâr, marj %, LW / önceki hafta / 4 hafta ort. / geçen yıl farkları, 26 haftalık trend), Stock (stok adedi/değeri, stokta kalma günü, devir hızı, riskli ürün sayısı), Data Quality, AI Insights. Rapor haftası = son satışın haftası.
-- **A3-c rapor (PBIR)** `powerbi/ERPAnalyst.Report/`: tema + 1. sayfa "Executive Summary" (6 KPI kartı, 26 haftalık ciro çizgisi, AI yorum kutusu). 15 JSON dosyası Microsoft'un yayımlanmış PBIR şemalarıyla doğrulandı (0 hata).
-- **`dw.AI_INSIGHTS` + `pbi.V_AI_INSIGHTS`**: A4'ün yazacağı tablo şimdiden var; panodaki kutu boşsa yer tutucu metin gösteriyor.
-- **A3-b hazırlığı:** `analyst.check_measures` ölçüleri SQL'den bağımsız hesaplıyor (Desktop'taki kartlarla karşılaştırmak için). `tests/test_powerbi.py`: görsellerdeki her alan modelde var mı, DAX referansları, görünümler, ilişkiler. 29 test geçiyor.
-- `powerbi/CHECKLIST.md`: açma, Refresh, kimlik bilgisi ve beklenen değerler.
+- **A3-a model (TMDL)** `powerbi/ERPAnalyst.SemanticModel/`: 9 tablo (pbi görünümleri) + hesaplanmış `PVM Step` tablosu, 6 ilişki, en-US. Sunucu/veritabanı `SqlServer` / `SqlDatabase` parametrelerinde.
+- **A3-c rapor (PBIR)** `powerbi/ERPAnalyst.Report/`: 1 Executive Summary · 2 Sales Breakdown (PVM şelalesi) · 3 Stock Risk · 4 Data Quality. JSON dosyaları Microsoft şemalarına uyuyor.
+- **A3-b doğrulama:** `analyst.verify_powerbi`, açık Desktop'ın motoruna DAX sorgusu gönderip SQL hesabıyla karşılaştırır (`scripts/query_pbi.ps1`; Modeling MCP gerekmedi). Sonuç 31/31: `eval/powerbi_measure_check.md`.
+- **PVM tanımı (A4 `pvm.py` aynısını kullanmalı):** geçen hafta ↔ önceki 4 haftanın ortalaması; fiyat = Σ(P1−P0)·Q1, hacim = (Q1−Q0)·ort. P0, karışım = kalan. Python karşılığı şimdilik `check_measures.price_volume_mix`.
+- **`dw.AI_INSIGHTS` + `pbi.V_AI_INSIGHTS`** hazır; A4 dolduracak.
+- 33 pytest testi geçiyor.
 
 ## Ölçülen rakamlar (seed 42, son hafta 16–22 Kasım 2026)
 - Son hafta net ciro 125.274 USD: önceki 4 hafta ortalamasına göre **−%11,0**, önceki haftaya göre −%1,7, geçen yılın aynı haftasına göre −%23,1.
@@ -35,9 +35,8 @@
 - Son hafta marj %30,0; stok riski olan ürün 5; stok devir hızı 9,2x; stokta kalma günü (tüm ürünler) 43,9; DQ sorunu 10 (risk altındaki tutar 2.662,65 USD).
 
 ## Sıradaki adım
-1. Kullanıcı `powerbi/ERPAnalyst.pbip`'i Desktop'ta açar → Refresh → kartları `CHECKLIST.md` / `uv run python -m analyst.check_measures` ile karşılaştırır.
-2. Açılıyorsa: A3-b (Power BI Modeling MCP ile DAX sorgusu ↔ SQL karşılaştırması) ve sayfa 2–4 (Satış kırılımı + PVM şelalesi, Stok riski, Veri kalitesi).
-3. Açılmayan görsel olursa basitleştir veya `CHECKLIST.md` "Added by hand" bölümüne yaz.
+1. Kullanıcı sayfa 2–4'ün görünümünü onaylar (`powerbi/CHECKLIST.md`); bozuk görsel varsa düzeltilir.
+2. Onaydan sonra A4: `pvm.py`, `narrator.py`, sayı kapısı, `AI_INSIGHTS`'a yazma.
 
 Biçim notu: `definition.pbir` 4.0 · report şeması 3.3.0 (yayımlanan en son; Desktop 3.4.0 yazıyor) · page 2.1.0 · visualContainer 2.13.0 ·
 `definition.pbism` 4.2 · TMDL compatibilityLevel 1606 · tema Fluent2-CY26SU11.

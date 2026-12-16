@@ -87,7 +87,7 @@ class Check:
     def show(self, value: float | str | None) -> str:
         if value is None:
             return "(blank)"
-        return value if isinstance(value, str) else self.fmt.format(value)
+        return value if isinstance(value, str) else self.fmt.format(value).replace("$-", "-$")
 
 
 @dataclass
@@ -196,7 +196,7 @@ def main() -> int:
         print(f"  {c.name:<{width}}  {c.show(c.expected)}")
     print("\nRevenue change vs 4-week average by region:")
     for name, value in sorted(exp.region_change.items(), key=lambda kv: kv[1]):
-        print(f"  {name:<{width}}  ${value:,.2f}")
+        print(f"  {name:<{width}}  {f'${value:,.2f}'.replace('$-', '-$')}")
     print(f"\nProducts under {RISK_COVER_DAYS} days of cover: {', '.join(sorted(exp.stock_risk_skus))}")
     return 0
 

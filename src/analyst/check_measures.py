@@ -19,7 +19,7 @@ import pandas as pd
 from sqlalchemy import text
 
 from analyst.config import get_engine
-from analyst.pvm import RISK_COVER_DAYS, price_volume_mix
+from analyst.pvm import REPORT_WEEK, RISK_COVER_DAYS, price_volume_mix
 
 WEEKLY_SALES = """
 SELECT d.week_index, MIN(d.week_start_date) AS week_start,
@@ -27,10 +27,6 @@ SELECT d.week_index, MIN(d.week_start_date) AS week_start,
 FROM dw.FACT_SALES AS f
 JOIN dw.DIM_DATE AS d ON d.date_key = f.date_key
 GROUP BY d.week_index
-"""
-LAST_SALE_WEEK = """
-SELECT d.week_index FROM dw.DIM_DATE AS d
-WHERE d.date_key = (SELECT MAX(date_key) FROM dw.FACT_SALES)
 """
 # Last week (q1, r1) and the prior 4 weeks summed (q0, r0) per product / region.
 PERIOD_SPLIT = """
@@ -104,7 +100,7 @@ def _key(day: pd.Timestamp) -> int:
 def expected_values() -> Expected:
     with get_engine().connect() as conn:
         weekly = pd.read_sql(text(WEEKLY_SALES), conn).set_index("week_index").sort_index()
-        wk = int(conn.execute(text(LAST_SALE_WEEK)).scalar_one())
+        wk = int(conn.execute(text(REPORT_WEEK)).scalar_one())
         by_product = pd.read_sql(text(PERIOD_SPLIT.format(key="f.product_key", join="")), conn, params={"wk": wk})
         by_region = pd.read_sql(
             text(PERIOD_SPLIT.format(key="r.region_name", join="JOIN dw.DIM_REGION AS r ON r.region_key = f.region_key")),

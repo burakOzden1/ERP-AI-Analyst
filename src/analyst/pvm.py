@@ -33,8 +33,12 @@ REGULAR_WINDOW_WEEKS = 12
 REGULAR_MIN_ACTIVE_WEEKS = 8
 CUSTOMER_HISTORY_WEEKS = 26
 
-LAST_SALE_WEEK = """
-SELECT week_index FROM dw.DIM_DATE WHERE date_key = (SELECT MAX(date_key) FROM dw.FACT_SALES)
+# The report week is the last complete one: if the data stops before Saturday, the week before.
+REPORT_WEEK = """
+SELECT sale.week_index - CASE WHEN stock.week_index = sale.week_index AND stock.day_of_week_no < 6 THEN 1 ELSE 0 END
+FROM dw.DIM_DATE AS sale CROSS JOIN dw.DIM_DATE AS stock
+WHERE sale.date_key = (SELECT MAX(date_key) FROM dw.FACT_SALES)
+  AND stock.date_key = (SELECT MAX(date_key) FROM dw.FACT_STOCK_DAILY)
 """
 WEEKLY = """
 SELECT d.week_index, MIN(d.week_start_date) AS week_start,
@@ -98,7 +102,7 @@ class WeekData:
 
 
 def load_week_data(conn: Connection) -> WeekData:
-    wk = int(conn.execute(text(LAST_SALE_WEEK)).scalar_one())
+    wk = int(conn.execute(text(REPORT_WEEK)).scalar_one())
 
     def split(dim: str, key: str, name: str) -> pd.DataFrame:
         sql = SPLIT.format(dim=f"dw.{dim}", key=f"x.{key}", name=f"x.{name}", fact_key=f"f.{key}", weeks=BASELINE_WEEKS)

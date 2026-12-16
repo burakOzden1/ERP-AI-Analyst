@@ -11,6 +11,8 @@ from dataclasses import dataclass
 import pandas as pd
 from sqlalchemy import Connection, text
 
+LAST_SELLING_DAY = 6  # Saturday
+
 QUERIES = {
     "sales": "SELECT date_key, customer_key, product_key, region_key, invoice_no, quantity, net_amount FROM dw.FACT_SALES",
     "stock": "SELECT date_key, product_key, sold_qty, closing_qty, is_stockout FROM dw.FACT_STOCK_DAILY",
@@ -24,7 +26,7 @@ QUERIES = {
 
 @dataclass(frozen=True)
 class History:
-    sales: pd.DataFrame  # one row per invoice line, with week_index and orders
+    sales: pd.DataFrame  # one row per invoice line of the complete weeks, with week_index and orders
     stock: pd.DataFrame  # one row per product and day, with week_index
     weeks: pd.DataFrame  # index week_index: week_start, month
     products: pd.DataFrame
@@ -48,11 +50,16 @@ def _build(frames: dict[str, pd.DataFrame]) -> History:
     products = frames["products"].copy()
     for col in ("launch_date", "discontinued_date"):
         products[col] = pd.to_datetime(products[col])
+    sales = frames["sales"].astype({"net_amount": float}).assign(
+        week_index=lambda d: d["date_key"].map(week_of),
+        orders=lambda d: (~d["invoice_no"].duplicated()).astype(int),  # 1 on the first line of each invoice
+    ).drop(columns="invoice_no")
+    # A week that is still running would look like a sudden drop everywhere: leave it out.
+    last_key = frames["stock"]["date_key"].max()
+    if pd.Timestamp(str(last_key)).isoweekday() < LAST_SELLING_DAY:
+        sales = sales[sales["week_index"] < week_of[last_key]]
     return History(
-        sales=frames["sales"].astype({"net_amount": float}).assign(
-            week_index=lambda d: d["date_key"].map(week_of),
-            orders=lambda d: (~d["invoice_no"].duplicated()).astype(int),  # 1 on the first line of each invoice
-        ).drop(columns="invoice_no"),
+        sales=sales,
         stock=frames["stock"].astype({"is_stockout": bool}).assign(week_index=lambda d: d["date_key"].map(week_of)),
         weeks=weeks, products=products, customers=frames["customers"], regions=frames["regions"],
     )

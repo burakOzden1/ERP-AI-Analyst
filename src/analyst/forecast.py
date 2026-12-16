@@ -171,10 +171,13 @@ def stock_outlook(history: History, forecast: pd.DataFrame) -> pd.DataFrame:
     """
     last_key = history.stock["date_key"].max()
     stock = history.stock[history.stock["date_key"] == last_key].set_index("product_key")["closing_qty"].astype(float)
-    last_day = history.weeks.loc[history.last_week, "week_start"] + pd.Timedelta(days=6)
+    last_day = pd.Timestamp(str(last_key))
+    # The forecast starts on the Monday after the last complete week; skip the days already gone.
+    gone = (last_day - history.weeks.loc[history.last_week, "week_start"]).days - 6
     weeks = forecast.pivot(index="product_key", columns="horizon", values="forecast")
     daily = np.repeat(weeks.to_numpy() / SELLING_DAYS, 7, axis=1)
     daily[:, 6::7] = 0  # Sundays
+    daily = daily[:, gone:]
     used = daily.cumsum(axis=1)
     units = stock.reindex(weeks.index).fillna(0.0)
     empty = used >= units.to_numpy()[:, None]

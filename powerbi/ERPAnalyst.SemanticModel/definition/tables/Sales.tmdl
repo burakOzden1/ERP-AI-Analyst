@@ -33,8 +33,11 @@ table Sales
 
 	measure 'Report Week Index' =
 			VAR LastSaleDate = CALCULATE ( MAX ( Sales[Sales Date] ), REMOVEFILTERS () )
+			VAR LastStockDate = CALCULATE ( MAX ( Stock[Stock Date] ), REMOVEFILTERS () )
+			VAR SaleWeek = LOOKUPVALUE ( 'Date'[Week Index], 'Date'[Date], LastSaleDate )
+			VAR StockWeek = LOOKUPVALUE ( 'Date'[Week Index], 'Date'[Date], LastStockDate )
 			RETURN
-			    LOOKUPVALUE ( 'Date'[Week Index], 'Date'[Date], LastSaleDate )
+			    IF ( StockWeek = SaleWeek && WEEKDAY ( LastStockDate, 2 ) < 6, SaleWeek - 1, SaleWeek )
 		formatString: 0
 		isHidden
 		displayFolder: Weekly KPIs

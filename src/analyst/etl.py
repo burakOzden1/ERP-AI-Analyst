@@ -290,7 +290,8 @@ def transform(src: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
     clean = clean_sales(src)
     invoice_dates, move_dates = src["SALES_INVOICE_HEADER"]["invoice_date"], src["STOCK_MOVEMENTS"]["movement_date"]
     first, last = min(invoice_dates.min(), move_dates.min()), max(invoice_dates.max(), move_dates.max())
-    last += pd.Timedelta(days=6 - last.day_of_week)  # nothing is sold on Sundays: close the reporting week
+    if last.day_of_week == 5:  # nothing is sold on Sundays: a Saturday closes the week
+        last += pd.Timedelta(days=1)
 
     tables = {"DIM_DATE": build_dim_date(first, last + pd.Timedelta(weeks=FORECAST_WEEKS)), **build_dimensions(src)}
     tables["FACT_SALES"] = build_fact_sales(clean.lines, src["CUSTOMERS"])

@@ -21,3 +21,15 @@ relationship e97553bc-6f9e-5831-a7a3-5d21d509a7cd
 relationship f527e063-622d-5223-9664-065601beda02
 	fromColumn: Stock.'Product Key'
 	toColumn: Product.'Product Key'
+
+relationship 6acdb94e-4cf9-589a-8a10-b6f7169e5a25
+	fromColumn: Forecast.'Forecast Week'
+	toColumn: Date.Date
+
+relationship ce632f24-ccfa-548c-be88-47d99c26e07c
+	fromColumn: Forecast.'Product Key'
+	toColumn: Product.'Product Key'
+
+relationship 2b16132e-7d93-5f8d-80c0-0a3013a4ad9a
+	fromColumn: 'Stock Outlook'.'Product Key'
+	toColumn: Product.'Product Key'

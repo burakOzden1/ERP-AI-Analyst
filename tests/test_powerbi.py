@@ -114,6 +114,6 @@ def test_every_partition_reads_an_existing_view() -> None:
 def test_relationships_point_to_existing_columns(model) -> None:
     text = (MODEL / "relationships.tmdl").read_text(encoding="utf-8")
     ends = re.findall(r"(?:from|to)Column: ('(?:[^']|'')+'|\w+)\.('(?:[^']|'')+'|\w+)", text)
-    assert len(ends) == 12
+    assert len(ends) == 18
     for table, column in ends:
         assert _unquote(column) in model[_unquote(table)]["column"]

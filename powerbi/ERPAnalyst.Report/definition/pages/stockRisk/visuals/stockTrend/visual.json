@@ -54,6 +54,21 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
+                      "Entity": "Forecast"
+                    }
+                  },
+                  "Property": "Forecast Units"
+                }
+              },
+              "queryRef": "Forecast.Forecast Units",
+              "nativeQueryRef": "Forecast Units",
+              "displayName": "Forecast demand"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
                       "Entity": "Stock"
                     }
                   },
@@ -100,7 +115,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Weekly units sold vs stock, last 26 weeks'"
+                  "Value": "'Weekly units sold, 8-week forecast and stock'"
                 }
               }
             }

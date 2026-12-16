@@ -23,25 +23,26 @@
                       "Entity": "Product"
                     }
                   },
-                  "Property": "SKU"
-                }
-              },
-              "queryRef": "Product.SKU",
-              "nativeQueryRef": "SKU"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Product"
-                    }
-                  },
                   "Property": "Product"
                 }
               },
               "queryRef": "Product.Product",
               "nativeQueryRef": "Product"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Stock Outlook"
+                    }
+                  },
+                  "Property": "Runs Out On"
+                }
+              },
+              "queryRef": "Stock Outlook.Runs Out On",
+              "nativeQueryRef": "Runs Out On",
+              "displayName": "Runs out on"
             },
             {
               "field": {

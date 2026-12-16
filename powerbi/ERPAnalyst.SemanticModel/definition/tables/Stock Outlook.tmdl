@@ -1,0 +1,64 @@
+table 'Stock Outlook'
+	lineageTag: ce0112fa-e023-55c5-9724-07274211c183
+
+	measure 'Runs Out On' = MIN ( 'Stock Outlook'[Stock-out Date] )
+		formatString: yyyy-mm-dd
+		displayFolder: Forecast
+		lineageTag: 94129dc8-4e1e-56f7-802e-995d10bfdfe8
+
+	column 'Product Key'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: a730f213-d542-566e-813e-53e3a1c7194e
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days to Stock-out'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4108415a-175e-54a1-abb3-d4b35cb36333
+		summarizeBy: none
+		sourceColumn: days_to_stockout
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock-out Date'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0f745bbd-9362-5a7e-a073-ba512b2535e0
+		summarizeBy: none
+		sourceColumn: stockout_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Is at Risk'
+		dataType: boolean
+		lineageTag: 1e23433f-9538-5ebe-bdc5-0f381c7a5dca
+		summarizeBy: none
+		sourceColumn: is_at_risk
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Now'
+		dataType: boolean
+		lineageTag: db40c543-883f-5df0-a6d0-fd3d7e8c0e15
+		summarizeBy: none
+		sourceColumn: order_now
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Stock Outlook' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="pbi", Item="V_STOCK_OUTLOOK"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

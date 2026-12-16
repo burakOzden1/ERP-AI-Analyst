@@ -1,0 +1,60 @@
+table Forecast
+	lineageTag: 0ed1fb2c-5b7b-5b03-a143-052518c8ff3c
+
+	measure 'Forecast Units' = SUM ( Forecast[Forecast Qty] )
+		formatString: #,0
+		displayFolder: Forecast
+		lineageTag: d46fa7d6-e770-5040-be06-3f3e1555c9e2
+
+	column 'Product Key'
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 90b746b4-2822-52f5-bec5-844bf09b692e
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Forecast Week'
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 048e1298-6f36-5a5d-a6b1-3b46e28320c1
+		summarizeBy: none
+		sourceColumn: week_start_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Forecast Qty'
+		dataType: double
+		formatString: #,0.0
+		isHidden
+		lineageTag: 0fd3225c-6b48-5627-86be-7f433a3cdc6c
+		summarizeBy: none
+		sourceColumn: forecast_units
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Year Qty'
+		dataType: double
+		formatString: #,0.0
+		isHidden
+		lineageTag: 977ce784-6505-5dee-ba61-ad6a67a3b621
+		summarizeBy: none
+		sourceColumn: last_year_units
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Forecast = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(SqlServer, SqlDatabase),
+				    Data = Source{[Schema="pbi", Item="V_FORECAST"]}[Data]
+				in
+				    Data
+
+	annotation PBI_ResultType = Table

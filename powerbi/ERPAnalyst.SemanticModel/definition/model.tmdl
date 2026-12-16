@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["SqlServer","SqlDatabase","Date","Region","Customer","Product","Sales","Stock","Data Quality","ETL Run","AI Insights"]
+annotation PBI_QueryOrder = ["SqlServer","SqlDatabase","Date","Region","Customer","Product","Sales","Stock","Data Quality","ETL Run","Forecast","Stock Outlook","AI Insights"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -21,6 +21,8 @@ ref table Sales
 ref table Stock
 ref table 'Data Quality'
 ref table 'ETL Run'
+ref table Forecast
+ref table 'Stock Outlook'
 ref table 'AI Insights'
 ref table 'PVM Step'
 

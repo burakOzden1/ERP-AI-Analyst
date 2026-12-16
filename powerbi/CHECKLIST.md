@@ -5,7 +5,7 @@ Power BI Desktop is only used to open, refresh and visually check it.
 
 ## Before opening
 
-- [ ] SQL Server is running and the star schema is loaded (`scripts/bootstrap.ps1` or `uv run python -m analyst.etl`).
+- [ ] SQL Server is running and the star schema is loaded (`scripts/bootstrap.ps1`, or `analyst.etl` then `analyst.forecast`).
 - [ ] Expected values printed: `uv run python -m analyst.check_measures` (all pages)
 
 ## Open and refresh
@@ -35,7 +35,7 @@ Power BI Desktop is only used to open, refresh and visually check it.
 - [ ] Page opens with no "Can't display the visual" errors.
 - [ ] All 6 KPI cards match the table above (or `check_measures` output if data was regenerated).
 - [ ] The AI commentary box wraps long text instead of cutting it off.
-- [ ] Model view: 6 relationships, `Date` marked as date table, measures grouped in display folders.
+- [ ] Model view: 9 relationships, `Date` marked as date table, measures grouped in display folders.
 
 ## Page 2 — Sales Breakdown
 
@@ -56,11 +56,15 @@ Power BI Desktop is only used to open, refresh and visually check it.
 | Stock value | $585,384 |
 | Days of cover | 43.9 |
 | Stock turnover | 9.2x |
-| Risk table | 5 rows: BEV-00070, HHD-00119, HHD-00149, OFS-00181, PCR-00125 |
+| Risk table, "Runs out on" | Parker Shampoo Family Pack and Powers Ink Cartridge Classic 2026-11-28 · Brown Bin Liners Lite 2026-11-30 · Miller Paper Towels Value 2026-12-01 · Rivera Green Tea Value 2026-12-03 |
+| Forecast demand line | 8 weekly points after the last sales week, from 32,534 down to 31,464 units |
 
 - [ ] The lead time column is visible without scrolling.
 - [ ] Picking a product in the slicer filters the cards and the units-vs-stock line.
-- [ ] The demand forecast line is added in stage A5 (ML).
+- [ ] The forecast line starts where the units-sold line ends.
+
+The cards use the simple rule (stock / average daily sales of the last 28 days). "Runs out on" uses the demand forecast,
+so Rivera Green Tea Value is listed although the forecast gives it 11 days.
 
 ## Page 4 — Data Quality
 

@@ -29,9 +29,11 @@ def facts() -> dict:
     return build_facts(WeekData(
         week_index=WK, weekly=weekly,
         products=_split([("Green Tea", 40, 480, 200, 2400), ("Cola", 40, 400, 160, 1600)]),
-        customers=_split([("Delta 24 Foods", 40, 400, 200, 2000), ("Other", 40, 480, 160, 2000)]),
+        customers=_split([("Delta 24 Foods", 40, 400, 200, 2000), ("Other", 40, 480, 160, 2000)])
+        .assign(region=["North", "West"]),
         regions=_split([("West", 30, 300, 200, 2000), ("North", 50, 580, 160, 2000)]),
-        customer_weeks=pd.DataFrame(buys, columns=["customer_key", "name", "week_index", "revenue"]),
+        customer_weeks=pd.DataFrame(buys, columns=["customer_key", "name", "week_index", "revenue"])
+        .assign(region="North"),
         stock=pd.DataFrame([("GT-1", "Green Tea", 14, 60, 280), ("CO-1", "Cola", 7, 900, 280), ("OLD-1", "Old", 7, 5, 0)],
                            columns=["sku", "name", "lead_time_days", "units", "sold"]),
     ))
@@ -149,6 +151,15 @@ def test_shape_is_checked(facts) -> None:
     assert review(Draft(["a"] * 4, GOOD.actions), facts)
     assert review(Draft(GOOD.sentences, ["Call ABC Ltd."]), facts)
     assert review(Draft(["x" * 400], GOOD.actions), facts)
+
+
+def test_customer_in_the_wrong_region_is_rejected(facts) -> None:
+    def with_action(action: str) -> list[str]:
+        return review(Draft(GOOD.sentences, [action, *GOOD.actions[1:]]), facts)
+
+    assert with_action("Review West, starting with Delta 24 Foods.") == ["Delta 24 Foods belongs to North, not West"]
+    assert with_action("Review West, starting with Other.") == []
+    assert with_action("Call Delta 24 Foods in the North region.") == []
 
 
 def test_figures_only_text_passes_its_own_gate(facts) -> None:

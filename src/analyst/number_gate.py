@@ -6,7 +6,7 @@ text ("$125.3K" for 125,274). Numbers written as words are checked too, and vagu
 quantities ("half", "doubled") are rejected because they cannot be checked.
 
 What it does not check: that a correct number is attached to the right name or direction,
-except that an explicit + or - sign must match.
+except that an explicit + or - sign must match. (`narrator.check_regions` covers customer-region links.)
 """
 
 from __future__ import annotations

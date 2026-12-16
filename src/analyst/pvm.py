@@ -64,6 +64,12 @@ JOIN dw.DIM_CUSTOMER AS c ON c.customer_key = f.customer_key
 WHERE d.week_index BETWEEN :wk - :history AND :wk AND c.customer_key > 0
 GROUP BY c.customer_key, c.customer_name, d.week_index
 """
+# In this data every customer buys from one region.
+CUSTOMER_REGION = """
+SELECT f.customer_key, MIN(r.region_name) AS region
+FROM dw.FACT_SALES AS f JOIN dw.DIM_REGION AS r ON r.region_key = f.region_key
+GROUP BY f.customer_key
+"""
 STOCK = """
 SELECT p.sku, p.product_name AS name, p.lead_time_days,
        SUM(CASE WHEN s.date_key = m.last_key THEN s.closing_qty ELSE 0 END) AS units,
@@ -85,9 +91,9 @@ class WeekData:
     week_index: int
     weekly: pd.DataFrame  # index week_index: week_start, revenue, cost
     products: pd.DataFrame  # name, q1, r1, q0, r0
-    customers: pd.DataFrame
+    customers: pd.DataFrame  # same, plus region
     regions: pd.DataFrame
-    customer_weeks: pd.DataFrame  # customer_key, name, week_index, revenue
+    customer_weeks: pd.DataFrame  # customer_key, name, region, week_index, revenue
     stock: pd.DataFrame  # sku, name, lead_time_days, units, sold
 
 
@@ -99,15 +105,17 @@ def load_week_data(conn: Connection) -> WeekData:
         df = pd.read_sql(text(sql), conn, params={"wk": wk})
         return df.astype({c: float for c in ("q1", "r1", "q0", "r0")})
 
+    region = pd.read_sql(text(CUSTOMER_REGION), conn)
     return WeekData(
         week_index=wk,
         weekly=pd.read_sql(text(WEEKLY), conn, params={"wk": wk})
         .astype({"revenue": float, "cost": float}).set_index("week_index").sort_index(),
         products=split("DIM_PRODUCT", "product_key", "product_name"),
-        customers=split("DIM_CUSTOMER", "customer_key", "customer_name"),
+        customers=split("DIM_CUSTOMER", "customer_key", "customer_name")
+        .merge(region, left_on="entity_key", right_on="customer_key", how="left"),
         regions=split("DIM_REGION", "region_key", "region_name"),
         customer_weeks=pd.read_sql(text(CUSTOMER_WEEKS), conn, params={"wk": wk, "history": CUSTOMER_HISTORY_WEEKS})
-        .astype({"revenue": float}),
+        .astype({"revenue": float}).merge(region, on="customer_key", how="left"),
         stock=pd.read_sql(text(STOCK), conn, params={"days": SALES_RATE_DAYS}),
     )
 
@@ -150,6 +158,8 @@ def drivers(split: pd.DataFrame, top: int = TOP_N) -> dict:
 
     def row(r) -> dict:
         out = {"name": r.name_, "last_week_usd": _usd(r.r1), "baseline_usd": _usd(r.base), "change_usd": _usd(r.change)}
+        if "region" in split.columns:
+            out["region"] = r.region
         if r.change < 0:
             out["share_of_all_declines_pct"] = round(r.change / total_fall * 100, 1)
         return out
@@ -172,12 +182,13 @@ def lapsed_customers(customer_weeks: pd.DataFrame, week_index: int, top: int = T
     The 4-week comparison cannot see them: once they are gone, their baseline is zero too.
     """
     found = []
-    for (_, name), g in customer_weeks.groupby(["customer_key", "name"]):
+    for (_, name, region), g in customer_weeks.groupby(["customer_key", "name", "region"]):
         last = int(g["week_index"].max())
         window = g[g["week_index"] > last - REGULAR_WINDOW_WEEKS]
         if week_index - last >= LAPSED_MIN_WEEKS and len(window) >= REGULAR_MIN_ACTIVE_WEEKS:
             found.append({
                 "name": name,
+                "region": region,
                 "weeks_without_purchase_weeks": week_index - last,
                 "avg_weekly_revenue_before_usd": _usd(window["revenue"].sum() / REGULAR_WINDOW_WEEKS),
             })

@@ -11,6 +11,7 @@ dependencies = [
     "pyodbc>=5.1",
     "python-dotenv>=1.0",
     "faker>=30.0",
+    "anthropic>=2.21.0",
 ]
 
 [dependency-groups]

@@ -38,3 +38,6 @@ desktop.ini
 
 # Local browser-preview artifacts
 .playwright-mcp/
+
+# Local e-mail previews
+/*.html

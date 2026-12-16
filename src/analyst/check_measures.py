@@ -19,6 +19,7 @@ import pandas as pd
 from sqlalchemy import text
 
 from analyst.config import get_engine
+from analyst.pvm import RISK_COVER_DAYS, price_volume_mix
 
 WEEKLY_SALES = """
 SELECT d.week_index, MIN(d.week_start_date) AS week_start,
@@ -72,8 +73,6 @@ SELECT (SELECT COUNT(*) FROM dw.DQ_ISSUES)           AS dq_issues,
        (SELECT SUM(excluded_lines) FROM dw.ETL_RUN)   AS excluded_lines
 """
 
-RISK_COVER_DAYS = 10
-
 
 @dataclass(frozen=True)
 class Check:
@@ -99,23 +98,6 @@ class Expected:
 
 def _key(day: pd.Timestamp) -> int:
     return day.year * 10000 + day.month * 100 + day.day
-
-
-def price_volume_mix(split: pd.DataFrame) -> tuple[float, float, float]:
-    """Split last week's revenue change vs the 4-week average into price, volume and mix.
-
-    `split` has one row per product: q1/r1 for last week, q0/r0 summed over the prior 4 weeks.
-    Price  = sum over products sold in both periods of (P1 - P0) * Q1
-    Volume = (total Q1 - total Q0) * average base price
-    Mix    = the rest, including new and lost products, so the three always add up.
-    """
-    df = split.fillna(0.0).astype({"q1": float, "r1": float, "q0": float, "r0": float})
-    q0, r0 = df["q0"] / 4, df["r0"] / 4
-    both = (df["q1"] > 0) & (q0 > 0)
-    price = float((((df["r1"] / df["q1"]) - (r0 / q0)) * df["q1"])[both].sum())
-    volume = float((df["q1"].sum() - q0.sum()) * (r0.sum() / q0.sum()))
-    mix = float(df["r1"].sum() - r0.sum()) - price - volume
-    return price, volume, mix
 
 
 def expected_values() -> Expected:

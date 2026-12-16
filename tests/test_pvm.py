@@ -1,10 +1,10 @@
-"""Price-volume-mix split used to check the Power BI PVM measures."""
+"""Price-volume-mix split (also used to check the Power BI PVM measures)."""
 
 import math
 
 import pandas as pd
 
-from analyst.check_measures import price_volume_mix
+from analyst.pvm import price_volume_mix
 
 
 def _split(rows: list[tuple[float, float, float, float]]) -> pd.DataFrame:

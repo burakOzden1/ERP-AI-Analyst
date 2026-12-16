@@ -52,33 +52,33 @@
     <text x="266.5" y="222" text-anchor="middle" class="stage-line">Mutabakat</text>
   </g>
 
-  <!-- A3 in progress -->
+  <!-- A3 done -->
   <g>
-    <rect x="356" y="110" width="155" height="140" rx="10" fill="#fff4e0" stroke="#d98a00" stroke-width="2.5"/>
-    <path d="M356,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#d98a00"/>
-    <text x="433.5" y="131" text-anchor="middle" class="stage-head">A3 · PANO ▶ SÜRÜYOR</text>
+    <rect x="356" y="110" width="155" height="140" rx="10" fill="#e8f5ee" stroke="#1f8a4c" stroke-width="2.5"/>
+    <path d="M356,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#1f8a4c"/>
+    <text x="433.5" y="131" text-anchor="middle" class="stage-head">A3 · PANO ✓</text>
     <text x="433.5" y="162" text-anchor="middle" class="stage-line">Power BI · 4 sayfa</text>
     <text x="433.5" y="182" text-anchor="middle" class="stage-line">Özet · Satış kırılımı</text>
     <text x="433.5" y="202" text-anchor="middle" class="stage-line">Stok riski · Veri kalitesi</text>
     <text x="433.5" y="222" text-anchor="middle" class="stage-line">Ölçüler doğrulandı 31/31</text>
   </g>
 
-  <!-- A4 in progress -->
+  <!-- A4 done -->
   <g>
-    <rect x="523" y="110" width="155" height="140" rx="10" fill="#fff4e0" stroke="#d98a00" stroke-width="1.5"/>
-    <path d="M523,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#d98a00"/>
-    <text x="600.5" y="131" text-anchor="middle" class="stage-head">A4 · NEDEN ▶ SÜRÜYOR</text>
+    <rect x="523" y="110" width="155" height="140" rx="10" fill="#e8f5ee" stroke="#1f8a4c" stroke-width="1.5"/>
+    <path d="M523,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#1f8a4c"/>
+    <text x="600.5" y="131" text-anchor="middle" class="stage-head">A4 · NEDEN ✓</text>
     <text x="600.5" y="162" text-anchor="middle" class="stage-line">Fiyat-hacim-karışım</text>
     <text x="600.5" y="182" text-anchor="middle" class="stage-line">Claude yorumu</text>
     <text x="600.5" y="202" text-anchor="middle" class="stage-line">Sayı kapısı</text>
-    <text x="600.5" y="222" text-anchor="middle" class="stage-line">Kod hazır, API denenecek</text>
+    <text x="600.5" y="222" text-anchor="middle" class="stage-line">→ ai_insights</text>
   </g>
 
-  <!-- A5 todo -->
+  <!-- A5 next -->
   <g>
-    <rect x="690" y="110" width="155" height="140" rx="10" fill="#f3f4f6" stroke="#8a94a3" stroke-width="1.5"/>
-    <path d="M690,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#8a94a3"/>
-    <text x="767.5" y="131" text-anchor="middle" class="stage-head">A5 · ML</text>
+    <rect x="690" y="110" width="155" height="140" rx="10" fill="#fff4e0" stroke="#d98a00" stroke-width="1.5"/>
+    <path d="M690,120 a10,10 0 0 1 10,-10 h135 a10,10 0 0 1 10,10 v22 h-155 z" fill="#d98a00"/>
+    <text x="767.5" y="131" text-anchor="middle" class="stage-head">A5 · ML ▶ SIRADA</text>
     <text x="767.5" y="162" text-anchor="middle" class="stage-line">8 haftalık tahmin</text>
     <text x="767.5" y="182" text-anchor="middle" class="stage-line">Stok bitiş günü</text>
     <text x="767.5" y="202" text-anchor="middle" class="stage-line">Anomali tespiti</text>

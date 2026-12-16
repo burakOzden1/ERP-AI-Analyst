@@ -1,7 +1,7 @@
 # ERP AI Analyst · proje haritası
 
 > Başka projeden döndüğünde ilk bakacağın yer. Her aşama sonunda PROGRESS.md ile birlikte güncellenir.
-> **Son güncelleme:** 2026-12-16 · **Durum:** A0–A2 bitti; A3 son görünüm kontrolünde; A4 kodu hazır, gerçek Claude denemesi bekliyor
+> **Son güncelleme:** 2026-12-16 · **Durum:** A0–A4 bitti, sırada A5 (ML)
 
 ![Proje haritası](project_map.svg)
 
@@ -33,13 +33,13 @@ AI Analist
 │   ├── 4 kalite kontrolü → 10 hatanın 10'u yakalandı, yanlış alarm 0
 │   └── mutabakat: hiçbir satır / kuruş kaybolmuyor, tutmazsa yükleme durur
 │
-├── ③ PANO             Power BI, 4 sayfa                                    ⏳ A3 (sürüyor)
+├── ③ PANO             Power BI, 4 sayfa                                    ✅ A3
 │   ├── Yönetici özeti (KPI + AI yorum kutusu)          ✅
 │   ├── Satış kırılımı (ürün/müşteri/bölge, fiyat-hacim-karışım şelalesi)
 │   ├── Stok riski
 │   └── Veri kalitesi
 │
-├── ④ "NEDEN" MOTORU   rakamı açıkla                                        ⏳ A4 (sürüyor)
+├── ④ "NEDEN" MOTORU   rakamı açıkla                                        ✅ A4
 │   ├── PVM: ciro farkı = fiyat etkisi + hacim etkisi + karışım etkisi
 │   ├── Claude: hesaplanmış rakamlardan 3 cümle yorum + 3 aksiyon
 │   └── SAYI KAPISI: yorumdaki her sayı Python'un hesabıyla eşleşmeli
@@ -109,7 +109,7 @@ ERP-AI-Analyst/
 │   ├── planted_events.csv  cevap anahtarı: gizlenen 21 olay
 │   └── powerbi_measure_check.md  DAX ↔ SQL sonucu (31/31)
 │
-├── tests/                  68 test (hepsi geçiyor)
+├── tests/                  69 test (hepsi geçiyor)
 │
 ├── docs/
 │   ├── PROJECT_MAP.md      bu dosya

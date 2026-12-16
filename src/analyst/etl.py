@@ -127,7 +127,7 @@ def clean_sales(src: dict[str, pd.DataFrame]) -> CleanSales:
                          "quantity is " + bad["quantity"].astype(str), EXCLUDED))
     no_price = sales["unit_price"].isna() | sales["net_amount"].isna()
     found.append(_issues(sales[no_price], "missing_price", "SALES_INVOICE_LINE", "invoice_line_id",
-                         "unit price or net amount is empty (amount estimated from the price list)", EXCLUDED))
+                         "price is empty; amount at risk estimated from price list", EXCLUDED))
     sales = sales[~negative & ~no_price].copy()
 
     for column, master, label in (("product_id", "PRODUCTS", "product"), ("customer_id", "CUSTOMERS", "customer")):

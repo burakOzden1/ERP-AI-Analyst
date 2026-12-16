@@ -15,6 +15,9 @@ DROP TABLE IF EXISTS dw.FACT_STOCK_DAILY;
 DROP TABLE IF EXISTS dw.DQ_ISSUES;
 DROP TABLE IF EXISTS dw.ETL_RUN;
 DROP TABLE IF EXISTS dw.AI_INSIGHTS;
+DROP TABLE IF EXISTS dw.FORECAST_WEEKLY;
+DROP TABLE IF EXISTS dw.STOCK_OUTLOOK;
+DROP TABLE IF EXISTS dw.ANOMALIES;
 DROP TABLE IF EXISTS dw.DIM_DATE;
 DROP TABLE IF EXISTS dw.DIM_CUSTOMER;
 DROP TABLE IF EXISTS dw.DIM_PRODUCT;
@@ -141,5 +144,46 @@ CREATE TABLE dw.AI_INSIGHTS (
     actions          NVARCHAR(2000) NOT NULL,
     model_name       VARCHAR(50)    NOT NULL,
     gate_passed      BIT            NOT NULL
+);
+GO
+
+/* ---------- ML results (written by forecast.py and anomalies.py in stage A5) ---------- */
+
+-- Grain: one product and future week.
+CREATE TABLE dw.FORECAST_WEEKLY (
+    product_key      INT            NOT NULL,
+    week_start_date  DATE           NOT NULL,
+    horizon          INT            NOT NULL,      -- 1 = next week
+    forecast_units   DECIMAL(12, 1) NOT NULL,
+    last_year_units  DECIMAL(12, 1) NOT NULL,      -- reference: same week last year
+    generated_at     DATETIME2(0)   NOT NULL,
+    CONSTRAINT PK_FORECAST_WEEKLY PRIMARY KEY (product_key, week_start_date)
+);
+
+-- One row per forecast product: when the stock runs out if nothing is delivered.
+CREATE TABLE dw.STOCK_OUTLOOK (
+    product_key      INT            NOT NULL CONSTRAINT PK_STOCK_OUTLOOK PRIMARY KEY,
+    stock_units      INT            NOT NULL,
+    days_to_stockout INT            NULL,          -- NULL = lasts longer than the forecast
+    stockout_date    DATE           NULL,
+    lead_time_days   INT            NULL,
+    is_at_risk       BIT            NOT NULL,      -- under 10 days
+    order_now        BIT            NOT NULL       -- runs out within the supplier lead time
+);
+
+CREATE TABLE dw.ANOMALIES (
+    anomaly_id       INT            NOT NULL CONSTRAINT PK_ANOMALIES PRIMARY KEY,
+    level            VARCHAR(20)    NOT NULL,      -- customer / product / category / region
+    entity_name      NVARCHAR(200)  NOT NULL,
+    direction        VARCHAR(10)    NOT NULL,      -- drop / spike
+    first_week_start DATE           NOT NULL,
+    last_week_start  DATE           NOT NULL,
+    is_open          BIT            NOT NULL,      -- still going on in the last week of data
+    measure          VARCHAR(10)    NOT NULL,      -- units / orders
+    actual           DECIMAL(14, 1) NOT NULL,
+    expected         DECIMAL(14, 1) NOT NULL,
+    impact_usd       DECIMAL(18, 2) NOT NULL,
+    z_score          DECIMAL(10, 2) NOT NULL,
+    detector         VARCHAR(20)    NOT NULL       -- rule / rule + model / model-assisted
 );
 GO

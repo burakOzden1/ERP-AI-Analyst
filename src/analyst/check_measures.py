@@ -70,7 +70,8 @@ SELECT (SELECT COUNT(*) FROM dw.DQ_ISSUES)           AS dq_issues,
        (SELECT SUM(net_amount) FROM dw.FACT_SALES)    AS revenue_all_time,
        (SELECT MAX(data_through) FROM dw.ETL_RUN)     AS data_through,
        (SELECT SUM(loaded_lines) FROM dw.ETL_RUN)     AS loaded_lines,
-       (SELECT SUM(excluded_lines) FROM dw.ETL_RUN)   AS excluded_lines
+       (SELECT SUM(excluded_lines) FROM dw.ETL_RUN)   AS excluded_lines,
+       (SELECT SUM(forecast_units) FROM dw.FORECAST_WEEKLY) AS forecast_units
 """
 
 
@@ -160,6 +161,7 @@ def expected_values() -> Expected:
         Check("Products at Stock Risk", "[Products at Stock Risk]", float((under & (stock["units"] > 0)).sum()), count),
         Check("Products Out of Stock", "[Products Out of Stock]", float(stock["out_of_stock"].sum()), count),
         Check("Stock Turnover (annual)", "[Stock Turnover (annual)]", turnover, "{:.2f}x"),
+        Check("Forecast Units (8 weeks)", "[Forecast Units]", float(other["forecast_units"] or 0), count),
         Check("Data Quality Issues", "[Data Quality Issues]", float(other["dq_issues"]), count),
         Check("Amount at Risk", "[Amount at Risk]", float(other["dq_amount_at_risk"]), money),
         Check("Loaded Lines", "[Loaded Lines]", float(other["loaded_lines"]), count),

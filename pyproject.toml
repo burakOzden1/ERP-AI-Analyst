@@ -12,6 +12,8 @@ dependencies = [
     "python-dotenv>=1.0",
     "faker>=30.0",
     "anthropic>=2.21.0",
+    "lightgbm>=4.7.0",
+    "scikit-learn>=1.10.0",
 ]
 
 [dependency-groups]

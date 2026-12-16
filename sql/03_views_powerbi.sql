@@ -59,3 +59,13 @@ SELECT insight_id, week_start_date, created_at, commentary, actions, model_name,
 FROM dw.AI_INSIGHTS
 WHERE gate_passed = 1;
 GO
+
+CREATE OR ALTER VIEW pbi.V_FORECAST AS
+SELECT product_key, week_start_date, forecast_units, last_year_units
+FROM dw.FORECAST_WEEKLY;
+GO
+
+CREATE OR ALTER VIEW pbi.V_STOCK_OUTLOOK AS
+SELECT product_key, days_to_stockout, stockout_date, is_at_risk, order_now
+FROM dw.STOCK_OUTLOOK;
+GO

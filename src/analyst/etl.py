@@ -26,6 +26,7 @@ from sqlalchemy import Connection, Engine, text
 from analyst.config import get_engine
 
 UNKNOWN_KEY = -1
+FORECAST_WEEKS = 8  # the calendar must also cover the demand forecast
 EXCLUDED, KEPT_UNKNOWN = "Excluded", "Kept as Unknown"
 SEVERITY = {"duplicate_invoice": "High", "negative_quantity": "High", "missing_price": "High", "orphan_record": "Medium"}
 
@@ -291,7 +292,7 @@ def transform(src: dict[str, pd.DataFrame]) -> dict[str, pd.DataFrame]:
     first, last = min(invoice_dates.min(), move_dates.min()), max(invoice_dates.max(), move_dates.max())
     last += pd.Timedelta(days=6 - last.day_of_week)  # nothing is sold on Sundays: close the reporting week
 
-    tables = {"DIM_DATE": build_dim_date(first, last), **build_dimensions(src)}
+    tables = {"DIM_DATE": build_dim_date(first, last + pd.Timedelta(weeks=FORECAST_WEEKS)), **build_dimensions(src)}
     tables["FACT_SALES"] = build_fact_sales(clean.lines, src["CUSTOMERS"])
     tables["FACT_STOCK_DAILY"] = build_fact_stock_daily(src, last)
     tables["DQ_ISSUES"] = clean.issues

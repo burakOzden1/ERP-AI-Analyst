@@ -184,14 +184,13 @@ table Sales
 			    HASONEVALUE ( 'PVM Step'[Step Order] ),
 			    SWITCH (
 			        VALUES ( 'PVM Step'[Step Order] ),
-			        1, [Revenue 4-Week Avg],
-			        2, [PVM Price Effect],
-			        3, [PVM Volume Effect],
-			        4, [PVM Mix Effect]
+			        1, [PVM Price Effect],
+			        2, [PVM Volume Effect],
+			        3, [PVM Mix Effect]
 			    ),
-			    [Revenue Last Week]
+			    [Revenue Change vs 4-Week Avg]
 			)
-		formatString: \$#,0
+		formatString: +\$#,0;-\$#,0;\$0
 		displayFolder: Price Volume Mix
 		lineageTag: 03fffad1-80c6-5d2b-875f-2eed457f606f
 

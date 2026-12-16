@@ -46,7 +46,7 @@
               },
               "queryRef": "Sales.PVM Bridge",
               "nativeQueryRef": "PVM Bridge",
-              "displayName": "Revenue"
+              "displayName": "Revenue change"
             }
           ]
         }
@@ -84,7 +84,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Last week vs 4-week average: price, volume and mix'"
+                  "Value": "'Why revenue changed vs 4-week average'"
                 }
               }
             }
@@ -110,6 +110,26 @@
       "valueAxis": [
         {
           "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
             "labelDisplayUnits": {
               "expr": {
                 "Literal": {

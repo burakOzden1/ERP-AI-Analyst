@@ -28,7 +28,7 @@
               },
               "queryRef": "ETL Run.Last Load Label",
               "nativeQueryRef": "Last Load Label",
-              "displayName": "ETL run"
+              "displayName": "Last load"
             }
           ]
         }
@@ -58,6 +58,13 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
                 }
               }
             }

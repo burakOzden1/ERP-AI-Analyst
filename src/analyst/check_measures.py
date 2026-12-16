@@ -171,6 +171,7 @@ def expected_values() -> Expected:
         Check("PVM Price Effect", "[PVM Price Effect]", price, money),
         Check("PVM Volume Effect", "[PVM Volume Effect]", volume, money),
         Check("PVM Mix Effect", "[PVM Mix Effect]", mix, money),
+        Check("PVM Bridge (total)", "[PVM Bridge]", lw - avg4, money),
         Check("Stock Units", "[Stock Units]", float(stock["units"].sum()), count),
         Check("Stock Value", "[Stock Value]", float(stock["value"].sum()), money),
         Check("Days of Cover (all products)", "[Days of Cover]", float(stock["units"].sum() / stock["daily"].sum()), "{:,.2f}"),

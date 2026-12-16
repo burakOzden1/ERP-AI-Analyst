@@ -5,7 +5,7 @@
     "x": 740,
     "y": 240,
     "z": 4100,
-    "height": 70,
+    "height": 84,
     "width": 520,
     "tabOrder": 4100
   },
@@ -40,14 +40,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Product'"
+                  "Value": "false"
                 }
               }
             }

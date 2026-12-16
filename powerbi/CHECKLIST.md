@@ -40,11 +40,11 @@ Power BI Desktop is only used to open, refresh and visually check it.
 
 | Visual | Expected |
 |---|---|
-| Waterfall | 4-week average $140,690 → price −$64 → volume −$14,980 → mix −$372 → total $125,274 |
+| Waterfall | Price −$64 → volume −$14,980 → mix −$372 → total −$15,416 |
 | Revenue change by region | West −$9,108 · East −$5,925 · South −$3,700 · North +$3,317 |
 | Customer / product tables | Sorted by change, biggest drops on top |
 
-- [ ] Waterfall shows the steps in this order and the total bar equals last week's revenue.
+- [ ] Waterfall shows the steps in this order and the total bar equals the revenue change vs the 4-week average.
 
 ## Page 3 — Stock Risk
 
@@ -57,6 +57,7 @@ Power BI Desktop is only used to open, refresh and visually check it.
 | Stock turnover | 9.2x |
 | Risk table | 5 rows: BEV-00070, HHD-00119, HHD-00149, OFS-00181, PCR-00125 |
 
+- [ ] The lead time column is visible without scrolling.
 - [ ] Picking a product in the slicer filters the cards and the units-vs-stock line.
 - [ ] The demand forecast line is added in stage A5 (ML).
 
@@ -67,7 +68,9 @@ Power BI Desktop is only used to open, refresh and visually check it.
 | Issues found | 10 (duplicate invoice 2, missing price 3, negative quantity 3, orphan record 2) |
 | Amount at risk | $2,662.65 |
 | Lines loaded / excluded | 147,840 / 24 |
-| Issue log | 10 rows |
+| Issue log | 10 rows; action and amount visible without scrolling |
+
+Clicking a row cross-filters the cards; click it again to clear the selection.
 
 ## Automatic check (A3-b)
 

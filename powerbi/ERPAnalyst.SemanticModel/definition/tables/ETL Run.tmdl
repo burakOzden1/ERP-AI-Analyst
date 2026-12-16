@@ -20,7 +20,7 @@ table 'ETL Run'
 		displayFolder: Data Quality
 		lineageTag: d220fcb3-af20-5d21-9903-b988f78c1ddc
 
-	measure 'Last Load Label' = "Last load " & FORMAT ( MAX ( 'ETL Run'[Loaded At] ), "d mmm yyyy hh:nn" )
+	measure 'Last Load Label' = FORMAT ( MAX ( 'ETL Run'[Loaded At] ), "d mmm yyyy hh:nn" )
 		displayFolder: Data Quality
 		lineageTag: f40b86ec-6938-5ac7-af37-ec910798f60a
 

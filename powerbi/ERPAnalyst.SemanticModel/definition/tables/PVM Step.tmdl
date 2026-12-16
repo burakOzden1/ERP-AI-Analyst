@@ -28,5 +28,5 @@ table 'PVM Step'
 				DATATABLE (
 				    "Step", STRING,
 				    "Step Order", INTEGER,
-				    { { "4-week average", 1 }, { "Price", 2 }, { "Volume", 3 }, { "Mix", 4 } }
+				    { { "Price", 1 }, { "Volume", 2 }, { "Mix", 3 } }
 				)

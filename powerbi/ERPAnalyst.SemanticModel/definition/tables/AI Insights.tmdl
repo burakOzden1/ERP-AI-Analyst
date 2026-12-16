@@ -4,8 +4,14 @@ table 'AI Insights'
 	measure 'AI Commentary' =
 			VAR Latest = TOPN ( 1, 'AI Insights', 'AI Insights'[Created At], DESC )
 			VAR Txt = MAXX ( Latest, 'AI Insights'[Commentary] )
+			VAR FiguresOnly = MAXX ( Latest, 'AI Insights'[Model] ) = "figures-only"
 			RETURN
-			    IF ( ISBLANK ( Txt ), "AI commentary will appear here after the first weekly run.", Txt )
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( Txt ), "AI commentary will appear here after the first weekly run.",
+			        FiguresOnly, "Figures only (no AI text this week). " & Txt,
+			        Txt
+			    )
 		displayFolder: AI
 		lineageTag: 65cea587-1c11-504c-ba64-771ed133c46b
 

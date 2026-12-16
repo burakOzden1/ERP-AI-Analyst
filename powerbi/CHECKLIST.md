@@ -29,7 +29,8 @@ Power BI Desktop is only used to open, refresh and visually check it.
 | Products at Stock Risk | 5 |
 | Data Quality Issues | 10 |
 | Weekly revenue line | 26 weekly points, the last one at $125,274 |
-| AI commentary | Placeholder text until the first weekly run (stage A4) |
+| AI commentary | This week's text from `python -m analyst.narrator`; starts with "Figures only" if no AI text was used |
+| Recommended actions | 3 numbered actions |
 
 - [ ] Page opens with no "Can't display the visual" errors.
 - [ ] All 6 KPI cards match the table above (or `check_measures` output if data was regenerated).

@@ -14,6 +14,8 @@ If the run fails, a short "failed" mail goes out instead, so silence never hides
 2. Install n8n once with `npm install -g n8n` (Node 24 or later). Start it in a second window with `n8n`, then open http://localhost:5678
 3. Create a workflow, then **⋯ → Import from File** and choose `weekly_report.json`. Repeat for `daily_alerts.json`.
 4. In each mail node: choose your Gmail credential and replace `REPLACE_WITH_YOUR_TEST_ADDRESS` with your own test address.
+   The Gmail credential needs your own Google Cloud OAuth client (Web application, redirect URI copied from n8n)
+   and the **Gmail API enabled** in that project; without it the mail node fails with "Forbidden".
 5. Press **Execute workflow** once to test, then activate the workflow.
 
 Both windows must be running at 08:00; a missed run is not repeated.

@@ -1,7 +1,7 @@
 # ERP AI Analyst · proje haritası
 
 > Başka projeden döndüğünde ilk bakacağın yer. Her aşama sonunda PROGRESS.md ile birlikte güncellenir.
-> **Son güncelleme:** 2026-12-16 · **Durum:** A0–A5 bitti, A6 kodu hazır (Gmail bağlantısı bekliyor)
+> **Son güncelleme:** 2026-12-18 · **Durum:** A0–A6 bitti, sıradaki A7 (paketleme)
 
 ![Proje haritası](project_map.svg)
 
@@ -49,11 +49,11 @@ AI Analist
 │   ├── anomali tespiti (müşteri / ürün / kategori / bölge)
 │   └── ÖLÇÜM: gizli 6 olayın 6'sı bulundu; 14 alarmın 8'i yanlış
 │
-├── ⑥ OTOMASYON        kimse dokunmadan çalışsın                            ⏳ A6
+├── ⑥ OTOMASYON        kimse dokunmadan çalışsın                            ✅ A6
 │   ├── FastAPI: /run-weekly, /run-daily-alerts
 │   └── n8n: her pazartesi 08:00 → rapor → Gmail (sadece test adresine); Sal–Cmt kritik uyarılar
 │
-└── ⑦ PAKETLEME        portföye koy (atlanamaz)                             ○ A7
+└── ⑦ PAKETLEME        portföye koy (atlanamaz)                             ⏳ A7
     ├── README, mimari şema, ölçülmüş sonuçlar
     ├── 90 sn demo videosu senaryosu
     └── Upwork portföy metni + Project Catalog paketi

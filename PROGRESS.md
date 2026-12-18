@@ -4,10 +4,10 @@
 > Her aşama ve oturum sonunda güncelle, commit et, push et.
 > Hızlı genel bakış: [docs/PROJECT_MAP.md](docs/PROJECT_MAP.md) (görsel + ağaç); her aşama sonunda o da güncellenir.
 
-**Son güncelleme:** 2026-12-16
+**Son güncelleme:** 2026-12-18
 
 ## Aktif aşama
-**A6 · Otomasyon** — kod hazır, test n8n'inde uçtan uca çalıştı. **Kullanıcıda:** n8n'i kurup Gmail'i bağlamak ve ilk gerçek e-postayı görmek ([n8n/README.md](n8n/README.md)).
+**A7 · Paketleme** — onay bekliyor. A6 bitti: n8n + Gmail ile ilk gerçek haftalık e-posta test adresine ulaştı (2026-12-18).
 
 ## Aşama durumu
 | Aşama | Durum |
@@ -18,10 +18,11 @@
 | A3 · Power BI (PBIP/TMDL/PBIR) | ✅ Tamam (son yerleşim düzeltmelerinin ekran görüntüsü görülmedi) |
 | A4 · "Neden" motoru + AI yorumu | ✅ Tamam |
 | A5 · ML katmanı | ✅ Tamam |
-| A6 · Otomasyon (FastAPI + n8n) | ⏳ Kod hazır, Gmail bağlantısı kullanıcıda |
-| A7 · Paketleme | — |
+| A6 · Otomasyon (FastAPI + n8n) | ✅ Tamam |
+| A7 · Paketleme | ⏳ Sıradaki |
 
 ## Son yapılan
+- **A6 gerçek test:** n8n (yerel, `npm install -g n8n`) + Gmail OAuth (Google Cloud'da kendi OAuth istemcisi, Gmail API açık). Haftalık akış elle çalıştırıldı, e-posta geldi. İlk denemede "Forbidden": Gmail API projede kapalıydı.
 - **A6 `analyst.pipeline` + `analyst.api`:** `POST /run-weekly` ve `POST /run-daily-alerts`; hazır e-posta (konu + HTML) döner, göndermeyi n8n yapar. Aynı anda tek çalışma (409). Giriş yok, bu yüzden yalnızca 127.0.0.1.
 - **A6 `analyst.report_email`:** haftalık rapor ve günlük uyarı e-postası. Günlük uyarı yalnızca "şimdi sipariş ver" ürünleri ve süren düşüşler için; yoksa e-posta yok. Aynı uyarı, sürdükçe her gün tekrarlanır (bilinçli sadelik).
 - **A6 n8n:** `weekly_report.json` (Pzt 08:00), `daily_alerts.json` (Sal–Cmt 08:00). Çalışma başarısız olursa "failed" e-postası gider. n8n 2.50 ile denendi (Gmail düğümü hariç). **n8n'den dışa aktarılan dosyayı commit etme: adresin içinde kalır.**
@@ -55,7 +56,8 @@
 - Çalışma süresi (bu PC): günlük akış 47–65 sn (4 ölçüm), bunun 35–47 sn'si ETL. Haftalık akış ~7 sn daha uzun olmalı; ölçülen iki haftalık çalışma bellek sıkışıkken 137 ve 222 sn sürdü. "<1 dk" iddiasını A7'de ölçmeden yazma.
 
 ## Sıradaki adım
-1. Kullanıcı n8n + Gmail'i bağlar, test e-postasını görür. Sonra onayla A7 (paketleme).
+1. Kullanıcı `daily_alerts.json`'ı içe aktarıp iki akışı **Active** yapar (n8n ve servis açık kalmalı; PC kapalıysa pazartesi 08:00 çalışmaz).
+   Sonra onayla A7 (paketleme): README, `eval/results.md` gerçek süreler, demo senaryosu, Upwork metni.
 2. Ölçüler son düzeltmelerden sonra yeniden karşılaştırılmadı (kullanıcı istemedi); gerekirse `analyst.verify_powerbi`.
 
 Biçim notu: `definition.pbir` 4.0 · report şeması 3.3.0 (yayımlanan en son; Desktop 3.4.0 yazıyor) · page 2.1.0 · visualContainer 2.13.0 ·
@@ -64,7 +66,7 @@ Biçim notu: `definition.pbir` 4.0 · report şeması 3.3.0 (yayımlanan en son;
 ## Açık sorunlar / notlar
 - Sınır: fiyat artışını hiçbir anomali dedektörü aramıyor (PVM fiyat etkisini hesaplıyor).
 - Power BI Desktop kurulu (2.161.732.0).
-- n8n kurulu değil: `npm install -g n8n`, sonra `n8n`. `npx n8n` bu PC'de kilit hatası verdi (ECOMPROMISED).
+- n8n bu PC'de kurulu (`npm install -g n8n`, başlatmak: `n8n`). `npx n8n` kilit hatası verdi (ECOMPROMISED). Gmail için Google Cloud'da Gmail API **açık** olmalı, yoksa "Forbidden".
 - Bu PC'de 3 SQL Server örneği var; proje `localhost` (2022 Developer, 16.x) kullanıyor.
 - `02_star_schema.sql` yeniden çalışırsa `dw.AI_INSIGHTS` ve ML tabloları sıfırlanır; narrator, forecast ve anomalies tekrar çalıştırılmalı. Panodaki kutu yalnızca `gate_passed = 1` satırları gösterir.
 - Bu PC'de boş bellek düşük (~0,5 GB görüldü): SQL sorguları bellek bekleyebilir, Desktop yavaş açılabilir.

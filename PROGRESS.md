@@ -22,7 +22,7 @@
 | A7 · Paketleme | ⏳ Sıradaki |
 
 ## Son yapılan
-- **A6 gerçek test:** n8n (yerel, `npm install -g n8n`) + Gmail OAuth (Google Cloud'da kendi OAuth istemcisi, Gmail API açık). Haftalık akış elle çalıştırıldı, e-posta geldi. İlk denemede "Forbidden": Gmail API projede kapalıydı.
+- **A6 gerçek test:** n8n (yerel, `npm install -g n8n`) + Gmail OAuth (Google Cloud'da kendi OAuth istemcisi, Gmail API açık). Haftalık ve günlük akış elle çalıştırıldı, iki e-posta da geldi. İlk denemede "Forbidden": Gmail API projede kapalıydı.
 - **A6 `analyst.pipeline` + `analyst.api`:** `POST /run-weekly` ve `POST /run-daily-alerts`; hazır e-posta (konu + HTML) döner, göndermeyi n8n yapar. Aynı anda tek çalışma (409). Giriş yok, bu yüzden yalnızca 127.0.0.1.
 - **A6 `analyst.report_email`:** haftalık rapor ve günlük uyarı e-postası. Günlük uyarı yalnızca "şimdi sipariş ver" ürünleri ve süren düşüşler için; yoksa e-posta yok. Aynı uyarı, sürdükçe her gün tekrarlanır (bilinçli sadelik).
 - **A6 n8n:** `weekly_report.json` (Pzt 08:00), `daily_alerts.json` (Sal–Cmt 08:00). Çalışma başarısız olursa "failed" e-postası gider. n8n 2.50 ile denendi (Gmail düğümü hariç). **n8n'den dışa aktarılan dosyayı commit etme: adresin içinde kalır.**

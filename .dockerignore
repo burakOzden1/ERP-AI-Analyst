@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+.env.*
+!.env.example
+**/__pycache__
+.pytest_cache
+.playwright-mcp
+/*.html
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+docs/screenshots

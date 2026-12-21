@@ -1,0 +1,62 @@
+# The whole project in three containers: SQL Server, the analyst service and n8n.
+# Start: .\scripts\docker-up.ps1  (or: docker compose up -d --build)
+# Every port listens on this computer only.
+name: erp-ai-analyst
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-1433}:1433"   # for Power BI Desktop
+    volumes:
+      - mssql_data:/var/opt/mssql
+    restart: unless-stopped
+
+  app:
+    build: .
+    depends_on:
+      - db
+    env_file:
+      - .env                                     # ANTHROPIC_API_KEY, ANTHROPIC_MODEL
+    environment:
+      DB_SERVER: db
+      DB_NAME: ERPAnalyst
+      DB_TRUSTED_CONNECTION: "no"
+      DB_USER: sa
+      DB_PASSWORD: ${MSSQL_SA_PASSWORD}
+      DB_TRUST_SERVER_CERTIFICATE: "yes"
+      API_HOST: 0.0.0.0
+      API_PORT: "8000"
+    ports:
+      - "127.0.0.1:${API_HOST_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 4
+      start_period: 15m                          # the first start loads the demo data
+    restart: unless-stopped
+
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:2.50.14
+    depends_on:
+      - app
+    entrypoint: ["tini", "--", "/bin/sh", "/analyst/n8n-init.sh"]
+    environment:
+      GENERIC_TIMEZONE: Europe/Istanbul
+      TZ: Europe/Istanbul
+    ports:
+      - "127.0.0.1:${N8N_HOST_PORT:-5678}:5678"   # Gmail sign-in expects 5678
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n:/workflows:ro
+      - ./docker/n8n-init.sh:/analyst/n8n-init.sh:ro
+    restart: unless-stopped
+
+volumes:
+  mssql_data:
+  n8n_data:

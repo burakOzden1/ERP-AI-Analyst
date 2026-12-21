@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { font-size: 15px; font-weight: 600; fill: #0f172a; }
+      .s { font-size: 12.5px; fill: #475569; }
+      .h { font-size: 13px; font-weight: 700; fill: #64748b; letter-spacing: 1px; }
+      .e { font-size: 12px; fill: #334155; font-style: italic; }
+      .ln { stroke: #475569; stroke-width: 1.8; fill: none; marker-end: url(#a); }
+    </style>
+  </defs>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="30" y="42" font-size="22" font-weight="700" fill="#0f172a">ERP AI Analyst · architecture</text>
+  <text x="30" y="66" class="s">Read-only: nothing is written back to the ERP. Python computes every number; Claude only writes text about them.</text>
+
+  <!-- Column headings -->
+  <text x="30" y="108" class="h">SOURCE</text>
+  <text x="250" y="108" class="h">WAREHOUSE  (SQL Server 2022)</text>
+  <text x="560" y="108" class="h">ANALYSIS  (Python)</text>
+  <text x="900" y="108" class="h">OUTPUTS</text>
+
+  <!-- Source -->
+  <rect x="30" y="122" width="180" height="104" rx="10" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="120" y="150" text-anchor="middle" class="t">ERP tables</text>
+  <text x="120" y="172" text-anchor="middle" class="s">customers, products,</text>
+  <text x="120" y="189" text-anchor="middle" class="s">invoices, daily stock</text>
+  <text x="120" y="210" text-anchor="middle" class="s">schema erp</text>
+
+  <rect x="30" y="252" width="180" height="70" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="120" y="280" text-anchor="middle" class="t">Synthetic generator</text>
+  <text x="120" y="301" text-anchor="middle" class="s">2 years, planted events</text>
+  <line x1="120" y1="252" x2="120" y2="230" class="ln"/>
+
+  <!-- Warehouse -->
+  <rect x="250" y="122" width="270" height="104" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="385" y="150" text-anchor="middle" class="t">ETL + data quality checks</text>
+  <text x="385" y="172" text-anchor="middle" class="s">negative qty, duplicate invoices,</text>
+  <text x="385" y="189" text-anchor="middle" class="s">orphan rows, missing prices</text>
+  <text x="385" y="210" text-anchor="middle" class="s">→ dw.DQ_ISSUES</text>
+  <line x1="210" y1="174" x2="246" y2="174" class="ln"/>
+
+  <rect x="250" y="252" width="270" height="70" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="385" y="280" text-anchor="middle" class="t">Star schema (dw)</text>
+  <text x="385" y="301" text-anchor="middle" class="s">dim_date/customer/product/region, facts</text>
+  <line x1="385" y1="226" x2="385" y2="248" class="ln"/>
+
+  <rect x="250" y="348" width="270" height="70" rx="10" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="385" y="376" text-anchor="middle" class="t">Results tables + pbi views</text>
+  <text x="385" y="397" text-anchor="middle" class="s">forecast, stock outlook, anomalies, AI text</text>
+
+  <!-- Analysis -->
+  <rect x="560" y="122" width="300" height="58" rx="10" fill="#ecfdf5" stroke="#16a34a"/>
+  <text x="710" y="146" text-anchor="middle" class="t">"Why" engine</text>
+  <text x="710" y="166" text-anchor="middle" class="s">price-volume-mix, top movers, churned buyers</text>
+
+  <rect x="560" y="192" width="300" height="58" rx="10" fill="#ecfdf5" stroke="#16a34a"/>
+  <text x="710" y="216" text-anchor="middle" class="t">Demand forecast (LightGBM)</text>
+  <text x="710" y="236" text-anchor="middle" class="s">8 weeks per product → days to stock-out</text>
+
+  <rect x="560" y="262" width="300" height="58" rx="10" fill="#ecfdf5" stroke="#16a34a"/>
+  <text x="710" y="286" text-anchor="middle" class="t">Anomaly detection</text>
+  <text x="710" y="306" text-anchor="middle" class="s">z-score + IsolationForest, 4 levels</text>
+
+  <rect x="560" y="348" width="300" height="70" rx="10" fill="#fef3c7" stroke="#d97706"/>
+  <text x="710" y="374" text-anchor="middle" class="t">Claude commentary + number gate</text>
+  <text x="710" y="395" text-anchor="middle" class="s">every number in the text must match the</text>
+  <text x="710" y="411" text-anchor="middle" class="s">computed JSON, else figures-only text</text>
+
+  <!-- warehouse to analysis -->
+  <path d="M520,287 H540 V151 H556" class="ln"/>
+  <path d="M540,221 H556" class="ln"/>
+  <path d="M540,291 H556" class="ln"/>
+  <!-- analysis to claude -->
+  <path d="M870,151 H880 V383 H864" class="ln"/>
+  <text x="883" y="270" class="e">JSON</text>
+  <!-- analysis results back to warehouse -->
+  <path d="M556,383 H524" class="ln"/>
+
+  <!-- Outputs -->
+  <rect x="930" y="122" width="240" height="104" rx="10" fill="#fdf4ff" stroke="#a21caf"/>
+  <text x="1050" y="150" text-anchor="middle" class="t">Power BI (PBIP)</text>
+  <text x="1050" y="172" text-anchor="middle" class="s">4 pages: summary, breakdown,</text>
+  <text x="1050" y="189" text-anchor="middle" class="s">stock risk, data quality</text>
+  <text x="1050" y="210" text-anchor="middle" class="s">model + report as text files</text>
+  <path d="M385,418 V440 H916 V174 H926" class="ln"/>
+  <text x="600" y="456" class="e">pbi views</text>
+
+  <rect x="930" y="300" width="240" height="70" rx="10" fill="#fdf4ff" stroke="#a21caf"/>
+  <text x="1050" y="328" text-anchor="middle" class="t">Manager's inbox</text>
+  <text x="1050" y="349" text-anchor="middle" class="s">weekly report, daily alerts</text>
+
+  <!-- Automation row -->
+  <text x="30" y="500" class="h">AUTOMATION</text>
+  <rect x="250" y="514" width="270" height="78" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="385" y="542" text-anchor="middle" class="t">n8n</text>
+  <text x="385" y="563" text-anchor="middle" class="s">Mon 08:00 weekly · Tue-Sat 08:00 alerts</text>
+  <text x="385" y="580" text-anchor="middle" class="s">sends via Gmail to a test address</text>
+
+  <rect x="560" y="514" width="300" height="78" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="710" y="542" text-anchor="middle" class="t">FastAPI service</text>
+  <text x="710" y="563" text-anchor="middle" class="s">POST /run-weekly · POST /run-daily-alerts</text>
+  <text x="710" y="580" text-anchor="middle" class="s">runs the whole chain, returns subject + HTML</text>
+
+  <path d="M520,540 H556" class="ln"/>
+  <text x="526" y="532" class="e">call</text>
+  <path d="M560,566 H524" class="ln"/>
+  <text x="522" y="606" class="e">e-mail</text>
+  <path d="M710,514 V424" class="ln" stroke-dasharray="5 4"/>
+  <text x="716" y="474" class="e">runs</text>
+  <path d="M385,592 V616 H1050 V374" class="ln"/>
+  <text x="900" y="610" class="e">Gmail</text>
+</svg>

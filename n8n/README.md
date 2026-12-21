@@ -7,7 +7,13 @@
 
 If the run fails, a short "failed" mail goes out instead, so silence never hides a problem.
 
-## Setup
+## Setup with Docker
+
+`scripts/docker-up.ps1` starts n8n at http://localhost:5678 and imports both workflows on its first start, already
+pointed at the analyst container (`http://app:8000`). Create the n8n owner account, then do steps 4 and 5 below.
+The n8n login, credentials and workflow changes are kept in the `n8n_data` Docker volume.
+
+## Setup without Docker
 
 1. Start the analyst service and leave the window open: `uv run python -m analyst.api`
    (http://127.0.0.1:8000 only shows that it is running; you work in n8n)
@@ -21,5 +27,6 @@ If the run fails, a short "failed" mail goes out instead, so silence never hides
 Both windows must be running at 08:00; a missed run is not repeated.
 
 Do not commit a workflow exported from n8n after step 4: it contains your address. The files here are the clean version.
-The service has no login and therefore listens on this computer only. With n8n in Docker, `127.0.0.1` in the
-"Run analyst" node would point to the container itself, so the npm install is the simpler choice.
+The service has no login and therefore listens on this computer only. With only n8n in Docker and the service
+installed on Windows, `127.0.0.1` in the "Run analyst" node would point to the n8n container itself; use the full
+Docker setup above, or install n8n with npm.

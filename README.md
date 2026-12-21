@@ -79,7 +79,43 @@ Tests: [tests/test_narrator.py](tests/test_narrator.py).
 
 ## Setup
 
-Prerequisites (Windows): SQL Server 2022 (Developer or Express), ODBC Driver 18, `sqlcmd`, [uv](https://docs.astral.sh/uv/),
+### Option A: Docker (recommended)
+
+Needs only [Docker Desktop](https://www.docker.com/products/docker-desktop/) (with at least 4 GB of memory for it) and,
+for the dashboard, Power BI Desktop.
+
+```powershell
+git clone <this repository>
+cd ERP-AI-Analyst
+.\scripts\docker-up.ps1
+```
+
+The script creates `.env` from [.env.example](.env.example) with a random SQL Server password, builds and starts three
+containers and waits until the service answers. The first start downloads the images and loads the demo data, which
+takes a while; later starts take seconds.
+
+| Container | What | On this computer |
+|---|---|---|
+| `db` | SQL Server 2022 Developer, data in a Docker volume | `localhost,1433` (user `sa`, password in `.env`) |
+| `app` | the analyst service; loads the demo data on its first start | http://127.0.0.1:8000 |
+| `n8n` | the schedule; both workflows are imported on its first start | http://localhost:5678 |
+
+Add your own `ANTHROPIC_API_KEY` to `.env` for the AI commentary, then `docker compose up -d` (without it the report
+uses the figures-only text). If a port is already in use, change `DB_HOST_PORT`, `API_HOST_PORT` or `N8N_HOST_PORT`
+in `.env`.
+
+```powershell
+docker compose exec app python -m analyst.pipeline weekly --out /tmp/report.html   # a full weekly run by hand
+docker compose cp app:/tmp/report.html .                                         # ...and copy the e-mail out
+docker compose exec app pytest -q                                                    # tests
+docker compose logs -f app                                                           # service log
+docker compose stop                                                                  # stop; start again with: docker compose start
+docker compose down -v                                                               # remove everything, data and n8n login included
+```
+
+### Option B: installed on Windows
+
+Prerequisites: SQL Server 2022 (Developer or Express), ODBC Driver 18, `sqlcmd`, [uv](https://docs.astral.sh/uv/),
 Power BI Desktop for the dashboard, Node 24 + n8n for the schedule.
 
 ```powershell
@@ -100,8 +136,10 @@ uv run python -m analyst.evaluate                            # rebuild eval/resu
 uv run pytest -q                                             # tests
 ```
 
+### Dashboard and e-mail (both options)
+
 - Dashboard: open `powerbi/ERPAnalyst.pbip` and press Refresh; see [powerbi/CHECKLIST.md](powerbi/CHECKLIST.md).
-- Schedule: start `uv run python -m analyst.api` and n8n, import the workflows; see [n8n/README.md](n8n/README.md).
+- Schedule and Gmail: see [n8n/README.md](n8n/README.md).
 
 ## Repository
 
@@ -113,6 +151,7 @@ n8n/            weekly and daily workflows
 eval/           planted events, measured results, run times
 tests/          pytest
 docs/           architecture, demo script
+docker/         container start scripts (docker-compose.yml and Dockerfile are in the root)
 ```
 
 ## Tech

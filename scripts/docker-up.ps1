@@ -21,6 +21,14 @@ Set-Location $root
 
 function Write-Step([string]$Message) { Write-Host "`n==> $Message" -ForegroundColor Cyan }
 
+# Docker writes progress to stderr. Windows PowerShell 5.1 turns that into errors when output is redirected,
+# so native commands run with "Continue" and are judged by their exit code only.
+function Invoke-Docker {
+    $previous = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try { & docker @args 2>&1 | ForEach-Object { "$_" } } finally { $ErrorActionPreference = $previous }
+}
+
 function Get-DotEnvValue([string]$Text, [string]$Name) {
     if ($Text -match "(?m)^\s*$Name\s*=\s*(\S*)\s*$") { return $Matches[1] }
     return ""
@@ -29,7 +37,7 @@ function Get-DotEnvValue([string]$Text, [string]$Name) {
 # 0. Docker
 Write-Step "Checking Docker"
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) { throw "Docker is not installed. Install Docker Desktop first." }
-docker info --format "{{.ServerVersion}}" *> $null
+Invoke-Docker info --format "{{.ServerVersion}}" | Out-Null
 if ($LASTEXITCODE -ne 0) { throw "Docker is not running. Start Docker Desktop, wait until it says 'Engine running', then try again." }
 
 # 1. .env with a SQL Server password
@@ -68,7 +76,7 @@ $n8nPort = Get-Port "N8N_HOST_PORT" "5678"
 
 # 2. Build and start
 Write-Step "docker compose up -d --build"
-docker compose up -d --build
+Invoke-Docker compose up -d --build
 if ($LASTEXITCODE -ne 0) { throw "docker compose up failed (exit code $LASTEXITCODE)." }
 
 # 3. Wait for the analyst service (the first start loads the demo data)
@@ -76,11 +84,11 @@ Write-Step "Waiting for the analyst service (first start: loading the demo data;
 $deadline = (Get-Date).AddMinutes($TimeoutMinutes)
 do {
     Start-Sleep -Seconds 10
-    $status = docker compose ps app --format "{{.Health}}"
+    $status = (Invoke-Docker compose ps app --format "{{.Health}}") -join ""
     Write-Host -NoNewline "."
     if ((Get-Date) -gt $deadline) {
         Write-Host ""
-        docker compose logs --tail 30 app
+        Invoke-Docker compose logs --tail 30 app
         throw "The analyst service was not ready after $TimeoutMinutes minutes. See the log above."
     }
 } until ($status -eq "healthy")

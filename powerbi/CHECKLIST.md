@@ -13,6 +13,8 @@ Power BI Desktop is only used to open, refresh and visually check it.
 1. Open `powerbi/ERPAnalyst.pbip` in Power BI Desktop (2.160 or later).
 2. The model ships without cached data, so visuals are empty at first. Click **Home → Refresh**.
 3. If prompted for credentials, choose **Windows** → *Use my current credentials* → level `localhost;ERPAnalyst`.
+   With the Docker setup choose **Database** instead: user `sa`, password `MSSQL_SA_PASSWORD` from `.env`.
+   If `DB_HOST_PORT` is not 1433, set the `SqlServer` parameter to `localhost,<port>` (step 5).
 4. If prompted about encryption, accept the unencrypted connection (local dev server only).
 5. A different server/database: **Home → Transform data → Edit parameters** (`SqlServer`, `SqlDatabase`).
 

@@ -84,10 +84,14 @@ ERP-AI-Analyst/
 ├── README.md               portföy sayfası: problem, mimari, ölçülen sonuçlar, kurulum
 ├── pyproject.toml, uv.lock Python 3.12 bağımlılıkları
 ├── .env.example            ayar şablonu (gerçek .env git'e girmez)
+├── docker-compose.yml      Docker: db (SQL Server) + app (servis) + n8n, portlar yalnız bu PC'de
+├── Dockerfile              servis imajı: Python + ODBC 18 + sqlcmd
+├── docker/                 konteyner başlatma betikleri (ilk açılışta veri yükleme, n8n akış içe aktarma)
 │
 ├── scripts/
 │   ├── query_pbi.ps1       açık Power BI modeline DAX sorgusu (salt okunur)
-│   └── bootstrap.ps1       ★ YENİ PC'DE TEK KOMUT: kur → şema → veri → ETL → tahmin → anomali
+│   ├── docker-up.ps1       ★ YENİ PC'DE TEK KOMUT (Docker): .env + parola → konteynerler → hazır olana kadar bekle
+│   └── bootstrap.ps1       Docker'sız kurulum: kur → şema → veri → ETL → tahmin → anomali
 │
 ├── sql/
 │   ├── 01_source_schema.sql   erp.* : 8 ham ERP tablosu
@@ -160,7 +164,8 @@ ERP-AI-Analyst/
 ## 6. Hızlı komutlar
 
 ```powershell
-.\scripts\bootstrap.ps1                     # her şeyi sıfırdan kur (yeni PC)
+.\scripts\docker-up.ps1                     # Docker ile her şeyi kur ve başlat (yeni PC)
+.\scripts\bootstrap.ps1                     # Docker'sız kurulum
 uv run pytest -q                            # testler
 uv run python -m analyst.check_db           # SQL Server bağlantısı
 uv run python -m analyst.generate_data      # sadece veriyi yeniden üret

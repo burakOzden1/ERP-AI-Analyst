@@ -4,7 +4,7 @@
 > Her aşama ve oturum sonunda güncelle, commit et, push et.
 > Hızlı genel bakış: [docs/PROJECT_MAP.md](docs/PROJECT_MAP.md) (görsel + ağaç); her aşama sonunda o da güncellenir.
 
-**Son güncelleme:** 2026-12-21
+**Son güncelleme:** 2026-12-22
 
 ## Aktif aşama
 **A7 · Paketleme** — README, mimari şema, ölçümler, demo senaryosu ve Upwork metni hazır. **Kullanıcıda:** 4 Power BI ekran görüntüsü, demo videosu, repoyu public yapmak.
@@ -22,6 +22,8 @@
 | A7 · Paketleme | ⏳ Metinler hazır; ekran görüntüleri ve video kullanıcıda |
 
 ## Son yapılan
+- **Docker paketi:** `docker-compose.yml` (db: SQL Server 2022 Developer · app: servis, ilk açılışta demo verisini yükler · n8n 2.50.14: iki akışı `http://app:8000` ile kendisi içe aktarır), `Dockerfile` (python 3.12 bookworm + ODBC 18 + sqlcmd + uv 0.9.5), `docker/entrypoint.sh`, `docker/n8n-init.sh`, `scripts/docker-up.ps1` (.env + rastgele SA parolası + bekleme). Portlar yalnız 127.0.0.1; `DB_HOST_PORT`/`API_HOST_PORT`/`N8N_HOST_PORT` ile değişir.
+- **Docker testi (bu PC, temiz klon, boş volume):** 208 sn'de hazır; sayılar yerel kurulumla aynı; konteynerde 92 test geçti; n8n → app erişimi, günlük (6 uyarı) ve haftalık çalışma OK. Test sonrası konteyner/volume silindi, imajlar duruyor. PowerShell 5.1 stderr sorunu betikte çözüldü.
 - **A7 README:** problem → ne yapar → mimari ([docs/architecture.png](docs/architecture.png), kaynağı .svg) → ölçülen sonuçlar → AI'ın dürüst tutulması → ekran görüntüleri → kurulum.
 - **A7 `analyst.benchmark`:** haftalık + günlük çalışmayı 3'er kez ölçer → `eval/run_times.md`. 2026-12-21: haftalık medyan 72 sn (68–100), günlük 61 sn (57–70); sürenin ~%70'i ETL. Bellek doluyken 137–222 sn görüldü (README'de yazıyor). Elle rapor süresi ölçülmedi, karşılaştırma iddiası yok.
 - **A7 `evaluate`:** veri hatası yakalama da ölçülüyor: her seed'de 10/10, fazladan bulgu 0. 92 test geçiyor.
@@ -61,8 +63,9 @@
 
 ## Sıradaki adım
 1. Kullanıcı Power BI'da Refresh sonrası 4 sayfanın görüntüsünü `docs/screenshots/` altına koyar: `pbi_1_summary.png`, `pbi_2_breakdown.png`, `pbi_3_stock.png`, `pbi_4_quality.png` (README bunlara bağlı). Bu, A5/A6 Power BI değişikliklerinin (Report Week Index, tahmin çizgisi, Runs out on) ilk görsel kontrolü olur.
-2. Demo videosu (docs/demo_script.md), Upwork'e yükleme, repoyu public yapma: kullanıcıda.
-3. İki n8n akışı Active olmalı (n8n ve servis açık; PC kapalıysa 08:00 çalışmaz).
+2. Kullanıcı başka bir PC'de Docker kurulumunu dener: `git clone` → `.\scripts\docker-up.ps1` → n8n'de hesap + Gmail → Execute.
+3. Demo videosu (docs/demo_script.md), Upwork'e yükleme, repoyu public yapma: kullanıcıda.
+4. İki n8n akışı Active olmalı (n8n ve servis açık; PC kapalıysa 08:00 çalışmaz).
 2. Ölçüler son düzeltmelerden sonra yeniden karşılaştırılmadı (kullanıcı istemedi); gerekirse `analyst.verify_powerbi`.
 
 Biçim notu: `definition.pbir` 4.0 · report şeması 3.3.0 (yayımlanan en son; Desktop 3.4.0 yazıyor) · page 2.1.0 · visualContainer 2.13.0 ·

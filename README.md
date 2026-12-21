@@ -91,8 +91,9 @@ cd ERP-AI-Analyst
 ```
 
 The script creates `.env` from [.env.example](.env.example) with a random SQL Server password, builds and starts three
-containers and waits until the service answers. The first start downloads the images and loads the demo data, which
-takes a while; later starts take seconds.
+containers and waits until the service answers. The first start downloads about 6 GB of images, builds the service
+and loads the demo data; on the development PC, with the images already downloaded, a start from empty volumes took
+208 s. Later starts take seconds.
 
 | Container | What | On this computer |
 |---|---|---|

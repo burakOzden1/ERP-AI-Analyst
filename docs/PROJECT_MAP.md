@@ -1,7 +1,7 @@
 # ERP AI Analyst · proje haritası
 
 > Başka projeden döndüğünde ilk bakacağın yer. Her aşama sonunda PROGRESS.md ile birlikte güncellenir.
-> **Son güncelleme:** 2026-12-18 · **Durum:** A0–A6 bitti, sıradaki A7 (paketleme)
+> **Son güncelleme:** 2026-12-21 · **Durum:** A0–A6 bitti; A7 metinleri hazır, ekran görüntüleri ve video bekliyor
 
 ![Proje haritası](project_map.svg)
 
@@ -81,7 +81,7 @@ Hepsi tek veritabanında (`ERPAnalyst`), üç ayrı şemada: **erp** = ham, **dw
 ERP-AI-Analyst/
 ├── CLAUDE.md               proje brifi (kurallar + aşamalar)
 ├── PROGRESS.md             devir defteri: nerede kaldık, sırada ne var
-├── README.md               şimdilik yer tutucu (A7'de dolacak)
+├── README.md               portföy sayfası: problem, mimari, ölçülen sonuçlar, kurulum
 ├── pyproject.toml, uv.lock Python 3.12 bağımlılıkları
 ├── .env.example            ayar şablonu (gerçek .env git'e girmez)
 │

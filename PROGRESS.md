@@ -4,10 +4,10 @@
 > Her aşama ve oturum sonunda güncelle, commit et, push et.
 > Hızlı genel bakış: [docs/PROJECT_MAP.md](docs/PROJECT_MAP.md) (görsel + ağaç); her aşama sonunda o da güncellenir.
 
-**Son güncelleme:** 2026-12-18
+**Son güncelleme:** 2026-12-21
 
 ## Aktif aşama
-**A7 · Paketleme** — onay bekliyor. A6 bitti: n8n + Gmail ile ilk gerçek haftalık e-posta test adresine ulaştı (2026-12-18).
+**A7 · Paketleme** — README, mimari şema, ölçümler, demo senaryosu ve Upwork metni hazır. **Kullanıcıda:** 4 Power BI ekran görüntüsü, demo videosu, repoyu public yapmak.
 
 ## Aşama durumu
 | Aşama | Durum |
@@ -19,9 +19,13 @@
 | A4 · "Neden" motoru + AI yorumu | ✅ Tamam |
 | A5 · ML katmanı | ✅ Tamam |
 | A6 · Otomasyon (FastAPI + n8n) | ✅ Tamam |
-| A7 · Paketleme | ⏳ Sıradaki |
+| A7 · Paketleme | ⏳ Metinler hazır; ekran görüntüleri ve video kullanıcıda |
 
 ## Son yapılan
+- **A7 README:** problem → ne yapar → mimari ([docs/architecture.png](docs/architecture.png), kaynağı .svg) → ölçülen sonuçlar → AI'ın dürüst tutulması → ekran görüntüleri → kurulum.
+- **A7 `analyst.benchmark`:** haftalık + günlük çalışmayı 3'er kez ölçer → `eval/run_times.md`. 2026-12-21: haftalık medyan 72 sn (68–100), günlük 61 sn (57–70); sürenin ~%70'i ETL. Bellek doluyken 137–222 sn görüldü (README'de yazıyor). Elle rapor süresi ölçülmedi, karşılaştırma iddiası yok.
+- **A7 `evaluate`:** veri hatası yakalama da ölçülüyor: her seed'de 10/10, fazladan bulgu 0. 92 test geçiyor.
+- **A7 metinler:** [docs/demo_script.md](docs/demo_script.md) (90 sn), [docs/upwork_portfolio.md](docs/upwork_portfolio.md) (portföy + Project Catalog taslağı; fiyatlar kullanıcıda).
 - **A6 gerçek test:** n8n (yerel, `npm install -g n8n`) + Gmail OAuth (Google Cloud'da kendi OAuth istemcisi, Gmail API açık). Haftalık ve günlük akış elle çalıştırıldı, iki e-posta da geldi. İlk denemede "Forbidden": Gmail API projede kapalıydı.
 - **A6 `analyst.pipeline` + `analyst.api`:** `POST /run-weekly` ve `POST /run-daily-alerts`; hazır e-posta (konu + HTML) döner, göndermeyi n8n yapar. Aynı anda tek çalışma (409). Giriş yok, bu yüzden yalnızca 127.0.0.1.
 - **A6 `analyst.report_email`:** haftalık rapor ve günlük uyarı e-postası. Günlük uyarı yalnızca "şimdi sipariş ver" ürünleri ve süren düşüşler için; yoksa e-posta yok. Aynı uyarı, sürdükçe her gün tekrarlanır (bilinçli sadelik).
@@ -56,8 +60,9 @@
 - Çalışma süresi (bu PC): günlük akış 47–65 sn (4 ölçüm), bunun 35–47 sn'si ETL. Haftalık akış ~7 sn daha uzun olmalı; ölçülen iki haftalık çalışma bellek sıkışıkken 137 ve 222 sn sürdü. "<1 dk" iddiasını A7'de ölçmeden yazma.
 
 ## Sıradaki adım
-1. Kullanıcı `daily_alerts.json`'ı içe aktarıp iki akışı **Active** yapar (n8n ve servis açık kalmalı; PC kapalıysa pazartesi 08:00 çalışmaz).
-   Sonra onayla A7 (paketleme): README, `eval/results.md` gerçek süreler, demo senaryosu, Upwork metni.
+1. Kullanıcı Power BI'da Refresh sonrası 4 sayfanın görüntüsünü `docs/screenshots/` altına koyar: `pbi_1_summary.png`, `pbi_2_breakdown.png`, `pbi_3_stock.png`, `pbi_4_quality.png` (README bunlara bağlı). Bu, A5/A6 Power BI değişikliklerinin (Report Week Index, tahmin çizgisi, Runs out on) ilk görsel kontrolü olur.
+2. Demo videosu (docs/demo_script.md), Upwork'e yükleme, repoyu public yapma: kullanıcıda.
+3. İki n8n akışı Active olmalı (n8n ve servis açık; PC kapalıysa 08:00 çalışmaz).
 2. Ölçüler son düzeltmelerden sonra yeniden karşılaştırılmadı (kullanıcı istemedi); gerekirse `analyst.verify_powerbi`.
 
 Biçim notu: `definition.pbir` 4.0 · report şeması 3.3.0 (yayımlanan en son; Desktop 3.4.0 yazıyor) · page 2.1.0 · visualContainer 2.13.0 ·

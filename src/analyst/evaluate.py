@@ -98,9 +98,21 @@ def grade_stock_risk(outlook: pd.DataFrame, events: pd.DataFrame, history: Histo
     return {"planted": len(planted), "flagged": len(flagged), "caught": len(planted & flagged)}
 
 
+def grade_data_quality(issues: pd.DataFrame, events: pd.DataFrame) -> dict[str, int]:
+    """Planted data errors found by the ETL checks, and findings that match no planted error."""
+    planted = events[events["event_type"].str.startswith("dq_")]
+    want = {(t.removeprefix("dq_"), str(k)) for t, k in zip(planted["event_type"], planted["entity_key"])}
+    key = issues["invoice_no"].where(issues["issue_type"] == "duplicate_invoice", issues["record_key"]).astype(str)
+    found = set(zip(issues["issue_type"], key))
+    return {"planted": len(want), "caught": len(want & found), "extra": len(found - want)}
+
+
 def run_seed(seed: int) -> dict:
     data = generate(GeneratorConfig(seed=seed))
-    history = from_tables(transform(data.tables))
+    tables = transform(data.tables)
+    history = from_tables(tables)
+    dq = grade_data_quality(tables["DQ_ISSUES"], data.events)
+    del tables
     events = data.events
     del data
     gc.collect()
@@ -109,7 +121,7 @@ def run_seed(seed: int) -> dict:
     return {
         "seed": seed, "accuracy": accuracy(backtest(history)), "anomalies": precision_recall(alerts, caught),
         "events": caught, "alerts": to_table(alerts, history), "labels": alerts["label"].value_counts().to_dict(),
-        "stock_risk": grade_stock_risk(outlook, events, history),
+        "stock_risk": grade_stock_risk(outlook, events, history), "data_quality": dq,
         "scan_weeks": history.last_week - history.first_week - WARMUP_WEEKS + 1,
     }
 
@@ -164,17 +176,28 @@ def write_report(demo: dict, dev: list[dict]) -> None:
         f"Products that run out within {RISK_COVER_DAYS} days according to the forecast: {demo['stock_risk']['flagged']} flagged; "
         f"{demo['stock_risk']['caught']} of the {demo['stock_risk']['planted']} planted ones are among them.",
         "",
+        "## Data quality checks",
+        "",
+        f"The ETL checks found **{demo['data_quality']['caught']} of {demo['data_quality']['planted']}** planted data errors "
+        f"(negative quantities, missing prices, orphan rows, duplicate invoices), with {demo['data_quality']['extra']} findings "
+        "that match no planted error.",
+        "",
+        "## Run time",
+        "",
+        "Measured separately because it needs the database: [run_times.md](run_times.md).",
+        "",
         "## Same settings on other data sets",
         "",
-        "| Seed | Role | Weekly WAPE (model / last year) | Events caught | Alerts | Precision | Stock risks caught |",
-        "|---|---|---|---|---|---|---|",
+        "| Seed | Role | Weekly WAPE (model / last year) | Events caught | Alerts | Precision | Stock risks caught | Data errors caught |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for r in runs:
         acc, an, risk = r["accuracy"], r["anomalies"], r["stock_risk"]
         lines.append(
             f"| {r['seed']} | {'final test' if r['seed'] == DEMO_SEED else 'tuning'} "
             f"| {acc.loc['LightGBM forecast', 'weekly_wape']:.1%} / {acc.loc['Same week last year', 'weekly_wape']:.1%} "
-            f"| {an['caught']} / {an['events']} | {an['alerts']} | {an['precision']:.0%} | {risk['caught']} / {risk['planted']} |")
+            f"| {an['caught']} / {an['events']} | {an['alerts']} | {an['precision']:.0%} | {risk['caught']} / {risk['planted']} "
+            f"| {r['data_quality']['caught']} / {r['data_quality']['planted']} |")
     lines += [
         "",
         "## Limits",

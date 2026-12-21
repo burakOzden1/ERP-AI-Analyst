@@ -38,15 +38,23 @@ Not measured here: the planted price increase (no detector looks at prices), and
 
 Products that run out within 10 days according to the forecast: 4 flagged; 4 of the 4 planted ones are among them.
 
+## Data quality checks
+
+The ETL checks found **10 of 10** planted data errors (negative quantities, missing prices, orphan rows, duplicate invoices), with 0 findings that match no planted error.
+
+## Run time
+
+Measured separately because it needs the database: [run_times.md](run_times.md).
+
 ## Same settings on other data sets
 
-| Seed | Role | Weekly WAPE (model / last year) | Events caught | Alerts | Precision | Stock risks caught |
-|---|---|---|---|---|---|---|
-| 42 | final test | 36.6% / 46.8% | 6 / 6 | 14 | 43% | 4 / 4 |
-| 1 | tuning | 39.5% / 49.9% | 6 / 6 | 16 | 38% | 4 / 4 |
-| 2 | tuning | 41.9% / 52.3% | 5 / 6 | 19 | 26% | 4 / 4 |
-| 3 | tuning | 39.6% / 49.2% | 6 / 6 | 12 | 50% | 4 / 4 |
-| 4 | tuning | 38.5% / 48.3% | 5 / 6 | 13 | 38% | 4 / 4 |
+| Seed | Role | Weekly WAPE (model / last year) | Events caught | Alerts | Precision | Stock risks caught | Data errors caught |
+|---|---|---|---|---|---|---|---|
+| 42 | final test | 36.6% / 46.8% | 6 / 6 | 14 | 43% | 4 / 4 | 10 / 10 |
+| 1 | tuning | 39.5% / 49.9% | 6 / 6 | 16 | 38% | 4 / 4 | 10 / 10 |
+| 2 | tuning | 41.9% / 52.3% | 5 / 6 | 19 | 26% | 4 / 4 | 10 / 10 |
+| 3 | tuning | 39.6% / 49.2% | 6 / 6 | 12 | 50% | 4 / 4 | 10 / 10 |
+| 4 | tuning | 38.5% / 48.3% | 5 / 6 | 13 | 38% | 4 / 4 | 10 / 10 |
 
 ## Limits
 

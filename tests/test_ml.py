@@ -8,7 +8,7 @@ import pytest
 
 from analyst.anomalies import find_anomalies, merge_alerts, to_table
 from analyst.etl import transform
-from analyst.evaluate import grade, precision_recall
+from analyst.evaluate import grade, grade_data_quality, precision_recall
 from analyst.forecast import HORIZON, accuracy, demand_matrix, features_at, make_forecast, stock_outlook
 from analyst.generate_data import GeneratorConfig, generate
 from analyst.history import History, from_tables
@@ -17,7 +17,8 @@ from analyst.history import History, from_tables
 @pytest.fixture(scope="module")
 def generated():
     data = generate(GeneratorConfig(seed=11, n_customers=80, n_products=80, n_reps=8))
-    return from_tables(transform(data.tables)), data.events
+    tables = transform(data.tables)
+    return from_tables(tables), data.events, grade_data_quality(tables["DQ_ISSUES"], data.events)
 
 
 @pytest.fixture(scope="module")
@@ -77,7 +78,7 @@ def test_stock_outlook_skips_sundays(history) -> None:
 # ---------------------------------------------------------------- anomalies
 
 def test_planted_churn_and_campaign_are_found(generated) -> None:
-    history, events = generated
+    history, events, _ = generated
     graded, caught = grade(find_anomalies(history), events, history)
     found = caught.groupby("event_type")["caught"].all()
     assert found["customer_churn"] and found["campaign_spike"]
@@ -97,3 +98,10 @@ def test_neighbouring_weeks_become_one_alert() -> None:
     alerts = merge_alerts(flags)
     assert alerts[["first_week", "last_week", "z"]].to_numpy().tolist() == [[5, 6, -6.0], [20, 20, -5.0]]
     assert merge_alerts(flags.iloc[:0]).empty
+
+
+def test_every_planted_data_error_is_found_and_nothing_else(generated) -> None:
+    dq = generated[2]
+    assert dq["planted"] > 0
+    assert dq["caught"] == dq["planted"]
+    assert dq["extra"] == 0
